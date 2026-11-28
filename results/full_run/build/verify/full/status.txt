@@ -82,3 +82,4 @@
 2026-11-28 15:14 progress: ok 863, run 20, wait 86; disk 29.9 GB
 2026-11-28 16:14 progress: ok 871, run 19, wait 79; disk 30.2 GB
 2026-11-28 17:14 progress: ok 882, run 21, wait 66; disk 30.7 GB
+2026-11-28 18:15 progress: ok 890, run 16, wait 63; disk 31.0 GB
