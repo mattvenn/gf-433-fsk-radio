@@ -1,6 +1,4 @@
-[tail: last 200 lines of 119404 bytes]
-09:38:09 done mc_sch_tt_s96 (rc 0, 8.1 min)
-09:38:09 start mc_sch_tt_s100 (backfill) (1 thr, est 4 min; load 25.0 + 1, declared 28)
+[tail: last 200 lines of 119535 bytes]
 09:39:40 done mc_sch_tt_s98 (rc 0, 6.4 min)
 09:39:40 start mx_build_so (backfill) (1 thr, est 1 min; load 25.0 + 1, declared 28)
 09:39:50 done mc_sch_tt_s97 (rc 0, 6.6 min)
@@ -199,3 +197,5 @@
 19:19:27 done te_tx_c_tt_on_k13 (rc 0, 106.6 min)
 19:19:37 done bbrec_tt_txrx (rc 0, 2.3 min)
 19:19:47 start pvt_tt_0_3.30_rxs (4 thr, est 225 min; load 22.9 + 4, declared 27)
+22:12:57 done te_rxs_c_tt_-70_p (rc 0, 192.9 min)
+22:14:17 start pvt_tt_0_3.45_set (4 thr, est 33 min; load 23.6 + 4, declared 27)
