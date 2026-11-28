@@ -1,51 +1,4 @@
-[tail: last 200 lines of 4133774 bytes]
- Reference value :  1.39757e-05
- Reference value :  1.39758e-05
- Reference value :  1.39760e-05
- Reference value :  1.39761e-05
- Reference value :  1.39762e-05
- Reference value :  1.39764e-05
- Reference value :  1.39765e-05
- Reference value :  1.39766e-05
- Reference value :  1.39768e-05
- Reference value :  1.39769e-05
- Reference value :  1.39770e-05
- Reference value :  1.39772e-05
- Reference value :  1.39773e-05
- Reference value :  1.39773e-05
- Reference value :  1.39774e-05
- Reference value :  1.39775e-05
- Reference value :  1.39776e-05
- Reference value :  1.39777e-05
- Reference value :  1.39778e-05
- Reference value :  1.39779e-05
- Reference value :  1.39780e-05
- Reference value :  1.39781e-05
- Reference value :  1.39782e-05
- Reference value :  1.39783e-05
- Reference value :  1.39784e-05
- Reference value :  1.39785e-05
- Reference value :  1.39786e-05
- Reference value :  1.39787e-05
- Reference value :  1.39788e-05
- Reference value :  1.39789e-05
- Reference value :  1.39790e-05
- Reference value :  1.39791e-05
- Reference value :  1.39792e-05
- Reference value :  1.39793e-05
- Reference value :  1.39794e-05
- Reference value :  1.39795e-05
- Reference value :  1.39796e-05
- Reference value :  1.39797e-05
- Reference value :  1.39798e-05
- Reference value :  1.39799e-05
- Reference value :  1.39800e-05
- Reference value :  1.39801e-05
- Reference value :  1.39802e-05
- Reference value :  1.39803e-05
- Reference value :  1.39804e-05
- Reference value :  1.39806e-05
- Reference value :  1.39807e-05
+[tail: last 200 lines of 4135251 bytes]
  Reference value :  1.39808e-05
  Reference value :  1.39809e-05
  Reference value :  1.39810e-05
@@ -199,3 +152,50 @@
  Reference value :  1.39957e-05
  Reference value :  1.39958e-05
  Reference value :  1.39959e-05
+ Reference value :  1.39960e-05
+ Reference value :  1.39961e-05
+ Reference value :  1.39962e-05
+ Reference value :  1.39962e-05
+ Reference value :  1.39963e-05
+ Reference value :  1.39964e-05
+ Reference value :  1.39965e-05
+ Reference value :  1.39966e-05
+ Reference value :  1.39967e-05
+ Reference value :  1.39968e-05
+ Reference value :  1.39969e-05
+ Reference value :  1.39970e-05
+ Reference value :  1.39971e-05
+ Reference value :  1.39972e-05
+ Reference value :  1.39972e-05
+ Reference value :  1.39973e-05
+ Reference value :  1.39974e-05
+ Reference value :  1.39975e-05
+ Reference value :  1.39976e-05
+ Reference value :  1.39977e-05
+ Reference value :  1.39978e-05
+ Reference value :  1.39979e-05
+ Reference value :  1.39980e-05
+ Reference value :  1.39981e-05
+ Reference value :  1.39982e-05
+ Reference value :  1.39983e-05
+ Reference value :  1.39983e-05
+ Reference value :  1.39984e-05
+ Reference value :  1.39985e-05
+ Reference value :  1.39986e-05
+ Reference value :  1.39987e-05
+ Reference value :  1.39988e-05
+ Reference value :  1.39988e-05
+ Reference value :  1.39989e-05
+ Reference value :  1.39990e-05
+ Reference value :  1.39991e-05
+ Reference value :  1.39992e-05
+ Reference value :  1.39993e-05
+ Reference value :  1.39994e-05
+ Reference value :  1.39995e-05
+ Reference value :  1.39996e-05
+ Reference value :  1.39997e-05
+ Reference value :  1.39998e-05
+ Reference value :  1.39999e-05
+No. of Data Rows : 700008
+binary raw file "out.raw"
+ngspice-47 done
