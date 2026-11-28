@@ -127,12 +127,15 @@ def build():
     bulk(s, md, to='S')
     s.wire(md.pin('S'), (xm, 480)); supply(s, (xm, 480), 'VSS')
     xo = x0 - 500
-    mo = gmos(s, 'n', xo - 20, 420, W=1.2, L=5.335, m=m_of('vg', 'mo', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MO')
-    s.route(mo.pin('G'), (xo - 50, 420), (xo - 50, 360), (xm - 50, 360), (xm - 50, 380))
-    s.route(mo.pin('D'), (xo, 220), (x0 - 650, 220))
+    # mirrored left-right, gate facing MD's: the textbook mirror, gates joined by one straight wire
+    mo = gmos(s, 'n', xo + 20, 420, W=1.2, L=5.335, m=m_of('vg', 'mo', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MO',
+              flip=1)
+    xod = mo.pin('D')[0]
+    s.wire(mo.pin('G'), (xm - 50, mo.pin('G')[1]))
+    s.route(mo.pin('D'), (xod, 220), (x0 - 650, 220))
     port(s, (x0 - 650, 220), 'vg', 'io')
     bulk(s, mo, to='S')
-    s.wire(mo.pin('S'), (xo, 480)); supply(s, (xo, 480), 'VSS')
+    s.wire(mo.pin('S'), (xod, 480)); supply(s, (xod, 480), 'VSS')
     xq = x0 - 150
     mdd = gmos(s, 'n', xq - 20, 470, W=3.4, L=1.0, m=m_of('md', 'md', 'VSS', 'VSS', 'nfet_03v3', 3.4, 1.0), name='MDD')
     s.bus(mdd.pin('D'), (xq, ymd), [(xq, 420)]); md_taps.append((xq, ymd))
@@ -166,7 +169,7 @@ def build():
         sz = 0.25
         name = p.get('name', '')
         left = name.startswith('SW') or name in ('MD', 'MO', 'MDUM')   # off the wires / the SD note
-        dx = 25 if it.flip else (-25 - len(t) * 27 * sz if left else 25)
+        dx = 25 if it.flip and name != 'MO' else (-25 - len(t) * 27 * sz if left else 25)
         s.text(it.x + dx, it.y + 38, t, sz)
     ctl = [p for p in PINS if p.startswith('n')]
     finish(s, 'mdac', PINS, left=ctl, right=['vg', 'vbnf'], top=['VDD'], bottom=['VSS'], width=240, label='mdac')
