@@ -5,6 +5,7 @@ K {}
 V {}
 S {}
 E {}
+T {M1, M2: 10/0.28 ×24} 35 85 0 0 0.3 0.3 {}
 T {vcm} -800 450 0 0 0.3 0.3 {}
 T {outp} 380 -390 0 0 0.3 0.3 {}
 T {outn} 380 -450 0 0 0.3 0.3 {}
@@ -120,7 +121,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="10/0.28 ×24"}
+val=""}
 C {symbols/nfet_03v3.sym} 120 0 0 1 {name=M2
 L=0.28u
 W=10.0u
@@ -137,7 +138,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="10/0.28 ×24"}
+val=""}
 C {symbols/nfet_03v3.sym} 0 200 0 0 {name=Mt
 L=0.5u
 W=2.0u

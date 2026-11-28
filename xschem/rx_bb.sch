@@ -5,6 +5,9 @@ K {}
 V {}
 S {}
 E {}
+T {M1a, M1b: 20/1 ×16} 35 85 0 0 0.3 0.3 {}
+T {M2a, M2b: 4/1 ×2} 1735 85 0 0 0.3 0.3 {}
+T {M3a, M3b: 4/1 ×2} 3435 85 0 0 0.3 0.3 {}
 T {vb} -700 306 0 0 0.3 0.3 {}
 T {vgr} -700 386 0 0 0.3 0.3 {}
 T {nb} -700 496 0 0 0.3 0.3 {}
@@ -427,7 +430,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="20/1 ×16"}
+val=""}
 C {symbols/nfet_03v3.sym} 120 0 0 1 {name=M1b
 L=1.0u
 W=20.0u
@@ -444,7 +447,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="20/1 ×16"}
+val=""}
 C {symbols/nfet_03v3.sym} 0 200 0 0 {name=Mt1
 L=0.5u
 W=2.0u
@@ -644,7 +647,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/1 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 1820 0 0 1 {name=M2b
 L=1.0u
 W=4.0u
@@ -661,7 +664,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/1 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 1700 200 0 0 {name=Mt2f
 L=0.5u
 W=0.3u
@@ -899,7 +902,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/1 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 3520 0 0 1 {name=M3b
 L=1.0u
 W=4.0u
@@ -916,7 +919,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/1 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 3400 200 0 0 {name=Mt3f
 L=0.5u
 W=0.7999999999999999u

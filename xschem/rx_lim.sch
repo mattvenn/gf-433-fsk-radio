@@ -5,6 +5,7 @@ K {}
 V {}
 S {}
 E {}
+T {MLa, MLb: 4/0.5 ×2} 1235 85 0 0 0.3 0.3 {}
 T {diode loads C3, C4: 1/0.5} 2610 -368 0 0 0.3 0.3 {}
 T {cross-coupled C5, C6: 1.7/0.5} 2610 -343 0 0 0.3 0.3 {}
 T {ca} 2610 -174 0 0 0.3 0.3 {}
@@ -568,7 +569,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/0.5 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 1320 0 0 1 {name=MLb
 L=0.5u
 W=4.0u
@@ -585,7 +586,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="4/0.5 ×2"}
+val=""}
 C {symbols/nfet_03v3.sym} 1200 200 0 0 {name=MtL
 L=0.5u
 W=2.0u
