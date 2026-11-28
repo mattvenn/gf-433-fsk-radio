@@ -1,6 +1,6 @@
 # Handoff: the full verification run (existing checks + receiver / system gaps 1-6)
 
-> Running: step 2/4 jobs since 2026-11-26 10:09: ok 905, run 6, wait 58; disk 31.4 GB
+> Running: step 2/4 jobs since 2026-11-26 10:09: ok 909, run 7, wait 53; disk 31.8 GB
 
 [![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 

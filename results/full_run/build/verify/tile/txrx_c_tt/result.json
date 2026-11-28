@@ -1,0 +1,65 @@
+{
+ "name": "txrx_c_tt",
+ "flags": [],
+ "case": {
+  "kind": "txrx",
+  "tx": 1,
+  "rx_en": 0,
+  "supply": "pg",
+  "step": 2e-11,
+  "tstop": 6e-06,
+  "hold": 1.23479,
+  "steps": {
+   "ui_in5": [
+    [
+     1.5e-06,
+     0
+    ]
+   ],
+   "ui_in6": [
+    [
+     1.5e-06,
+     0
+    ]
+   ],
+   "rx_en": [
+    [
+     1.5e-06,
+     1
+    ]
+   ]
+  },
+  "save": "v(a2) v(ls) v(lsq) v(vg) v(vbnf) v(vap) v(lo_i) v(lo_q) v(oi_p) v(oi_n) v(oq_p) v(oq_n) v(bi_p) v(bi_n) v(bq_p) v(bq_n) v(uo_out4) v(uo_out5) v(nb) v(dp) v(pinp) i(vsa) i(vsd) v(ua4) v(ua5) v(ua2) v(ua3) v(pin3) v(dmid) v(vdp) v(xtile.w_33972_51181#) v(xtile.w_28656_51181#) v(xtile.w_7081_50899#) v(xtile.w_1765_50899#)",
+  "threads": 4,
+  "est": 3300
+ },
+ "deck_temp": 27.0,
+ "deck_vsa": 3.3,
+ "deck_vsd": 3.3,
+ "runtime_s": 4447.0,
+ "t_switch_us": 1.5,
+ "lna_in_pp_tx_mv": 0.0009614948200051265,
+ "ua4_max_tx": 4.81116799962069e-05,
+ "ua4_min_tx": 2.9945645025809646e-05,
+ "vap_ripple_tx_mv": 0.941179688201288,
+ "tx_dip_pp_v": 1.3634693927690245,
+ "tx_dip_pp_after_v": 3.137478182273e-05,
+ "bi_off_mv_before": 3.788821883432547e-07,
+ "bi_off_mv_after": -3.153097086378381,
+ "bi_cm_before": 3.29904305555062,
+ "bi_cm_after": 2.442889651725621,
+ "bq_off_mv_before": 2.231958250984434e-06,
+ "bq_off_mv_after": -3.57162221242327,
+ "bq_cm_before": 3.2990430549408956,
+ "bq_cm_after": 2.4429213413087245,
+ "s1_vs_settled_mv": {
+  "xtile.w_33972_51181#": -8.663624067488218,
+  "xtile.w_28656_51181#": -8.131856862186204,
+  "xtile.w_7081_50899#": -8.465060563941584,
+  "xtile.w_1765_50899#": -8.329825475196007
+ },
+ "uo_out4_after": -2.8539531551939306e-09,
+ "uo_out5_after": 1.9649464081442652e-07,
+ "lo_i_pp_after": 3.390921231607971,
+ "lo_i_pp_tx": 0.0009043569733208833
+}
