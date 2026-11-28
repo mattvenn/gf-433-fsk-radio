@@ -1,0 +1,125 @@
+{
+ "flags": [],
+ "f_hz": 100000.0,
+ "vq1": 2.1008452488130183,
+ "h_sig": 2341.4254849541035,
+ "v_mix_105": 6.077775044151636e-05,
+ "v_sig_cmp_105": 0.14230657380194692,
+ "n_couplings": 131,
+ "n_in_baseband": 51,
+ "worst": [
+  {
+   "agg": "uo_out[4]",
+   "net": "a_75030_5154#",
+   "c_f": 1.1789089345649084e-15,
+   "match": [
+    "rx_bb.mRp2a",
+    "rx_bb.mRp3a",
+    "rx_bb.mRp2b",
+    "rx_bb.mRp3b",
+    "rx_lim.mRpLa",
+    "rx_lim.mRpCa",
+    "rx_lim.mRpLb",
+    "rx_lim.mRpCb"
+   ],
+   "budget_f": 1.1789089345649083e-16,
+   "margin": 0.1,
+   "planted": true
+  },
+  {
+   "agg": "uo_out[5]",
+   "net": "bi_p",
+   "c_f": 3.1491000000000007e-16,
+   "match": [
+    "top.bi_p"
+   ],
+   "budget_f": 2.744297025394734e-15,
+   "margin": 8.714543918563187
+  },
+  {
+   "agg": "uo_out[5]",
+   "net": "bi_n",
+   "c_f": 1.4227000000000002e-16,
+   "match": [
+    "top.bi_n"
+   ],
+   "budget_f": 2.7443180250543213e-15,
+   "margin": 19.289506045226126
+  },
+  {
+   "agg": "uo_out[4]",
+   "net": "a_75030_5154#",
+   "c_f": 5.240000000000001e-18,
+   "match": [
+    "rx_bb.mRp2a",
+    "rx_bb.mRp3a",
+    "rx_bb.mRp2b",
+    "rx_bb.mRp3b",
+    "rx_lim.mRpLa",
+    "rx_lim.mRpCa",
+    "rx_lim.mRpLb",
+    "rx_lim.mRpCb"
+   ],
+   "budget_f": 1.1789089345649083e-16,
+   "margin": 22.498262110017333
+  },
+  {
+   "agg": "uo_out[4]",
+   "net": "a_75030_18254#",
+   "c_f": 4.52e-18,
+   "match": [
+    "rx_bb.mRp2a",
+    "rx_bb.mRp3a",
+    "rx_bb.mRp2b",
+    "rx_bb.mRp3b",
+    "rx_lim.mRpLa",
+    "rx_lim.mRpCa",
+    "rx_lim.mRpLb",
+    "rx_lim.mRpCb"
+   ],
+   "budget_f": 1.1789089345649083e-16,
+   "margin": 26.082056074444875
+  },
+  {
+   "agg": "uo_out[5]",
+   "net": "w_64724_18274#",
+   "c_f": 3.387e-17,
+   "match": [
+    "rx_lim.glp",
+    "rx_lim.gln"
+   ],
+   "budget_f": 2.0364294423144528e-15,
+   "margin": 60.12487281707861
+  },
+  {
+   "agg": "uo_out[4]",
+   "net": "w_64724_5174#",
+   "c_f": 3.385e-17,
+   "match": [
+    "rx_lim.glp",
+    "rx_lim.gln"
+   ],
+   "budget_f": 2.0364294423144528e-15,
+   "margin": 60.16039711416404
+  },
+  {
+   "agg": "uo_out[4]",
+   "net": "w_66040_5174#",
+   "c_f": 3.3820000000000006e-17,
+   "match": [
+    "rx_lim.glp",
+    "rx_lim.gln"
+   ],
+   "budget_f": 2.0364294423144528e-15,
+   "margin": 60.21376233928008
+  }
+ ],
+ "pass": false,
+ "tile_most_sensitive": {
+  "block_net": "rx_bb.g2n",
+  "tile_node": "xtile.w_22731_55012#",
+  "budget_f": 4.8398831747254234e-17
+ },
+ "min_budget": 4.8398831747254234e-17
+}
+FAIL

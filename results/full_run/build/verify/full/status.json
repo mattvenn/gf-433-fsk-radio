@@ -8,8 +8,14 @@
   "end": 1795609101.0
  },
  "coupling_budget": {
-  "state": "wait",
-  "threads": 1
+  "state": "ok",
+  "threads": 1,
+  "start": 1795901662.5822809,
+  "pid": 373439,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && python3 sim/verify/coupling.py  # rerun 1  # 2026-11-25: after te_rxs_c_tt_-95_p",
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901682.6086476
  },
  "rate_tt_-10": {
   "state": "ok",
@@ -212,12 +218,22 @@
   "end": 1795608951.0
  },
  "mut_rx0_ccoup": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795901712.890067,
+  "pid": 373570,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run mut_rx0_ccoup",
+  "backfill": false
  },
  "coupling_budget_mut": {
-  "state": "wait",
-  "threads": 1
+  "state": "ok",
+  "threads": 1,
+  "backfill": true,
+  "start": 1795901682.8458586,
+  "pid": 373502,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && python3 sim/verify/coupling.py --mut",
+  "rc": 0,
+  "end": 1795901702.87698
  },
  "pvt_ff_27_3.15_op": {
   "state": "ok",
@@ -4970,28 +4986,34 @@
   "end": 1795900377.8470469
  },
  "te_rxs_c_tt_-90_p": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795889344.6288478,
   "pid": 368615,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile_existing python3 sim/top/tb_tile.py run rxs_c_tt_-90_p",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901130.6468399
  },
  "te_rxs_c_tt_-95_p": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795889716.1495645,
   "pid": 368776,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile_existing python3 sim/top/tb_tile.py run rxs_c_tt_-95_p",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901662.5810735
  },
  "te_rxs_c_tt_-100_p": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795889806.534916,
   "pid": 368948,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile_existing python3 sim/top/tb_tile.py run rxs_c_tt_-100_p",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901702.8768516
  },
  "te_iq_c_tt": {
   "state": "ok",
@@ -5524,12 +5546,14 @@
   "end": 1795889706.1319711
  },
  "pvt_tt_0_3.15_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795889896.9321547,
   "pid": 369071,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_0_3.15_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901602.4792562
  },
  "pvt_tt_0_3.15_tx": {
   "state": "ok",
@@ -5562,12 +5586,14 @@
   "end": 1795889696.1161013
  },
  "pvt_tt_0_3.30_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795889987.1101577,
   "pid": 369162,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_0_3.30_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795901632.5316932
  },
  "pvt_tt_0_3.30_tx": {
   "state": "ok",
@@ -5590,16 +5616,22 @@
   "end": 1795711694.5743968
  },
  "pvt_tt_0_3.45_set": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795900457.9772162,
   "pid": 372771,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_0_3.45_set",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795902164.4918962
  },
  "pvt_tt_0_3.45_rxs": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795902184.7456107,
+  "pid": 373910,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_0_3.45_rxs",
+  "backfill": false
  },
  "pvt_tt_0_3.45_tx": {
   "state": "ok",
@@ -5622,12 +5654,22 @@
   "end": 1795711965.6855628
  },
  "pvt_tt_27_3.15_set": {
-  "state": "wait",
-  "threads": 4
+  "state": "ok",
+  "threads": 4,
+  "start": 1795901190.744177,
+  "pid": 373165,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.15_set",
+  "backfill": false,
+  "rc": 0,
+  "end": 1795902756.8185089
  },
  "pvt_tt_27_3.15_rxs": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795902807.142839,
+  "pid": 374171,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.15_rxs",
+  "backfill": false
  },
  "pvt_tt_27_3.15_tx": {
   "state": "ok",
@@ -5650,12 +5692,22 @@
   "end": 1795713210.9693255
  },
  "pvt_tt_27_3.30_set": {
-  "state": "wait",
-  "threads": 4
+  "state": "ok",
+  "threads": 4,
+  "start": 1795901622.5141983,
+  "pid": 373360,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.30_set",
+  "backfill": false,
+  "rc": 0,
+  "end": 1795903108.1821623
  },
  "pvt_tt_27_3.30_rxs": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795903148.490384,
+  "pid": 374336,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.30_rxs",
+  "backfill": false
  },
  "pvt_tt_27_3.30_tx": {
   "state": "ok",
@@ -5678,12 +5730,22 @@
   "end": 1795713331.4614987
  },
  "pvt_tt_27_3.45_set": {
-  "state": "wait",
-  "threads": 4
+  "state": "ok",
+  "threads": 4,
+  "start": 1795901712.8905337,
+  "pid": 373571,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.45_set",
+  "backfill": false,
+  "rc": 0,
+  "end": 1795903198.5863729
  },
  "pvt_tt_27_3.45_rxs": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795903248.9093068,
+  "pid": 374434,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_27_3.45_rxs",
+  "backfill": false
  },
  "pvt_tt_27_3.45_tx": {
   "state": "ok",
@@ -5706,12 +5768,22 @@
   "end": 1795714134.9215662
  },
  "pvt_tt_70_3.15_set": {
-  "state": "wait",
-  "threads": 4
+  "state": "ok",
+  "threads": 4,
+  "start": 1795901803.2820492,
+  "pid": 373726,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_70_3.15_set",
+  "backfill": false,
+  "rc": 0,
+  "end": 1795903409.4470863
  },
  "pvt_tt_70_3.15_rxs": {
-  "state": "wait",
-  "threads": 4
+  "state": "run",
+  "threads": 4,
+  "start": 1795903449.5191646,
+  "pid": 374558,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_tt_70_3.15_rxs",
+  "backfill": false
  },
  "pvt_tt_70_3.15_tx": {
   "state": "ok",
@@ -8394,7 +8466,7 @@
   "end": 1795889977.0921986
  },
  "_sched": {
-  "beat": 1795900528.386602,
+  "beat": 1795904142.323508,
   "pid": 276616
  }
 }
