@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FSK Radio Explainer</title>
 <meta name="description" content="Interactive explainer for a 433 MHz FSK transceiver on a 2×2 Tiny Tapeout analog tile (GF180MCU): oscillator, transmitter and zero-IF receiver, with simulated waveforms.">
-<!-- social preview: no hosted address or og:image yet (README.md, Publishing) -->
+<!-- social preview: the page lives at zerotoasiccourse.com/fsk-radio/ (docs/explainer/publish.sh), og-image.png next to it -->
+<link rel="canonical" href="https://zerotoasiccourse.com/fsk-radio/">
 <meta property="og:title" content="An FSK radio on a tiny open-source chip">
 <meta property="og:description" content="Explore a 433 MHz FSK transceiver on a Tiny Tapeout chip, from the ring oscillator to the received bits, with simulated waveforms.">
+<meta property="og:image" content="https://zerotoasiccourse.com/fsk-radio/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A 3D render of the FSK radio chip's layout, titled FSK Radio">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://zerotoasiccourse.com/fsk-radio/">
 <meta property="og:site_name" content="Zero to ASIC Course">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -251,9 +257,9 @@ table.bits td{text-align:center; padding:.35rem 0; border-radius:6px; background
 .fbit{cursor:pointer} .fbit:hover{stroke:var(--sig)}
 .sidex{margin-top:auto}   /* the More page's picture sits at the foot of the text column */
 .morethumb{position:relative; display:block; max-width:26rem; border-radius:10px; overflow:hidden; border:1px solid var(--line)} .morethumb img{display:block; width:100%; height:auto} .morethumb span{position:absolute; left:.6rem; bottom:.5rem; background:#0c0818cc; color:var(--sig); font-weight:600; font-size:.85rem; padding:.2rem .6rem; border-radius:6px} .morethumb:hover{border-color:var(--sig)}
-.morelist{display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:.6rem}
-.morelist a{display:flex; flex-direction:column; gap:.2rem; padding:.7rem .9rem; border:1px solid var(--line); border-radius:10px; background:var(--panel2); text-decoration:none; color:var(--text)}
-.morelist a:hover{border-color:var(--sig)} .morelist b{color:var(--sig)} .morelist span{color:var(--muted); font-size:.85rem}
+.morelist{display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:.45rem}
+.morelist a{display:flex; flex-direction:column; gap:.1rem; padding:.45rem .7rem; border:1px solid var(--line); border-radius:10px; background:var(--panel2); text-decoration:none; color:var(--text)}
+.morelist a:hover{border-color:var(--sig)} .morelist b{color:var(--sig); font-size:.92rem} .morelist span{color:var(--muted); font-size:.78rem; line-height:1.3}
 .dist .seg button[disabled]{cursor:not-allowed}
 .iqrow{display:flex; gap:1rem; align-items:center; flex-wrap:wrap} .iqbox{flex:0 1 19rem; min-width:13rem} svg.iq{width:100%; height:auto; display:block; background:#090612; border-radius:8px}
 .iqro{flex:1 1 12rem; grid-template-columns:1fr}
@@ -836,47 +842,59 @@ function figLo() {
       {d: dec(g.a3), color: '#5d4f86', label: 'a3', w: .8, op: .35}, {d: dec(g.a4), color: '#5d4f86', label: 'a4', w: .8, op: .35}], xl: 'time (ns)', yl: 'V', h: 240}), 'sims.py ring: extracted core, tt');
 }
 /* the frequency translation: the source at the antenna around 433.92 MHz, then the I/Q mixer outputs (I + jQ) at baseband */
-/* the mixer as an animation on one frequency axis, 0 to 1 GHz: the signal at 433.92 MHz multiplied by the LO splits into
-   the difference (slides down to ±100 kHz) and the sum (up to 868 MHz, which the filter removes). Frequencies exact; motion illustrative */
-const MX = {T: 7000};
-function mixAnim() {
-  const W = GEO.w, F = GEO.f, H = Math.round(F * 10), L = 30, R = 30, sx = f => L + f / 1000 * (W - L - R), y0 = H - Math.round(F * 2.6);
-  let g = `<svg class="strip" id="mxsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Mixing moves the 433.92 MHz signal down to plus and minus 100 kHz, and a copy up to 868 MHz which the filter removes">`;
-  g += `<rect id="mxlpf" x="${sx(0)}" y="${F * 1.6}" width="${Math.max(6, sx(15) - sx(0))}" height="${y0 - F * 1.6}" fill="#3cc4a822" opacity="0"/>`;
-  g += `<line x1="${sx(0)}" x2="${sx(1000)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/>`;
-  for (const f of [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]) g += `<line x1="${sx(f)}" x2="${sx(f)}" y1="${y0}" y2="${y0 + 5}" stroke="#5d4f86"/><text x="${sx(f)}" y="${y0 + F + 4}" fill="#9f94bb" font-size="${F * .85}" text-anchor="middle">${f}</text>`;
-  g += `<text x="${(sx(0) + sx(1000)) / 2}" y="${H - 4}" fill="#9f94bb" font-size="${F * .85}" text-anchor="middle">frequency (MHz)</text>`;
-  g += `<line x1="${sx(433.92)}" x2="${sx(433.92)}" y1="${F * 2}" y2="${y0}" stroke="var(--lo)" stroke-width="2" stroke-dasharray="5 4"/><text x="${sx(433.92) - 6}" y="${F * 2.6}" fill="var(--lo)" font-size="${F * .9}" text-anchor="end">LO 433.92 MHz (the ring)</text>`;
-  const bar = (id, col, lab, ly) => `<g id="${id}"><rect x="-3" y="${-F * 4}" width="6" height="${F * 4}" fill="${col}"/><text x="0" y="${-F * ly}" fill="${col}" font-size="${F * .9}" text-anchor="middle">${lab}</text></g>`;   // ly: each label at its own height, so they don't pile up at 434 MHz
-  g += bar('mxsig', 'var(--tx)', 'signal', 5.6) + bar('mxdiff', 'var(--rx)', 'difference: ±100 kHz', 4.4) + bar('mxsum', '#81749e', 'sum: 868 MHz', 4.4);
-  g += `<text id="mxcap" x="${sx(1000)}" y="${F * 1.2}" fill="#f1edf8" font-size="${F * .9}" text-anchor="end"></text>`;
-  return g + '</svg>';
+/* how a mixer works, in two tabs. Time: the carrier, the two LO squares (the switches pass, +1, or swap, −1, the wires;
+   Q 72° after I, as the ring's taps), and each mixer's output low-passed: one slow cycle, I and Q 72° apart, and which one
+   leads swaps when the signal moves from above to below the LO. Drawn with 13 / 11 against 12 cycles so the cycles can be
+   seen; the maths is exact (sign of each LO times the RF, then a moving average over one LO period).
+   Frequency: where the signal and the LO are, and where the mixer puts them; to scale, with a zoom either side of the LO */
+const MXQ = 72 * Math.PI / 180;
+function mixTime(below) {
+  const N = 2400, fr = below ? 10 : 14, fl = 12, x = [], rf = [], li = [], lq = [], pi = [], pq = [];   // 2 slow cycles in the window
+  for (let k = 0; k < N; k++) { const t = k / (N - 1); x.push(t * 100); rf.push(Math.sin(2 * Math.PI * fr * t));
+    li.push(Math.sin(2 * Math.PI * fl * t + 1e-9) >= 0 ? 1 : -1); lq.push(Math.sin(2 * Math.PI * fl * t - MXQ) >= 0 ? 1 : -1); pi.push(rf[k] * li[k]); pq.push(rf[k] * lq[k]); }
+  const lp = a => { const w = Math.round(2 * N / fl), o = []; let acc = 0; for (let k = 0; k < N; k++) { acc += a[k]; if (k >= w) acc -= a[k - w]; o.push(k >= w ? acc / w * 1.57 : NaN); } return o; };   // averaged over two LO periods
+  const oi = lp(pi), oq = lp(pq), G = 2.6, at = (y, k) => y.map(v => v - k * G);
+  return plot({series: [{d: {x, y: at(rf, 0)}, color: 'var(--tx)', label: 'the signal (RF)', w: 1.3},
+      {d: {x, y: at(li, 1)}, color: 'var(--rx)', label: 'I LO', w: 1.2}, {d: {x, y: at(lq, 2)}, color: 'var(--sig2)', label: 'Q LO (72° later)', w: 1.2},
+      {d: {x, y: at(oi, 3)}, color: 'var(--rx)', label: 'I mixer, low-passed', w: 2.4}, {d: {x, y: at(oq, 3)}, color: 'var(--sig2)', label: 'Q mixer, low-passed', w: 2.4}],
+    xl: 'time (one window, drawn with a few cycles)', yl: '', h: 330, yfmt: () => '', xfmt: () => '', ylim: [-3 * G - 1.4, 1.3]}) +
+    `<p>${below ? 'Signal below the LO: <b>I leads</b>, the slow cycle reaches each point in I first, 72° before Q.' : 'Signal above the LO: <b>Q leads</b>, the slow cycle reaches each point in Q first, 72° before I.'} Each mixer alone gives the same slow sine either way; only the order of the two tells a 1 from a 0.</p>`;
 }
-function mixFrame(now) {
-  const svg = $('mxsvg'); if (!svg) return;
-  const W = +svg.getAttribute('width'), H = +svg.getAttribute('height'), F = GEO.f, L = 30, R = 30, sx = f => L + f / 1000 * (W - L - R), y0 = H - Math.round(F * 2.6);
-  const u = ((now - anim.t0) % MX.T) / MX.T, ease = v => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v), m = ease((u - .25) / .35);
-  const put = (id, f, op) => { const e = $(id); e.setAttribute('transform', `translate(${sx(f)} ${y0})`); e.setAttribute('opacity', op); };
-  put('mxsig', 433.92, u < .25 ? 1 : .35);
-  put('mxdiff', 433.92 * (1 - m), u < .25 ? 0 : 1);
-  { const t = $('mxdiff').querySelector('text'), near = 433.92 * (1 - m) < 120; t.setAttribute('text-anchor', near ? 'start' : 'middle'); t.setAttribute('x', near ? 6 : 0); }   // near 0 MHz the label sits right of its bar
-  put('mxsum', 433.92 * (1 + m), u < .25 ? 0 : u < .75 ? 1 : Math.max(.12, 1 - (u - .75) * 6));
-  $('mxlpf').setAttribute('opacity', u > .7 ? 1 : 0);
-  $('mxcap').textContent = u < .25 ? 'the signal arrives at 433.92 MHz' : u < .62 ? 'multiplied by the LO: copies at the difference and the sum' : u < .75 ? 'the difference lands at ±100 kHz' : 'the filters keep ±100 kHz and remove 868 MHz';
+function mixFreq(below) {
+  const W = GEO.w, F = GEO.f, rowH = Math.round(F * 7.5), rgap = Math.round(F * 2.4), H = 2 * rowH + rgap + Math.round(F * 3.4), Lw = Math.round(W * .6), gap = Math.round(F * 3.5), Zx0 = Lw + gap, Zw = W - Zx0 - 14, L = 10;
+  const sx = f => L + f / 1000 * (Lw - L - 8), zx = k => Zx0 + (k + 200) / 400 * Zw;   // wide axis in MHz; zoom in kHz around the LO (row 1) or 0 (row 2)
+  const off = below ? -100 : 100;
+  let g = `<svg class="strip" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Before the mixer the signal is 100 kHz ${below ? 'below' : 'above'} the 433.92 MHz LO; after it, at ${off} kHz, with a copy at 868 MHz that the filters remove">`;
+  const bar = (x, y, h, col, op = 1) => `<rect x="${x - 3}" y="${y - h}" width="6" height="${h}" fill="${col}" opacity="${op}"/>`;
+  const txt = (x, y, t, col, a = 'middle', sz = .85) => `<text x="${x}" y="${y}" fill="${col}" font-size="${F * sz}" text-anchor="${a}">${t}</text>`;
+  [['at the antenna', 0], ['after the mixers', 1]].forEach(([name, r]) => {
+    const y0 = (r + 1) * rowH + r * rgap, top = y0 - rowH + F * 2.6;
+    g += txt(L, top - F * 1.4, name, '#f1edf8', 'start', .95);
+    g += `<line x1="${sx(0)}" x2="${sx(1000)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/><line x1="${zx(-200)}" x2="${zx(200)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/>`;
+    for (const f of [0, 200, 400, 600, 800]) g += `<line x1="${sx(f)}" x2="${sx(f)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(sx(f), y0 + F + 2, f, '#9f94bb');
+    for (const k of [-100, 0, 100]) g += `<line x1="${zx(k)}" x2="${zx(k)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(zx(k), y0 + F + 2, (r ? '' : k > 0 ? '+' : '') + (r ? k : k === 0 ? 'LO' : k), '#9f94bb');
+    const bh = rowH - F * 3.2;
+    if (r === 0) {
+      g += `<line x1="${sx(433.92)}" x2="${sx(433.92)}" y1="${top}" y2="${y0}" stroke="var(--lo)" stroke-dasharray="4 3" stroke-width="1.5"/>` + bar(sx(433.92) + 5, y0, bh, 'var(--tx)') + txt(sx(433.92) + 10, top + F * .4, 'signal and LO, 433.92 MHz', 'var(--tx)', 'start');
+      g += `<line x1="${zx(0)}" x2="${zx(0)}" y1="${top}" y2="${y0}" stroke="var(--lo)" stroke-dasharray="4 3" stroke-width="1.5"/>` + txt(zx(0), top - F * .3, 'LO', 'var(--lo)');
+      g += bar(zx(off), y0, bh, 'var(--tx)') + txt(zx(off), top + F * .4, `${below ? '−' : '+'}100 kHz: a ${below ? '0' : '1'}`, 'var(--tx)');
+    } else {
+      g += `<rect x="${sx(0)}" y="${top}" width="${Math.max(5, sx(0.15) - sx(0))}" height="${y0 - top}" fill="#3cc4a822"/>`;
+      g += bar(sx(0) + 3, y0, bh, 'var(--rx)') + txt(sx(0) + 10, top + F * .4, 'difference: kept', 'var(--rx)', 'start');
+      g += bar(sx(867.84), y0, bh * .7, '#81749e', .5) + txt(sx(867.84), top + F * 1.6, 'sum, 868 MHz: filtered away', '#81749e');
+      g += `<rect x="${zx(-143)}" y="${top}" width="${zx(-8.5) - zx(-143)}" height="${y0 - top}" fill="#3cc4a818"/><rect x="${zx(8.5)}" y="${top}" width="${zx(143) - zx(8.5)}" height="${y0 - top}" fill="#3cc4a818"/>`;
+      g += bar(zx(off), y0, bh, 'var(--rx)') + txt(zx(off), top + F * .4, `${off > 0 ? '+' : '−'}100 kHz`, 'var(--rx)');
+    }
+  });
+  g += txt(sx(500), H - 4, 'frequency (MHz)', '#9f94bb') + txt(zx(0), H - 4, 'zoom: offset (kHz)', '#9f94bb');
+  return g + '</svg>' + `<p>On the left everything is to scale: the signal and the LO sit on top of each other at 433.92 MHz, and the mixer moves the signal to almost 0 Hz, with a copy at 868 MHz. The zoom on the right shows the 100 kHz that matters: ${below ? 'below' : 'above'} the LO before, ${below ? '−' : '+'}100 kHz after. The I and Q pair keeps the sign; one mixer alone would fold −100 onto +100.</p>`;
 }
-/* the mixer in time: a carrier, the LO as a square wave (the switches either pass the RF or swap its wires: ×+1 or ×−1),
-   their product, and that product low-passed. Drawn with 13 and 12 cycles in the window so the cycles can be seen; the
-   maths is exact (sign of the LO times the RF, then a moving average over one LO period) */
 function figMixer() {
-  const below = !!S.mxBelow, N = 1600, fr = below ? 11 : 13, fl = 12, x = [], rf = [], lo = [], pr = [], lp = [];
-  for (let i = 0; i < N; i++) { const t = i / (N - 1); x.push(t * 100); rf.push(Math.sin(2 * Math.PI * fr * t)); lo.push(Math.sin(2 * Math.PI * fl * t + 1e-9) >= 0 ? 1 : -1); pr.push(rf[i] * lo[i]); }
-  const win = Math.round(N / fl); let acc = 0;
-  for (let i = 0; i < N; i++) { acc += pr[i]; if (i >= win) acc -= pr[i - win]; lp.push(i >= win ? acc / win * 1.57 : NaN); }
-  const ln = (rows, gap) => lanes(rows.map(([y, l, c]) => [{x, y}, l, c]), gap);
-  return `<div class="segrow"><span>The signal is</span><div class="seg small" role="group" aria-label="signal above or below the LO">${[[0, 'above the LO (13 vs 12 cycles)'], [1, 'below the LO (11 vs 12 cycles)']].map(([v, n]) => `<button type="button" data-mxbelow="${v}" aria-pressed="${+below === v}">${n}</button>`).join('')}</div></div>` +
-    fig('in time: the LO chops the carrier, and a low-pass leaves the difference', plot({series: ln([[rf, 'the signal (RF)', 'var(--tx)'], [lo, 'LO: the switches pass (+1) or swap (−1) the wires', 'var(--lo)'], [pr, 'RF × LO: the mixer output', 'var(--sig2)'], [lp, 'after the low-pass: one slow cycle', 'var(--rx)']], 2.6),
-      xl: 'time (one window, drawn with a few cycles)', yl: '', h: 330, yfmt: () => '', xfmt: () => ''}), 'illustration: exact maths, slow frequencies') +
-    fig('in frequency: 433.92 MHz moves down to ±100 kHz', mixAnim(), 'illustration, frequencies to scale');
+  const below = !!S.mxBelow, tab = S.mxTab || 'time';
+  const segs = (key, opts, cur) => `<div class="seg small" role="group">${opts.map(([v, n]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur === v}">${n}</button>`).join('')}</div>`;
+  return `<div class="segrow">${segs('mxtab', [['time', 'Time'], ['freq', 'Frequency']], tab)}<span>The signal is</span>${segs('mxbelow', [[0, 'above the LO: a 1'], [1, 'below the LO: a 0']], +below)}</div>` +
+    (tab === 'time' ? fig('in time: the LO chops the carrier, and a low-pass leaves one slow cycle in each mixer', mixTime(below), 'illustration: exact maths, slow frequencies')
+      : fig('in frequency: where the signal is, and where the mixers put it', mixFreq(below), 'illustration, to scale'));
 }
 function figSpec(story) {
   if (!D.rx || !D.rx.length || !rxr().spec) return NODATA('receiver');
@@ -942,12 +960,12 @@ function bitRows(r, data, dec1) {
     g += cell(i, 1, (v > 0 ? '+' : '') + v, '#1e1636', '#f1edf8');
     g += cell(i, 2, dec1[i], dec1[i] ? '#f0954a33' : '#5cc8da22', ok ? (dec1[i] ? 'var(--tx)' : 'var(--sig)') : 'var(--bad)', ok ? '' : 'var(--bad)');
   });
-  return g + `<text x="${(sx(0) + sx(bw)) / 2}" y="${rh * 1.7}" fill="#81749e" font-size="${F * .8}" text-anchor="middle">preamble: ${r.sign > 0 ? 'up' : 'down'} = 1</text></svg>`;
+  return g + '</svg>';
 }
 function figDec() {
   if (!D.rx || !D.rx.length) return NODATA('receiver');
   const r = rxr(), d = decRun(r), data = r.bits.slice(1), dec1 = r.counts.map(c => (r.sign * c > 0 ? 1 : 0));
-  let h = `<div class="readouts">${ro('bit errors', `${r.errors} of ${data.length}`, r.errors ? 'bad' : 'good')}${ro('first bit', 'preamble (settling)')}</div>`;
+  let h = `<div class="readouts">${ro('bit errors', `${r.errors} of ${data.length}`, r.errors ? 'bad' : 'good')}${ro('preamble (first bit, a 1)', `counted ${r.sign > 0 ? 'up' : 'down'}: ${r.sign > 0 ? 'up' : 'down'} = 1`)}</div>`;
   h += fig('the RP2350\'s quadrant counter', plot({series: [{d: d.cnt, color: 'var(--mcu)', w: 2}], xl: 'time (µs)', yl: 'count', h: 180, bands: bitBands(r).map(b => ({x0: b.x0 + (r.delay_us || 0), x1: b.x1 + (r.delay_us || 0), color: b.color})), vl: tcur(), xlim: [0, r.t1]}), lvlName(r));
   h += fig('each bit: what was sent, the count in its 20 µs, what the decoder decided', bitRows(r, data, dec1), 'rx_chain.fsk_analyse');
   if (D.ber) {
@@ -1256,7 +1274,6 @@ const anim = {
     requestAnimationFrame(t => anim.frame(t));
     if (!S.playing) this.t0 += now - (this._last || now);   // paused (p): the clock stands still
     this._last = now;
-    if (S.block === 'mixer') mixFrame(now);
     if (!D || !S.block || !B[S.block].power || !D.rx || !D.rx.length) return;
     const r = rxr(), d = decRun(r), t = ((now - this.t0) / 1000 * ANIM_US) % r.t1;   // loops straight back to the start
     document.querySelectorAll('.plot').forEach(el => {
@@ -1272,11 +1289,14 @@ const anim = {
     $('iqtrail').setAttribute('points', pts);
     const x = px(t), y = py(t);
     $('iqarm').setAttribute('x2', x); $('iqarm').setAttribute('y2', y); $('iqdot').setAttribute('cx', x); $('iqdot').setAttribute('cy', y);
-    const qi = at(d.q_i, t) > 1.65, qq = at(d.q_q, t) > 1.65, quad = qi ? (qq ? 0 : 3) : (qq ? 1 : 2);   // which quadrant the limiters say
+    // the quadrant and the direction follow the arrow itself: the limiters' outputs lag it slightly (comparator delay and
+    // hysteresis), which made the shading and the readout flicker as the arrow crossed an axis
+    const qi = x > 0, qq = y < 0, quad = qi ? (qq ? 0 : 3) : (qq ? 1 : 2);
     for (let k = 0; k < 4; k++) $('iqq' + k).setAttribute('fill', k === quad ? '#ffd16622' : '#ffffff00');
-    const bi = Math.min(r.bits.length - 1, Math.floor(t / BITW(r))), c = at(d.cnt, t), c0 = at(d.cnt, Math.max(0, t - 3));
+    const bi = Math.min(r.bits.length - 1, Math.floor(t / BITW(r))), c = at(d.cnt, t);
+    const ang = tt => Math.atan2(-py(tt), px(tt)), da = ((ang(t) - ang(Math.max(0, t - 2)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;   // angle turned over the last 2 µs
     $('iqbit').textContent = `${r.bits[bi]}${bi === 0 ? ' (preamble)' : ''}`;
-    $('iqdir').textContent = c > c0 + 0.5 ? 'anticlockwise' : c < c0 - 0.5 ? 'clockwise' : '–';
+    $('iqdir').textContent = da > 0.3 ? 'anticlockwise' : da < -0.3 ? 'clockwise' : '–';
     $('iqcnt').textContent = Math.round(c);
   }
 };
@@ -1285,6 +1305,8 @@ const anim = {
 document.addEventListener('click', e => {
   const fb = e.target.closest('[data-fbit]');
   if (fb) { const b = (S.fbits || FBITS0).slice(); b[+fb.dataset.fbit] ^= 1; S.fbits = b; render(); interacted('explainer_fbit', {}); return; }
+  const mt = e.target.closest('[data-mxtab]');
+  if (mt) { S.mxTab = mt.dataset.mxtab; render(); return; }
   const mb = e.target.closest('[data-mxbelow]');
   if (mb) { S.mxBelow = +mb.dataset.mxbelow; render(); return; }
   if (e.target.closest('[data-carryzoom]')) { S.carryZoom = !S.carryZoom; render(); return; }

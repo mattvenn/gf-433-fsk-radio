@@ -59,4 +59,11 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from the netli
 These are as in the OOK explainer: the same Google Analytics 4 stream (`G-2HQ02ESFZB`, only on a real web host) and the same newsletter box. Its events are `explainer_step`, `explainer_power` (the level buttons), `explainer_frac` (the ΣΔ slider) and `newsletter_*`. Links carry `utm_source=fsk_explainer`.
 
 ## Publishing
-At the time of writing the page has no hosted address yet, so there is no canonical link, `og:url` or `og:image`. When it gets one, add them as in the OOK explainer's `publish.sh` and template head.
+The page is meant to be served at <https://zerotoasiccourse.com/fsk-radio/>, the address its social-preview tags (`og:*`, `twitter:card`, canonical) point to. `docs/explainer/publish.sh` copies three files into the website repo's `static/fsk-radio/`:
+- `explainer.html`, as `index.html`;
+- `og-image.png`: 1280×640, the 3D render with an "FSK Radio" title, made with PIL from `docs/render.png`;
+- `gf433_spin.mp4`, into `explainer/`, where the page loads it from.
+
+Commit there and deploy with its `build.sh`. After a deploy, check the preview with each platform's card validator (LinkedIn Post Inspector, the Facebook Sharing Debugger): they cache the first version they see.
+
+Google Analytics only runs on the real web host, so the website copy reports to the course's stream. The newsletter box works there too. The claude.ai preview has both turned off.
