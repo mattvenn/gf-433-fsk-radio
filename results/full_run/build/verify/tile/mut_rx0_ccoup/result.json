@@ -1,0 +1,32 @@
+{
+ "name": "mut_rx0_ccoup",
+ "flags": [],
+ "case": {
+  "kind": "rx0",
+  "rx0": true,
+  "rx_en": 1,
+  "step": 2e-11,
+  "tstop": 2.2e-05,
+  "tskip": 6e-06,
+  "pre": "rxset_c_tt",
+  "hold": 1.23479,
+  "save": "v(uo_out4) v(uo_out5) v(oi_p) v(oi_n) v(oq_p) v(oq_n) v(bi_p) v(bi_n) v(bq_p) v(bq_n) v(vap) v(nb) v(a2)",
+  "threads": 4,
+  "est": 13500,
+  "ccoup_from": "budget",
+  "mut": true
+ },
+ "deck_temp": 27.0,
+ "deck_vsa": 3.3,
+ "deck_vsd": 3.3,
+ "runtime_s": 11669.0,
+ "q_i_edges": 0,
+ "q_i_level": 3.299999994599282,
+ "q_q_edges": 0,
+ "q_q_level": 2.1249672021997185e-07,
+ "oi_mean": -0.0024432631426302056,
+ "oi_pp": 0.0023235281250144624,
+ "oq_mean": -0.022359126783103287,
+ "oq_pp": 0.012330612619245507,
+ "window_us": 16.0
+}
