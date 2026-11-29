@@ -675,26 +675,26 @@
   {
    "area": "gap 2 noise",
    "check": "extracted chain -112.0 dBm, NF 7.3 dB: errors vs the model",
-   "status": "FAIL",
-   "detail": "8 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.16 (P[>=] 0.53, P[<=] 0.62), glitches 4"
+   "status": "PASS",
+   "detail": "12 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.16 (P[>=] 0.35, P[<=] 0.76), glitches 4"
   },
   {
    "area": "gap 2 noise",
    "check": "extracted chain -112.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
    "status": "PASS",
-   "detail": "4 glitches (< 1 us) in 72 bits"
+   "detail": "4 glitches (< 1 us) in 96 bits"
   },
   {
    "area": "gap 2 noise",
    "check": "extracted chain -110.0 dBm, NF 7.3 dB: errors vs the model",
-   "status": "FAIL",
-   "detail": "4 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.081 (P[>=] 0.55, P[<=] 0.65), glitches 0"
+   "status": "PASS",
+   "detail": "7 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.081 (P[>=] 0.26, P[<=] 0.85), glitches 0"
   },
   {
    "area": "gap 2 noise",
    "check": "extracted chain -110.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
    "status": "PASS",
-   "detail": "0 glitches (< 1 us) in 72 bits"
+   "detail": "0 glitches (< 1 us) in 96 bits"
   },
   {
    "area": "gap 2 noise",
@@ -1057,6 +1057,12 @@
    "detail": "edges q_i / q_q 0 / 0 in 16 us; baseband p-p I / Q 2 / 8 mV"
   },
   {
+   "area": "gap 5 coupling",
+   "check": "tile, noiseless -105 dBm (where the budget is defined), 4 bits: 0 errors, 0 glitches",
+   "status": "pending",
+   "detail": ""
+  },
+  {
    "area": "gap 6 FSK",
    "check": "tile fsk_c_tt_-95_n16: 0 bit errors, no glitches",
    "status": "PASS",
@@ -1067,6 +1073,12 @@
    "check": "tile fsk_c_tt_-70_n4: 0 bit errors, no glitches",
    "status": "PASS",
    "detail": "0 / 4 errors, counts [-8, 8, -8, -8, 8, -8], sign -1, delay 0.50 us, glitches 0"
+  },
+  {
+   "area": "gap 6 FSK",
+   "check": "tile fsk_c_tt_-105_n4",
+   "status": "pending",
+   "detail": "pending"
   },
   {
    "area": "gap 6 FSK",
@@ -1229,8 +1241,8 @@
   {
    "area": "gap 2 noise",
    "mutation": "NF 0 dB (errors must fall): -110.0 dBm",
-   "status": "pending",
-   "detail": "not judged: the nominal run at -110.0 dBm does not pass (4 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.081 (P[>=] 0.55, P[<=] 0.65), glitches 0)"
+   "status": "MISSED",
+   "detail": "1 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.081 (P[>=] 1, P[<=] 0.029), glitches 0; nominal 7 / 64"
   },
   {
    "area": "gap 2 noise",
@@ -1276,9 +1288,9 @@
   },
   {
    "area": "gap 5 coupling",
-   "mutation": "tile: 10 x budget cap q_i -> most sensitive node: the no-input run toggles",
-   "status": "MISSED",
-   "detail": "edges 0 / 0"
+   "mutation": "tile: 10 x budget cap q_i -> most sensitive node at -105 dBm: decodes worse",
+   "status": "pending",
+   "detail": ""
   },
   {
    "area": "gap 6 FSK",
@@ -1303,16 +1315,22 @@
    "mutation": "fsk_c_tt_-70_n4: preamble inverted (the decoder learns the wrong sign)",
    "status": "caught",
    "detail": "4 / 4 errors"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-105_n4: reference data inverted (errors must be all bits)",
+   "status": "pending",
+   "detail": ""
   }
  ],
  "counts": {
-  "PASS": 175,
-  "FAIL": 5,
-  "pending": 0
+  "PASS": 177,
+  "FAIL": 3,
+  "pending": 2
  },
  "mut_counts": {
   "caught": 35,
   "MISSED": 1,
-  "pending": 1
+  "pending": 2
  }
 }
