@@ -1,8 +1,4 @@
-[tail: last 200 lines of 122885 bytes]
-11:34:28 start mx_ref_ff_w700 (backfill) (1 thr, est 6 min; load 26.9 + 1, declared 29)
-11:37:49 done mx_ref_ff_w512 (rc 0, 5.9 min)
-11:37:49 start mx_ref_ff_sd64 (backfill) (1 thr, est 6 min; load 25.6 + 1, declared 29)
-11:39:50 done mx_ref_ff_w513 (rc 0, 5.9 min)
+[tail: last 200 lines of 123158 bytes]
 11:39:50 start mx_ref_ff_vctrl (backfill) (1 thr, est 6 min; load 26.0 + 1, declared 29)
 11:40:21 done mx_ref_ff_w700 (rc 0, 5.9 min)
 11:41:21 start pw_mesh_p0.25 (backfill) (1 thr, est 1 min; load 26.5 + 1, declared 29)
@@ -199,3 +195,7 @@
 02:45:31 start pvt_ss_27_3.15_rxs (4 thr, est 225 min; load 24.0 + 4, declared 27)
 03:11:37 done pvt_ss_27_3.30_set (rc 0, 28.4 min)
 03:12:38 start pvt_ss_27_3.30_rxs (4 thr, est 225 min; load 24.0 + 4, declared 27)
+04:44:09 exited fsk_c_tt_-95_n16 (adopted; check its log)
+04:45:30 start pvt_ss_27_3.45_set (4 thr, est 33 min; load 23.9 + 4, declared 28)
+05:13:36 done pvt_ss_27_3.45_set (rc 0, 28.1 min)
+05:14:47 start pvt_ss_27_3.45_rxs (4 thr, est 225 min; load 23.9 + 4, declared 28)
