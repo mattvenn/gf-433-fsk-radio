@@ -1,11 +1,4 @@
-[tail: last 200 lines of 124743 bytes]
-11:45:13 done mx_ref_ff_sd64 (rc 0, 7.4 min)
-11:45:13 start pw_solve_p0.5 (backfill) (2 thr, est 2 min; load 25.4 + 2, declared 29)
-11:45:23 done mx_ref_ff_vctrl (rc 0, 5.5 min)
-11:46:04 done pw_solve_p0.5 (rc 0, 0.8 min)
-11:46:04 start pw_solve_p0.25 (backfill) (2 thr, est 2 min; load 25.6 + 2, declared 28)
-11:48:35 start te_rxh_c_tt_-70_p (3 thr, est 180 min; load 24.8 + 3, declared 31)
-11:49:05 done pw_solve_p0.25 (rc 0, 3.0 min)
+[tail: last 200 lines of 125169 bytes]
 11:50:05 start pw_solve_p0.5_mut_via (backfill) (2 thr, est 2 min; load 25.6 + 2, declared 31)
 11:50:46 done pw_solve_p0.5_mut_via (rc 0, 0.7 min)
 11:50:46 start pw_solve_p0.5_mut_narrow (backfill) (2 thr, est 2 min; load 25.6 + 2, declared 31)
@@ -199,3 +192,10 @@
 06:36:46 start pvt_ff_0_3.30_rxs (4 thr, est 225 min; load 23.9 + 4, declared 28)
 06:55:00 done pvt_ff_0_3.45_set (rc 0, 28.1 min)
 06:56:41 start pvt_ff_0_3.45_rxs (4 thr, est 225 min; load 24.0 + 4, declared 28)
+08:22:21 done pvt_ss_27_3.45_rxs (rc 0, 187.6 min)
+08:23:52 start pvt_ff_27_3.15_set (4 thr, est 33 min; load 24.0 + 4, declared 28)
+08:38:15 job file reloaded
+08:53:29 done pvt_ff_27_3.15_set (rc 0, 29.6 min)
+08:54:59 start pvt_ss_0_3.45_rxs (4 thr, est 225 min; load 23.9 + 4, declared 28)
+09:02:51 done pvt_ss_70_3.15_rxs (rc 0, 190.6 min)
+09:04:21 start pvt_ff_27_3.15_rxs (4 thr, est 225 min; load 23.9 + 4, declared 28)
