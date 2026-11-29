@@ -1,6 +1,4 @@
-[tail: last 200 lines of 126496 bytes]
-14:37:43 done rx0_c_tt (rc 0, 279.4 min)
-14:37:43 done te_rx_c_tt_-70_p (rc 0, 202.8 min)
+[tail: last 200 lines of 126597 bytes]
 14:37:44 start pvt_tt_0_3.30_tx (1 thr, est 70 min; load 26.6 + 1, declared 25)
 14:37:54 start pvt_tt_0_3.45_tx (1 thr, est 70 min; load 26.8 + 1, declared 26)
 14:38:14 start pvt_tt_27_3.15_tx (1 thr, est 70 min; load 26.9 + 1, declared 27)
@@ -199,3 +197,5 @@
 10:32:12 start pvt_ff_70_3.30_rxs (4 thr, est 225 min; load 24.0 + 4, declared 28)
 10:45:05 done pvt_ff_70_3.45_set (rc 0, 26.6 min)
 10:46:36 start pvt_ff_70_3.45_rxs (4 thr, est 225 min; load 23.9 + 4, declared 28)
+12:09:26 done pvt_ff_27_3.15_rxs (rc 0, 185.1 min)
+12:13:06 done pvt_ss_0_3.45_rxs (rc 0, 198.1 min)
