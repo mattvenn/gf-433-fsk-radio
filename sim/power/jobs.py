@@ -13,11 +13,14 @@ JOBS = [
     dict(name='pg_rdson', cmd=C + 'python3 sim/power/pg_rdson.py', threads=1, est=10),
     dict(name='mesh_p0.5', cmd=C + 'python3 sim/power/mesh.py 0.5', threads=1, est=20),
     dict(name='mesh_p0.25', cmd=C + 'python3 sim/power/mesh.py 0.25', threads=1, est=60),
-    # mutations (the checker must move the right way): the TX ground's single via path cut; the VAPWR stripe
-    # over the LNA (x 118.1) narrowed from 2 to 1 um; every sheet R doubled
-    dict(name='mesh_mut_via', cmd=C + "MUT=mut_via MUT_CUT='233.0,73.8,234.6,74.5' python3 sim/power/mesh.py 0.5",
+    # mutations (the checker must move the right way), aimed at the worst feed: the TX driver's VDPWR, the one
+    # analog-area VDPWR stripe (x 267.0, 8.5 um, 418 landing Via3 cuts; the worst EM point, 2.70x LEF at 271.5, 72.5).
+    # mut_via: most of its landing over the driver's top half removed (2 um of stripe kept on the right, so it stays
+    # connected); mut_narrow: the stripe drawn 2 um wide; mut_rs2: every sheet R doubled. Retargeted 2026-11-29: the
+    # old targets (the TX ground's former single via, the 118.1 VAPWR stripe) no longer carry the worst current.
+    dict(name='mesh_mut_via', cmd=C + "MUT=mut_via MUT_CUT='266.9,40.0,273.5,73.1' python3 sim/power/mesh.py 0.5",
          threads=1, est=20),
-    dict(name='mesh_mut_narrow', cmd=C + "MUT=mut_narrow MUT_NARROW='118.1:1.0' python3 sim/power/mesh.py 0.5",
+    dict(name='mesh_mut_narrow', cmd=C + "MUT=mut_narrow MUT_NARROW='267.0:2.0' python3 sim/power/mesh.py 0.5",
          threads=1, est=20),
     dict(name='mesh_mut_rs2', cmd=C + "MUT=mut_rs2 MUT_RS=2 python3 sim/power/mesh.py 0.5", threads=1, est=20),
 ]

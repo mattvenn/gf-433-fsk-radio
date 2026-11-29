@@ -1,0 +1,3 @@
+VDPWR: 1 labelled net(s), 67321 mesh nodes, 114964 R, Metal5 landings A [6, 6]
+VAPWR: 2 labelled net(s), 130146 mesh nodes, 236324 R, Metal5 landings A [14, 14]
+VGND: 4 labelled net(s), 227457 mesh nodes, 412929 R, Metal5 landings A [22, 22, 22, 22]

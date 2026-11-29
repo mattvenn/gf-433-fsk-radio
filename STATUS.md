@@ -42,14 +42,15 @@ started 2026-11-29 13:24, out in `build/verify/rerun_noise`). The full run itsel
 
 ## Open items / next steps
 **Full verification run done (2026-11-29), run and written up by Claude:** 973 jobs, 2026-11-25 to 2026-11-29 (about
-75 h after a scheduler restart). Verdict 175 PASS, 5 FAIL; mutations 33 caught, 3 missed, 1 pending
+75 h after a scheduler restart). Verdict 175 PASS, 5 FAIL; mutations 35 caught, 1 missed, 1 pending (after
+retargeting the two stale power-grid mutations)
 (`docs/verify_results/verdict_2026-11-29.md`; per-gap numbers and findings in `docs/plan_verify_gaps.md`, "Results
 of the full run"). None of the FAILs looks like a design fault, but the last is not root-caused: the known ss rx_en co-simulation artefact; the expected unsettled
 -95 dBm RX fail; gap 2 at -112 / -110 dBm, whose errors agree with the model but which are short of 2 seeds each
 (12 h timeouts; rerun with a 30 h timeout in progress, `sim/verify/jobs_rerun_noise.py`, started 13:24); and a
-singular operating point at ss / 0 °C / 3.45 V on a weakly defined RX-input node (`xtile.a_17117_9550#`, open).
-The 16-bit packet through the extracted tile at -95 dBm has 0 bit errors. Still to do: retarget the two stale
-power-grid mutations at xmdac's feed, redesign the gap-5 tile coupling mutation, and judge the noise rerun.
+singular matrix during source stepping at ss / 0 °C / 3.45 V (`xtile.a_17117_9550#`, the RX input's bias divider: well
+defined, the numbers follow the neighbouring points, not a design fault).
+The 16-bit packet through the extracted tile at -95 dBm has 0 bit errors. Still to do: redesign the gap-5 tile coupling mutation, and judge the noise rerun.
 
 1. **Submit to `TinyTapeout/tinytapeout-gf-26c` before 2026-12-07** (the project is not in it yet).
 2. After the full run:

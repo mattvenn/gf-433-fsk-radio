@@ -544,7 +544,7 @@
    "area": "power",
    "check": "EM worst < the 85 C limit, every solve done",
    "status": "PASS",
-   "detail": "p0.5 worst EM 2.70 x LEF (0.87 x 85 C); p0.25 2.80; p0.5_ss 2.70; p0.5_ff 2.70"
+   "detail": "p0.5 worst EM 2.70 x LEF (0.87 x 85 C); VDPWR worst xtxd 52.0 mV (20.0 of it the TT switch); VAPWR worst rx.lna 32.7 mV (21.6 of it the TT switch); VGND worst xtxd 12.3 mV (0.0 of it the TT switch); p0.25 2.80; p0.5_ss 2.70; p0.5_ff 2.70"
   },
   {
    "area": "gap 1 MC",
@@ -1198,21 +1198,21 @@
   },
   {
    "area": "power",
-   "mutation": "power grid mut_via: worse than the real grid",
-   "status": "MISSED",
-   "detail": "2.70 vs 2.70"
-  },
-  {
-   "area": "power",
-   "mutation": "power grid mut_narrow: worse than the real grid",
-   "status": "MISSED",
-   "detail": "2.70 vs 2.70"
-  },
-  {
-   "area": "power",
-   "mutation": "power grid mut_rs2: worse than the real grid",
+   "mutation": "power grid mut_via: TX driver VDPWR drop or EM worse than the real grid",
    "status": "caught",
-   "detail": "2.75 vs 2.70"
+   "detail": "xtxd VDPWR 91.3 vs 52.0 mV, EM 14.12 vs 2.70"
+  },
+  {
+   "area": "power",
+   "mutation": "power grid mut_narrow: TX driver VDPWR drop or EM worse than the real grid",
+   "status": "caught",
+   "detail": "xtxd VDPWR 0.0 vs 52.0 mV, EM 2.57 vs 2.70 (cut off from the grid)"
+  },
+  {
+   "area": "power",
+   "mutation": "power grid mut_rs2: TX driver VDPWR drop or EM worse than the real grid",
+   "status": "caught",
+   "detail": "xtxd VDPWR 71.2 vs 52.0 mV, EM 2.75 vs 2.70"
   },
   {
    "area": "gap 1 MC",
@@ -1311,8 +1311,8 @@
   "pending": 0
  },
  "mut_counts": {
-  "caught": 33,
-  "MISSED": 3,
+  "caught": 35,
+  "MISSED": 1,
   "pending": 1
  }
 }

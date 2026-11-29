@@ -1,0 +1,9 @@
+14:57:42 start pw_mesh_mut_via (1 thr, est 0 min; load 4.1 + 1, declared 1)
+14:57:42 start pw_mesh_mut_narrow (1 thr, est 0 min; load 5.1 + 1, declared 2)
+14:57:52 done pw_mesh_mut_via (rc 0, 0.2 min)
+14:57:52 done pw_mesh_mut_narrow (rc 0, 0.2 min)
+14:57:52 start pw_solve_p0.5_mut_via (2 thr, est 2 min; load 4.2 + 2, declared 2)
+14:57:52 start pw_solve_p0.5_mut_narrow (2 thr, est 2 min; load 6.2 + 2, declared 4)
+14:58:32 done pw_solve_p0.5_mut_via (rc 0, 0.7 min)
+14:58:32 done pw_solve_p0.5_mut_narrow (rc 0, 0.7 min)
+14:58:32 all done: ok 4, fail 0, stalled 0, skip 0

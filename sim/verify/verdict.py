@@ -159,6 +159,12 @@ def power():
         return
     wb = worst(base)
     det = [f'p0.5 worst EM {wb:.2f} x LEF ({wb / EM_85C:.2f} x 85 C)']
+    for net in ('VDPWR', 'VAPWR', 'VGND'):         # the worst block per supply over the real cases (A, B; not the what-ifs)
+        v = max(((m['blocks'][b]['worst_mV'], b, m.get('switch_mV', 0.0)) for cn, c in base['cases'].items()
+                 if cn in ('A', 'B') for m in c.get(net, {}).get('modes', {}).values() for b in m.get('blocks', {})),
+                default=None)
+        if v:
+            det.append(f'{net} worst {v[1]} {v[0]:.1f} mV ({v[2]:.1f} of it the TT switch)')
     ok = wb < EM_85C
     for tag in ('p0.25', 'p0.5_ss', 'p0.5_ff'):
         r = jload(REPO / f'build/power/res_{tag}/result.json')
@@ -170,10 +176,29 @@ def power():
             det.append(f'{tag} {w:.2f}')
             ok = ok and w < EM_85C
     chk('power', 'EM worst < the 85 C limit, every solve done', ok, '; '.join(det))
+    # a mutation is caught when the target block's worst IR drop (every case and mode) rises by > 10 %, or the grid's
+    # worst EM rises, or the block loses cells (cut off). The target: the TX driver's VDPWR, the worst feed. (Until
+    # 2026-11-29 only the grid-wide worst EM was compared, which a cut away from that one point cannot move.)
+    def blk(r, net='VDPWR', b='xtxd'):
+        v, lost = 0.0, 0
+        for case in r['cases'].values():
+            n = case.get(net, {})
+            lost += n.get('sinks', {}).get(b, {}).get('lost', 0)
+            lost += 10 ** 6 if b in n.get('missing', []) else 0       # not connected to the grid at all
+            for mode in n.get('modes', {}).values():
+                v = max(v, mode.get('blocks', {}).get(b, {}).get('worst_mV', 0.0))
+        return v, lost
+    ib, _ = blk(base)
     for tag in ('mut_via', 'mut_narrow', 'mut_rs2'):
         r = jload(REPO / f'build/power/res_p0.5_{tag}/result.json')
-        mut('power', f'power grid {tag}: worse than the real grid', None if r is None else worst(r) > wb,
-            '' if r is None else f'{worst(r):.2f} vs {wb:.2f}')
+        if r is None:
+            mut('power', f'power grid {tag}: TX driver VDPWR drop or EM worse than the real grid', None)
+            continue
+        im, lost = blk(r)
+        wm = worst(r)
+        mut('power', f'power grid {tag}: TX driver VDPWR drop or EM worse than the real grid',
+            im > 1.1 * ib or wm > wb + 0.01 or lost > 0,
+            f'xtxd VDPWR {im:.1f} vs {ib:.1f} mV, EM {wm:.2f} vs {wb:.2f}' + (' (cut off from the grid)' if lost >= 10 ** 6 else f', {lost} cells cut off' if lost else ''))
 
 
 # ================================================================================================ gap 1
