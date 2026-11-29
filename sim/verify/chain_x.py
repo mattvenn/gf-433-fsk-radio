@@ -23,6 +23,7 @@ statistics only, labelled as such); the default is the extraction. Judge by resu
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -106,7 +107,9 @@ def mc_hdr(corner, seed, mm=1, pad=False):
     return rxc.hdr(corner, pad=pad) + f'.param sw_stat_mismatch={mm}\n.options seed={seed}\n'
 
 
-def run(name, deck, threads=1, seed=None, timeout=12 * 3600):
+def run(name, deck, threads=1, seed=None, timeout=None):
+    # CHAIN_TIMEOUT_H: on a full machine (28 of 30 CPUs) four 4.5 h extracted-chain runs passed 12 h (full run 2026-11-29)
+    timeout = timeout or float(os.environ.get('CHAIN_TIMEOUT_H', 12)) * 3600
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     rs = f'set rndseed={seed}\n' if seed else ''

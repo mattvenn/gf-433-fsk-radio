@@ -1,0 +1,38 @@
+{
+ "fsk_pex_tt_-110_n8_nf7.3_s5": {
+  "state": "run",
+  "threads": 1,
+  "start": 1795955068.9588337,
+  "pid": 397768,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && CHAIN_TIMEOUT_H=30 python3 sim/verify/chain_x.py fsk --level -110 --nf 7.3 --seed 5 --ndata 8; exit 0",
+  "backfill": false
+ },
+ "fsk_pex_tt_-110_n8_nf7.3_s8": {
+  "state": "run",
+  "threads": 1,
+  "start": 1795955068.959158,
+  "pid": 397769,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && CHAIN_TIMEOUT_H=30 python3 sim/verify/chain_x.py fsk --level -110 --nf 7.3 --seed 8 --ndata 8; exit 0",
+  "backfill": false
+ },
+ "fsk_pex_tt_-112_n8_nf7.3_s1": {
+  "state": "run",
+  "threads": 1,
+  "start": 1795955068.95945,
+  "pid": 397770,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && CHAIN_TIMEOUT_H=30 python3 sim/verify/chain_x.py fsk --level -112 --nf 7.3 --seed 1 --ndata 8; exit 0",
+  "backfill": false
+ },
+ "fsk_pex_tt_-112_n8_nf7.3_s2": {
+  "state": "run",
+  "threads": 1,
+  "start": 1795955068.9597394,
+  "pid": 397771,
+  "cmd": "cd /foss/designs/gf-433-fsk-radio && CHAIN_TIMEOUT_H=30 python3 sim/verify/chain_x.py fsk --level -112 --nf 7.3 --seed 2 --ndata 8; exit 0",
+  "backfill": false
+ },
+ "_sched": {
+  "beat": 1795955098.9735081,
+  "pid": 397700
+ }
+}

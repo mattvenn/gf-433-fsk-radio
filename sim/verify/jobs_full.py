@@ -124,3 +124,12 @@ for j in JOBS:
 for j in JOBS:
     if j["est"] >= 10 * 3600:
         j["prio"] = max(j.get("prio") or 0, 2)
+
+# 2026-11-29: pvt_ss_0_3.45_set was flagged "singular" (the operating point needed source stepping: node
+# xtile.a_17117_9550#, the RC on ua[5]). Its numbers follow the 3.15 / 3.30 V corners (f_a2 401.5 / 400.6 / 399.9 MHz),
+# and pre_result() only reads f_a2, vg, vbnf and settle from it, so the RX sensitivity case runs from it instead of
+# being skipped; the settle stays a finding for the write-up
+for j in JOBS:
+    if j["name"] == "pvt_ss_0_3.45_rxs":
+        j["deps"] = [d for d in j["deps"] if d != "pvt_ss_0_3.45_set"]
+        j["cmd"] += "  # run from the flagged settle (2026-11-29)"

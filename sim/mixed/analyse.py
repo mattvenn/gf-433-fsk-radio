@@ -125,7 +125,9 @@ def main(d):
             hi = len(seg["tn_on"])
             seg["thermo_ok"] = seg["tn_on"] == list(range(hi))
             seg["word"] = (hi << 5) | sum(1 << b for b in seg["bn_on"])
-            sd_ev = [(te, x) for te, x in ev["dac_sdn"] if a <= te < b]
+            # strictly after the segment's start: the reset drives dac_sdn 0 -> 1 at the same instant as the first cut
+            # (11 ns), and counting that edge marked word 512 "SD running" (full run 2026-11-29: f_word FAIL at tt/ss/ff)
+            sd_ev = [(te, x) for te, x in ev["dac_sdn"] if a + 1e-12 < te < b]
             seg["sd_edges"] = len(sd_ev)
             seg["sd_on_static"] = int(value_at(ev["dac_sdn"], tm) == "0") if not sd_ev else None
             m0 = max(a + SETTLE, START)

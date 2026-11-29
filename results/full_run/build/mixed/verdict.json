@@ -33,8 +33,44 @@
   {
    "check": "f_word",
    "corner": "tt",
-   "ok": false,
-   "msg": "a word segment has no frequency"
+   "ok": true,
+   "msg": "mixed - ref: 512: 455.0977 MHz (+0.06 kHz), 513: 455.1312 MHz (+0.06 kHz), 700: 461.3758 MHz (+2.02 kHz)  (tol 3 kHz)"
+  },
+  {
+   "check": "step",
+   "corner": "tt",
+   "ok": true,
+   "msg": "512 -> 700: +6.2782 MHz, ref +6.2762 MHz (+0.03 %, tol 1 %); 33.39 kHz/LSB"
+  },
+  {
+   "check": "lsb",
+   "corner": "tt",
+   "ok": true,
+   "msg": "512 -> 513: +33.54 kHz, ref +33.54 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "check": "sd_bits",
+   "corner": "tt",
+   "ok": true,
+   "msg": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "check": "sd_base",
+   "corner": "tt",
+   "ok": true,
+   "msg": "SD run before SD_EN: 455.0977 MHz, step run 455.0977 MHz (+0.00 kHz)"
+  },
+  {
+   "check": "sd_mean",
+   "corner": "tt",
+   "ok": true,
+   "msg": "mean 455.1130 MHz = 512 + 0.458 LSB (ref bitstream run 512 + 0.454, +0.18 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "check": "vctrl",
+   "corner": "tt",
+   "ok": true,
+   "msg": "dbg_sel[3] at 3.300 V: vctrl 1.6322 V (ref 1.6322), f 461.376 -> 475.810 MHz (ref 475.810, +0 ppm)"
   },
   {
    "check": "runs",
@@ -69,8 +105,44 @@
   {
    "check": "f_word",
    "corner": "ss",
-   "ok": false,
-   "msg": "a word segment has no frequency"
+   "ok": true,
+   "msg": "mixed - ref: 512: 458.5333 MHz (+0.04 kHz), 513: 458.5628 MHz (+0.04 kHz), 700: 464.0541 MHz (+1.82 kHz)  (tol 3 kHz)"
+  },
+  {
+   "check": "step",
+   "corner": "ss",
+   "ok": true,
+   "msg": "512 -> 700: +5.5208 MHz, ref +5.5190 MHz (+0.03 %, tol 1 %); 29.37 kHz/LSB"
+  },
+  {
+   "check": "lsb",
+   "corner": "ss",
+   "ok": true,
+   "msg": "512 -> 513: +29.49 kHz, ref +29.48 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "check": "sd_bits",
+   "corner": "ss",
+   "ok": true,
+   "msg": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "check": "sd_base",
+   "corner": "ss",
+   "ok": true,
+   "msg": "SD run before SD_EN: 458.5333 MHz, step run 458.5333 MHz (+0.00 kHz)"
+  },
+  {
+   "check": "sd_mean",
+   "corner": "ss",
+   "ok": true,
+   "msg": "mean 458.5474 MHz = 512 + 0.477 LSB (ref bitstream run 512 + 0.474, +0.15 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "check": "vctrl",
+   "corner": "ss",
+   "ok": true,
+   "msg": "dbg_sel[3] at 3.300 V: vctrl 1.6292 V (ref 1.6292), f 464.054 -> 472.893 MHz (ref 472.893, +0 ppm)"
   },
   {
    "check": "runs",
@@ -105,8 +177,44 @@
   {
    "check": "f_word",
    "corner": "ff",
-   "ok": false,
-   "msg": "a word segment has no frequency"
+   "ok": true,
+   "msg": "mixed - ref: 512: 449.2803 MHz (+0.09 kHz), 513: 449.3188 MHz (+0.09 kHz), 700: 456.4908 MHz (+2.24 kHz)  (tol 3 kHz)"
+  },
+  {
+   "check": "step",
+   "corner": "ff",
+   "ok": true,
+   "msg": "512 -> 700: +7.2105 MHz, ref +7.2084 MHz (+0.03 %, tol 1 %); 38.35 kHz/LSB"
+  },
+  {
+   "check": "lsb",
+   "corner": "ff",
+   "ok": true,
+   "msg": "512 -> 513: +38.53 kHz, ref +38.53 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "check": "sd_bits",
+   "corner": "ff",
+   "ok": true,
+   "msg": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "check": "sd_base",
+   "corner": "ff",
+   "ok": true,
+   "msg": "SD run before SD_EN: 449.2803 MHz, step run 449.2803 MHz (+0.00 kHz)"
+  },
+  {
+   "check": "sd_mean",
+   "corner": "ff",
+   "ok": true,
+   "msg": "mean 449.2971 MHz = 512 + 0.436 LSB (ref bitstream run 512 + 0.432, +0.25 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "check": "vctrl",
+   "corner": "ff",
+   "ok": true,
+   "msg": "dbg_sel[3] at 3.300 V: vctrl 1.6343 V (ref 1.6343), f 456.491 -> 479.647 MHz (ref 479.647, +0 ppm)"
   }
  ],
  "ok": false,
@@ -115,14 +223,16 @@
    "name": "bswap (dac_bn[0] / dac_bn[1] crossed at the mdac)",
    "caught": true,
    "failed": [
-    "f_word"
+    "f_word",
+    "lsb"
    ]
   },
   {
    "name": "sdinv (SD cell line inverted: fine-word sign flipped)",
    "caught": true,
    "failed": [
-    "f_word"
+    "sd_base",
+    "sd_mean"
    ]
   }
  ]

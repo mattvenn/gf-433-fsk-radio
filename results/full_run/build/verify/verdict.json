@@ -111,8 +111,44 @@
   {
    "area": "mixed",
    "check": "f_word tt",
-   "status": "FAIL",
-   "detail": "a word segment has no frequency"
+   "status": "PASS",
+   "detail": "mixed - ref: 512: 455.0977 MHz (+0.06 kHz), 513: 455.1312 MHz (+0.06 kHz), 700: 461.3758 MHz (+2.02 kHz)  (tol 3 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "step tt",
+   "status": "PASS",
+   "detail": "512 -> 700: +6.2782 MHz, ref +6.2762 MHz (+0.03 %, tol 1 %); 33.39 kHz/LSB"
+  },
+  {
+   "area": "mixed",
+   "check": "lsb tt",
+   "status": "PASS",
+   "detail": "512 -> 513: +33.54 kHz, ref +33.54 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_bits tt",
+   "status": "PASS",
+   "detail": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_base tt",
+   "status": "PASS",
+   "detail": "SD run before SD_EN: 455.0977 MHz, step run 455.0977 MHz (+0.00 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_mean tt",
+   "status": "PASS",
+   "detail": "mean 455.1130 MHz = 512 + 0.458 LSB (ref bitstream run 512 + 0.454, +0.18 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "area": "mixed",
+   "check": "vctrl tt",
+   "status": "PASS",
+   "detail": "dbg_sel[3] at 3.300 V: vctrl 1.6322 V (ref 1.6322), f 461.376 -> 475.810 MHz (ref 475.810, +0 ppm)"
   },
   {
    "area": "mixed",
@@ -147,8 +183,44 @@
   {
    "area": "mixed",
    "check": "f_word ss",
-   "status": "FAIL",
-   "detail": "a word segment has no frequency"
+   "status": "PASS",
+   "detail": "mixed - ref: 512: 458.5333 MHz (+0.04 kHz), 513: 458.5628 MHz (+0.04 kHz), 700: 464.0541 MHz (+1.82 kHz)  (tol 3 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "step ss",
+   "status": "PASS",
+   "detail": "512 -> 700: +5.5208 MHz, ref +5.5190 MHz (+0.03 %, tol 1 %); 29.37 kHz/LSB"
+  },
+  {
+   "area": "mixed",
+   "check": "lsb ss",
+   "status": "PASS",
+   "detail": "512 -> 513: +29.49 kHz, ref +29.48 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_bits ss",
+   "status": "PASS",
+   "detail": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_base ss",
+   "status": "PASS",
+   "detail": "SD run before SD_EN: 458.5333 MHz, step run 458.5333 MHz (+0.00 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_mean ss",
+   "status": "PASS",
+   "detail": "mean 458.5474 MHz = 512 + 0.477 LSB (ref bitstream run 512 + 0.474, +0.15 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "area": "mixed",
+   "check": "vctrl ss",
+   "status": "PASS",
+   "detail": "dbg_sel[3] at 3.300 V: vctrl 1.6292 V (ref 1.6292), f 464.054 -> 472.893 MHz (ref 472.893, +0 ppm)"
   },
   {
    "area": "mixed",
@@ -183,8 +255,44 @@
   {
    "area": "mixed",
    "check": "f_word ff",
-   "status": "FAIL",
-   "detail": "a word segment has no frequency"
+   "status": "PASS",
+   "detail": "mixed - ref: 512: 449.2803 MHz (+0.09 kHz), 513: 449.3188 MHz (+0.09 kHz), 700: 456.4908 MHz (+2.24 kHz)  (tol 3 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "step ff",
+   "status": "PASS",
+   "detail": "512 -> 700: +7.2105 MHz, ref +7.2084 MHz (+0.03 %, tol 1 %); 38.35 kHz/LSB"
+  },
+  {
+   "area": "mixed",
+   "check": "lsb ff",
+   "status": "PASS",
+   "detail": "512 -> 513: +38.53 kHz, ref +38.53 kHz (+0.0 %, tol 10 %)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_bits ff",
+   "status": "PASS",
+   "detail": "95 clocks sampled, match sd1(64) True, mean 0.25"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_base ff",
+   "status": "PASS",
+   "detail": "SD run before SD_EN: 449.2803 MHz, step run 449.2803 MHz (+0.00 kHz)"
+  },
+  {
+   "area": "mixed",
+   "check": "sd_mean ff",
+   "status": "PASS",
+   "detail": "mean 449.2971 MHz = 512 + 0.436 LSB (ref bitstream run 512 + 0.432, +0.25 kHz; ideal 0.25 + the SD cell's charge injection)"
+  },
+  {
+   "area": "mixed",
+   "check": "vctrl ff",
+   "status": "PASS",
+   "detail": "dbg_sel[3] at 3.300 V: vctrl 1.6343 V (ref 1.6343), f 456.491 -> 479.647 MHz (ref 479.647, +0 ppm)"
   },
   {
    "area": "tile (existing)",
@@ -1008,13 +1116,13 @@
    "area": "mixed",
    "mutation": "bswap (dac_bn[0] / dac_bn[1] crossed at the mdac)",
    "status": "caught",
-   "detail": " (failing checks: ['f_word'])"
+   "detail": " (failing checks: ['f_word', 'lsb'])"
   },
   {
    "area": "mixed",
    "mutation": "sdinv (SD cell line inverted: fine-word sign flipped)",
    "status": "caught",
-   "detail": " (failing checks: ['f_word'])"
+   "detail": " (failing checks: ['sd_base', 'sd_mean'])"
   },
   {
    "area": "tile (existing)",
@@ -1198,8 +1306,8 @@
   }
  ],
  "counts": {
-  "PASS": 154,
-  "FAIL": 8,
+  "PASS": 175,
+  "FAIL": 5,
   "pending": 0
  },
  "mut_counts": {
