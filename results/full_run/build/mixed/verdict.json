@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "check": "runs",
+   "corner": "tt",
+   "ok": true,
+   "msg": "8 runs; missing -; bad -"
+  },
+  {
+   "check": "rx_en",
+   "corner": "tt",
+   "ok": true,
+   "msg": "off: nb 0.000 enb 3.30; on: nb 0.960 enb 0.00; on: nb 0.979 enb 0.00; SD run rx_en 0 -> 1"
+  },
+  {
+   "check": "dbg_sel",
+   "corner": "tt",
+   "ok": true,
+   "msg": "none: ua0 0.000 -> 0.000 V; none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.996 V / 3.000; [2] nb: ua0 0.959 V / 0.960; [3] vctrl: ua0 1.648 V / 1.650; [3] vctrl: ua0 1.648 V / 1.650; none: ua0 0.049 -> 0.011 V"
+  },
+  {
+   "check": "miso",
+   "corner": "tt",
+   "ok": true,
+   "msg": "addr 7: 0x433"
+  },
+  {
+   "check": "spi_decode",
+   "corner": "tt",
+   "ok": true,
+   "msg": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "check": "f_word",
+   "corner": "tt",
+   "ok": false,
+   "msg": "a word segment has no frequency"
+  },
+  {
+   "check": "runs",
+   "corner": "ss",
+   "ok": true,
+   "msg": "8 runs; missing -; bad -"
+  },
+  {
+   "check": "rx_en",
+   "corner": "ss",
+   "ok": false,
+   "msg": "off: nb 0.000 enb 3.30; SD run rx_en 0 -> 1"
+  },
+  {
+   "check": "dbg_sel",
+   "corner": "ss",
+   "ok": true,
+   "msg": "none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.996 V / 3.000; [2] nb: ua0 0.000 V / 0.000; [3] vctrl: ua0 1.647 V / 1.650; none: ua0 0.049 -> 0.011 V"
+  },
+  {
+   "check": "miso",
+   "corner": "ss",
+   "ok": true,
+   "msg": "addr 7: 0x433"
+  },
+  {
+   "check": "spi_decode",
+   "corner": "ss",
+   "ok": true,
+   "msg": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "check": "f_word",
+   "corner": "ss",
+   "ok": false,
+   "msg": "a word segment has no frequency"
+  },
+  {
+   "check": "runs",
+   "corner": "ff",
+   "ok": true,
+   "msg": "8 runs; missing -; bad -"
+  },
+  {
+   "check": "rx_en",
+   "corner": "ff",
+   "ok": true,
+   "msg": "off: nb 0.000 enb 3.30; on: nb 0.836 enb 0.00; on: nb 0.851 enb 0.00; SD run rx_en 0 -> 1"
+  },
+  {
+   "check": "dbg_sel",
+   "corner": "ff",
+   "ok": true,
+   "msg": "none: ua0 0.000 -> 0.000 V; none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.997 V / 3.000; [2] nb: ua0 0.835 V / 0.836; [3] vctrl: ua0 1.648 V / 1.650; [3] vctrl: ua0 1.648 V / 1.650; none: ua0 0.049 -> 0.011 V"
+  },
+  {
+   "check": "miso",
+   "corner": "ff",
+   "ok": true,
+   "msg": "addr 7: 0x433"
+  },
+  {
+   "check": "spi_decode",
+   "corner": "ff",
+   "ok": true,
+   "msg": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "check": "f_word",
+   "corner": "ff",
+   "ok": false,
+   "msg": "a word segment has no frequency"
+  }
+ ],
+ "ok": false,
+ "mutants": [
+  {
+   "name": "bswap (dac_bn[0] / dac_bn[1] crossed at the mdac)",
+   "caught": true,
+   "failed": [
+    "f_word"
+   ]
+  },
+  {
+   "name": "sdinv (SD cell line inverted: fine-word sign flipped)",
+   "caught": true,
+   "failed": [
+    "f_word"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "checks": [
+  [
+   "1a every ring run sane",
+   true,
+   "15 runs"
+  ],
+  [
+   "1b tile / reference: the same shift at every code and word of a corner (spread < 1 %)",
+   true,
+   "tt -3.90 ... -3.61 %, ss -3.55 ... -3.55 %, ff -3.80 ... -3.78 %, sf -3.54 ... -3.54 %, fs -3.77 ... -3.77 %"
+  ],
+  [
+   "1e tile / reference within -5 ... +2 % (docs/tile_layout.md expected about -5 % from a2)",
+   true,
+   "tt -3.90 ... -3.61 %, ss -3.55 ... -3.55 %, ff -3.80 ... -3.78 %, sf -3.54 ... -3.54 %, fs -3.77 ... -3.77 %"
+  ],
+  [
+   "1c medium DAC range / coarse step >= 1.3 at tt",
+   true,
+   "range 30.75 MHz, step 19.38 MHz, ratio 1.59"
+  ],
+  [
+   "1d codes 0 ... 31 bracket 433.92 MHz at tt",
+   true,
+   "209.1 ... 753.8 MHz"
+  ],
+  [
+   "1g after d606bd4 (re-extracted): ring sane, shift against the block",
+   true,
+   "tt -3.66 % (before -3.66 %, new / old +0.000 %), ss -3.55 % (before -3.55 %, new / old +0.000 %), ff -3.79 % (before -3.79 %, new / old +0.000 %)"
+  ],
+  [
+   "1h after fca76de (re-extracted): ring sane, shift against the block",
+   true,
+   "tt -3.66 % (first layout -3.66 %, new / old +0.000 %), ss -3.55 % (first layout -3.55 %, new / old +0.000 %), ff -3.79 % (first layout -3.79 %, new / old +0.000 %)"
+  ],
+  [
+   "1f 433.92 MHz in reach at sf (code 31, word 512 above it)",
+   true,
+   "code 9 310.2 MHz, code 15 400.0 MHz, code 23 506.5 MHz, code 31 602.3 MHz"
+  ],
+  [
+   "2 TX on tx_c_tt_on",
+   true,
+   "P1 +6.28 dBm (ref +6.31), P +6.47 dBm, phase +0.29 deg, I(VDPWR) 12.71 mA, ripple VDPWR / VAPWR 13.6 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx_c_ss_on",
+   true,
+   "P1 +4.57 dBm (ref +4.80), P +4.73 dBm, phase +0.39 deg, I(VDPWR) 10.59 mA, ripple VDPWR / VAPWR 13.9 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx_c_ff_on",
+   true,
+   "P1 +7.47 dBm (ref +7.31), P +7.72 dBm, phase -0.07 deg, I(VDPWR) 14.83 mA, ripple VDPWR / VAPWR 15.1 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx_c_sf_on",
+   true,
+   "P1 +6.25 dBm (ref +6.14), P +6.78 dBm, phase +0.15 deg, I(VDPWR) 11.92 mA, ripple VDPWR / VAPWR 13.4 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx_c_fs_on",
+   true,
+   "P1 +5.86 dBm (ref +6.57), P +6.34 dBm, phase +0.11 deg, I(VDPWR) 13.87 mA, ripple VDPWR / VAPWR 12.6 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx_c_tt_on_k13",
+   true,
+   "P1 +5.99 dBm (ref +6.31), P +6.14 dBm, phase +0.24 deg, I(VDPWR) 13.17 mA, ripple VDPWR / VAPWR 13.5 / 1.0 mV"
+  ],
+  [
+   "2 TX on tx_c_tt_on_ideal",
+   true,
+   "P1 +6.31 dBm (ref +6.31), P +6.51 dBm, phase +0.26 deg, I(VDPWR) 12.79 mA, ripple VDPWR / VAPWR 0.0 / 0.0 mV"
+  ],
+  [
+   "2 TX on tx3_c_tt_on",
+   true,
+   "P1 +6.28 dBm (ref +6.31), P +6.47 dBm, phase +0.29 deg, I(VDPWR) 12.71 mA, ripple VDPWR / VAPWR 13.6 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx3_c_ss_on",
+   true,
+   "P1 +4.57 dBm (ref +4.80), P +4.73 dBm, phase +0.39 deg, I(VDPWR) 10.59 mA, ripple VDPWR / VAPWR 13.9 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx3_c_ff_on",
+   true,
+   "P1 +7.47 dBm (ref +7.31), P +7.72 dBm, phase -0.07 deg, I(VDPWR) 14.83 mA, ripple VDPWR / VAPWR 15.1 / 0.9 mV"
+  ],
+  [
+   "2 TX on tx3_c_tt_on_k13",
+   true,
+   "P1 +5.99 dBm (ref +6.31), P +6.14 dBm, phase +0.24 deg, I(VDPWR) 13.17 mA, ripple VDPWR / VAPWR 13.5 / 1.0 mV"
+  ],
+  [
+   "2 TX on tx3_rcx_tt_on_k13",
+   true,
+   "P1 +5.80 dBm (ref +6.31), P +5.99 dBm, phase +0.57 deg, I(VDPWR) 12.86 mA, ripple VDPWR / VAPWR 14.4 / 3.2 mV"
+  ],
+  [
+   "2 TX off: no output",
+   true,
+   "P -90.0 dBm, ua[2] / ua[3] 0.08 / 0.03 mV p-p"
+  ],
+  [
+   "3 RX rxh_c_tt_-70_p",
+   true,
+   "f_bb 202 kHz, q_i / q_q 233 / 240 kHz, I/Q +64.6 deg (baseband +85.5)"
+  ],
+  [
+   "3 RX rxh_c_tt_-70_n",
+   true,
+   "f_bb 198 kHz, q_i / q_q 221 / 227 kHz, I/Q -81.5 deg (baseband -82.6)"
+  ],
+  [
+   "3 RX rxh_c_tt_-95_p",
+   false,
+   "edges 0 / 0 (need 3); limiter I/Q phase +nan deg; limiter phase +nan vs baseband -47.7 deg: signs differ"
+  ],
+  [
+   "3 RX rxh_c_ss_-70_p",
+   true,
+   "f_bb 202 kHz, q_i / q_q 234 / 214 kHz, I/Q +74.5 deg (baseband +78.2)"
+  ],
+  [
+   "3 RX rxh_c_ff_-70_p",
+   true,
+   "f_bb 202 kHz, q_i / q_q 229 / 230 kHz, I/Q +69.2 deg (baseband +72.6)"
+  ],
+  [
+   "3 RX rxs_c_tt_-70_p",
+   true,
+   "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +78.0 deg (baseband +73.7)"
+  ],
+  [
+   "3 RX rxs_c_tt_-90_p",
+   true,
+   "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +77.7 deg (baseband +74.2)"
+  ],
+  [
+   "3 RX rxs_c_tt_-95_p",
+   true,
+   "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +77.0 deg (baseband +74.7)"
+  ],
+  [
+   "3 RX rxs_c_tt_-100_p",
+   true,
+   "f_bb 201 kHz, q_i / q_q 198 / 200 kHz, I/Q +76.4 deg (baseband +75.6)"
+  ],
+  [
+   "3 RX I/Q sign flips with the offset sign",
+   true,
+   "+df +64.6 deg, -df -81.5 deg (baseband +85.5 / -82.6)"
+  ],
+  [
+   "4 power-up pwrup_c_tt",
+   true,
+   "oscillates from 15 us, f at the end 98.6 MHz, vbnf 0.888 V, TX output 0.08 mV p-p at the pins (supplies > 1.5 V), 0.03 mV on the dipole, I(VAPWR) / I(VDPWR) 0.27 / 0.05 mA (peaks 1.2 / 0.8)"
+  ],
+  [
+   "5 debug mux dbg_c_tt",
+   true,
+   "oi_p: err -0.39 mV, R(pin->node) 1.63 kohm, probe pulls the node -46.5 mV, oq_p: err -0.37 mV, R(pin->node) 1.63 kohm, probe pulls the node -45.8 mV, nb: err -0.11 mV, R(pin->node) 1.12 kohm, probe pulls the node -1.8 mV, vctrl: err +0.00 mV, R(pin->node) 0.86 kohm, probe pulls the node +0.1 mV"
+  ],
+  [
+   "6 VCO at 3.15 V",
+   true,
+   "+0.308 % (-0.0205 %/10 mV)"
+  ],
+  [
+   "6 VCO at 3.45 V",
+   true,
+   "-0.290 % (-0.0193 %/10 mV)"
+  ],
+  [
+   "6 ring supply during TX",
+   true,
+   "f on / off -0.001 %, VAPWR ripple 0.9 mV p-p (off 0.9), VDPWR 13.6 mV p-p"
+  ],
+  [
+   "6 supply impedance vap",
+   true,
+   "1 MHz 986.9 ohm (87 pF), 25 MHz 105.3 ohm (40 pF), 100 MHz 34.8 ohm (46 pF), 434 MHz 15.7 ohm (22 pF)"
+  ],
+  [
+   "6 supply impedance vdp",
+   true,
+   "1 MHz 7781.3 ohm (19 pF), 25 MHz 385.7 ohm (19 pF), 100 MHz 95.0 ohm (19 pF), 434 MHz 18.6 ohm (19 pF)"
+  ],
+  [
+   "7 I/Q LO iq_c_tt",
+   true,
+   "lo_q lags lo_i 72.9 deg (want 72 +- 3; spread 0.5), lsq lags ls 72.6 deg, a0 -> a2 72.9 deg, f 404.99 MHz"
+  ],
+  [
+   "7 I/Q LO iq_c_ss",
+   true,
+   "lo_q lags lo_i 74.1 deg (want 72 +- 3; spread 1.9), lsq lags ls 73.0 deg, a0 -> a2 73.0 deg, f 409.86 MHz"
+  ],
+  [
+   "7 I/Q LO iq_c_ff",
+   true,
+   "lo_q lags lo_i 72.8 deg (want 72 +- 3; spread 0.7), lsq lags ls 72.5 deg, a0 -> a2 72.6 deg, f 398.80 MHz"
+  ]
+ ],
+ "vco": [
+  {
+   "tile": "vco_c_tt_k9_w0",
+   "ref": "ref_tt_k9_w0",
+   "ok": true,
+   "why": "f 389.55 MHz",
+   "f_tile": 389554142.5448184,
+   "f_ref": 404375337.75492126,
+   "shift": -0.03665207500632861
+  },
+  {
+   "tile": "vco_c_tt_k9_w512",
+   "ref": "ref_tt_k9_w512",
+   "ok": true,
+   "why": "f 405.12 MHz",
+   "f_tile": 405120918.1944188,
+   "f_ref": 420502493.93266493,
+   "shift": -0.03657903570176968
+  },
+  {
+   "tile": "vco_c_tt_k9_w1023",
+   "ref": "ref_tt_k9_w1023",
+   "ok": true,
+   "why": "f 420.31 MHz",
+   "f_tile": 420308092.42273474,
+   "f_ref": 436240922.11640334,
+   "shift": -0.03652300571980083
+  },
+  {
+   "tile": "vco_c_ss_k11_w0",
+   "ref": "ref_ss_k11_w0",
+   "ok": true,
+   "why": "f 396.32 MHz",
+   "f_tile": 396324212.159738,
+   "f_ref": 410918049.67268693,
+   "shift": -0.03551520193521196
+  },
+  {
+   "tile": "vco_c_ss_k11_w512",
+   "ref": "ref_ss_k11_w512",
+   "ok": true,
+   "why": "f 410.02 MHz",
+   "f_tile": 410024587.78357,
+   "f_ref": 425120588.3114161,
+   "shift": -0.03550992575496659
+  },
+  {
+   "tile": "vco_c_ss_k11_w1023",
+   "ref": "ref_ss_k11_w1023",
+   "ok": true,
+   "why": "f 423.42 MHz",
+   "f_tile": 423423169.2133567,
+   "f_ref": 439014492.8589251,
+   "shift": -0.0355143711635475
+  },
+  {
+   "tile": "vco_c_ff_k7_w0",
+   "ref": "ref_ff_k7_w0",
+   "ok": true,
+   "why": "f 381.05 MHz",
+   "f_tile": 381049140.7863181,
+   "f_ref": 396100520.10414326,
+   "shift": -0.03799888804454943
+  },
+  {
+   "tile": "vco_c_ff_k7_w512",
+   "ref": "ref_ff_k7_w512",
+   "ok": true,
+   "why": "f 398.91 MHz",
+   "f_tile": 398914856.4967982,
+   "f_ref": 414627262.1497219,
+   "shift": -0.0378952545750596
+  },
+  {
+   "tile": "vco_c_ff_k7_w1023",
+   "ref": "ref_ff_k7_w1023",
+   "ok": true,
+   "why": "f 416.30 MHz",
+   "f_tile": 416295620.1238224,
+   "f_ref": 432650095.27782255,
+   "shift": -0.03780069698932642
+  },
+  {
+   "tile": "vco_c_sf_k9_w512",
+   "ref": "ref_sf_k9_w512",
+   "ok": true,
+   "why": "f 310.25 MHz",
+   "f_tile": 310249543.72937,
+   "f_ref": 321640952.4769381,
+   "shift": -0.03541653716618964
+  },
+  {
+   "tile": "vco_c_fs_k10_w512",
+   "ref": "ref_fs_k10_w512",
+   "ok": true,
+   "why": "f 521.58 MHz",
+   "f_tile": 521581702.992803,
+   "f_ref": 542018255.4281865,
+   "shift": -0.03770454635192866
+  },
+  {
+   "tile": "vco_c_tt_k0_w512",
+   "ref": "ref_tt_k0_w512",
+   "ok": true,
+   "why": "f 209.12 MHz",
+   "f_tile": 209123239.6208238,
+   "f_ref": 217604027.83616647,
+   "shift": -0.038973489138389605
+  },
+  {
+   "tile": "vco_c_tt_k8_w512",
+   "ref": "ref_tt_k8_w512",
+   "ok": true,
+   "why": "f 385.60 MHz",
+   "f_tile": 385601114.454998,
+   "f_ref": 400302453.7026617,
+   "shift": -0.03672557865104564
+  },
+  {
+   "tile": "vco_c_tt_k10_w512",
+   "ref": "ref_tt_k10_w512",
+   "ok": true,
+   "why": "f 424.37 MHz",
+   "f_tile": 424370224.91465443,
+   "f_ref": 440419716.0721584,
+   "shift": -0.03644135485268418
+  },
+  {
+   "tile": "vco_c_tt_k31_w512",
+   "ref": "ref_tt_k31_w512",
+   "ok": true,
+   "why": "f 753.83 MHz",
+   "f_tile": 753833237.8229876,
+   "f_ref": 782094086.9459193,
+   "shift": -0.03613484565941483
+  }
+ ]
+}

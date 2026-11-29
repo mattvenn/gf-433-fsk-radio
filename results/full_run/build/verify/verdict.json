@@ -1,0 +1,1210 @@
+{
+ "checks": [
+  {
+   "area": "digital",
+   "check": "pinout",
+   "status": "PASS",
+   "detail": "pinout: OK (0 errors; uio_oe = 0x08)"
+  },
+  {
+   "area": "digital",
+   "check": "mutations",
+   "status": "PASS",
+   "detail": "mutants caught 15 / 15"
+  },
+  {
+   "area": "digital",
+   "check": "cocotb_macro",
+   "status": "PASS",
+   "detail": "7 / 7 pass"
+  },
+  {
+   "area": "digital",
+   "check": "cocotb_macro_gl",
+   "status": "PASS",
+   "detail": "7 / 7 pass"
+  },
+  {
+   "area": "digital",
+   "check": "cocotb_tt",
+   "status": "PASS",
+   "detail": "6 / 6 pass"
+  },
+  {
+   "area": "digital",
+   "check": "cocotb_tt_gl",
+   "status": "PASS",
+   "detail": "6 / 6 pass"
+  },
+  {
+   "area": "digital",
+   "check": "formal_prove",
+   "status": "PASS",
+   "detail": "sby prove: PASS"
+  },
+  {
+   "area": "digital",
+   "check": "formal_gates_bmc",
+   "status": "PASS",
+   "detail": "sby gates_bmc: PASS"
+  },
+  {
+   "area": "digital",
+   "check": "formal_mutate",
+   "status": "PASS",
+   "detail": "mutants caught 8 / 8"
+  },
+  {
+   "area": "digital",
+   "check": "eqy",
+   "status": "PASS",
+   "detail": "equivalent; planted bugs caught 5 / 5"
+  },
+  {
+   "area": "layout",
+   "check": "floorplan",
+   "status": "PASS",
+   "detail": "no rule fails, 3 warnings"
+  },
+  {
+   "area": "layout",
+   "check": "xschem",
+   "status": "PASS",
+   "detail": "every sheet matches; mutations caught"
+  },
+  {
+   "area": "layout",
+   "check": "layout",
+   "status": "PASS",
+   "detail": "68 rules run 13:57:41 step 5/8 lvs: started 14:08:37 step 5/8 lvs: done: CHECK OK  (LVS PASS, resistor sizes PASS, mutations caught 1) 14:08:37 step 6/8 antenna: started 14:08:53 step 6/8 antenna: done: KLayout antenna deck (24 rules) 0 violations; planted violation caught (2) 14:08:53 step 7/8 precheck: started 14:08:54 step 7/8 precheck: done: PRECHECK (local) OK 14:08:54 step 8/8 summary: done "
+  },
+  {
+   "area": "mixed",
+   "check": "runs tt",
+   "status": "PASS",
+   "detail": "8 runs; missing -; bad -"
+  },
+  {
+   "area": "mixed",
+   "check": "rx_en tt",
+   "status": "PASS",
+   "detail": "off: nb 0.000 enb 3.30; on: nb 0.960 enb 0.00; on: nb 0.979 enb 0.00; SD run rx_en 0 -> 1"
+  },
+  {
+   "area": "mixed",
+   "check": "dbg_sel tt",
+   "status": "PASS",
+   "detail": "none: ua0 0.000 -> 0.000 V; none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.996 V / 3.000; [2] nb: ua0 0.959 V / 0.960; [3] vctrl: ua0 1.648 V / 1.650; ["
+  },
+  {
+   "area": "mixed",
+   "check": "miso tt",
+   "status": "PASS",
+   "detail": "addr 7: 0x433"
+  },
+  {
+   "area": "mixed",
+   "check": "spi_decode tt",
+   "status": "PASS",
+   "detail": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "area": "mixed",
+   "check": "f_word tt",
+   "status": "FAIL",
+   "detail": "a word segment has no frequency"
+  },
+  {
+   "area": "mixed",
+   "check": "runs ss",
+   "status": "PASS",
+   "detail": "8 runs; missing -; bad -"
+  },
+  {
+   "area": "mixed",
+   "check": "rx_en ss",
+   "status": "FAIL",
+   "detail": "off: nb 0.000 enb 3.30; SD run rx_en 0 -> 1"
+  },
+  {
+   "area": "mixed",
+   "check": "dbg_sel ss",
+   "status": "PASS",
+   "detail": "none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.996 V / 3.000; [2] nb: ua0 0.000 V / 0.000; [3] vctrl: ua0 1.647 V / 1.650; none: ua0 0.049 -> 0.011 V"
+  },
+  {
+   "area": "mixed",
+   "check": "miso ss",
+   "status": "PASS",
+   "detail": "addr 7: 0x433"
+  },
+  {
+   "area": "mixed",
+   "check": "spi_decode ss",
+   "status": "PASS",
+   "detail": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "area": "mixed",
+   "check": "f_word ss",
+   "status": "FAIL",
+   "detail": "a word segment has no frequency"
+  },
+  {
+   "area": "mixed",
+   "check": "runs ff",
+   "status": "PASS",
+   "detail": "8 runs; missing -; bad -"
+  },
+  {
+   "area": "mixed",
+   "check": "rx_en ff",
+   "status": "PASS",
+   "detail": "off: nb 0.000 enb 3.30; on: nb 0.836 enb 0.00; on: nb 0.851 enb 0.00; SD run rx_en 0 -> 1"
+  },
+  {
+   "area": "mixed",
+   "check": "dbg_sel ff",
+   "status": "PASS",
+   "detail": "none: ua0 0.000 -> 0.000 V; none: ua0 0.000 -> 0.000 V; [0] oi_p: ua0 0.300 V / 0.300; [1] oq_p: ua0 2.997 V / 3.000; [2] nb: ua0 0.835 V / 0.836; [3] vctrl: ua0 1.648 V / 1.650; ["
+  },
+  {
+   "area": "mixed",
+   "check": "miso ff",
+   "status": "PASS",
+   "detail": "addr 7: 0x433"
+  },
+  {
+   "area": "mixed",
+   "check": "spi_decode ff",
+   "status": "PASS",
+   "detail": "step-run words [512, 513, 700], dbg_sel at the end [0, 0, 0, 1], SD-run words [512], thermometer contiguous True"
+  },
+  {
+   "area": "mixed",
+   "check": "f_word ff",
+   "status": "FAIL",
+   "detail": "a word segment has no frequency"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1a every ring run sane",
+   "status": "PASS",
+   "detail": "15 runs"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1b tile / reference",
+   "status": "PASS",
+   "detail": "the same shift at every code and word of a corner (spread < 1 %): tt -3.90 ... -3.61 %, ss -3.55 ... -3.55 %, ff -3.80 ... -3.78 %, sf -3.54 ... -3.54 %, fs -3.77 ... -3.77 %"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1e tile / reference within -5 ... +2 % (docs/tile_layout.md expected about -5 % from a2)",
+   "status": "PASS",
+   "detail": "tt -3.90 ... -3.61 %, ss -3.55 ... -3.55 %, ff -3.80 ... -3.78 %, sf -3.54 ... -3.54 %, fs -3.77 ... -3.77 %"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1c medium DAC range / coarse step >= 1.3 at tt",
+   "status": "PASS",
+   "detail": "range 30.75 MHz, step 19.38 MHz, ratio 1.59"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1d codes 0 ... 31 bracket 433.92 MHz at tt",
+   "status": "PASS",
+   "detail": "209.1 ... 753.8 MHz"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1g after d606bd4 (re-extracted)",
+   "status": "PASS",
+   "detail": "ring sane, shift against the block: tt -3.66 % (before -3.66 %, new / old +0.000 %), ss -3.55 % (before -3.55 %, new / old +0.000 %), ff -3.79 % (before -3.79 %, new / old +0.000 %)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1h after fca76de (re-extracted)",
+   "status": "PASS",
+   "detail": "ring sane, shift against the block: tt -3.66 % (first layout -3.66 %, new / old +0.000 %), ss -3.55 % (first layout -3.55 %, new / old +0.000 %), ff -3.79 % (first layout -3.79 %, new / old +0.000 %)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "1f 433.92 MHz in reach at sf (code 31, word 512 above it)",
+   "status": "PASS",
+   "detail": "code 9 310.2 MHz, code 15 400.0 MHz, code 23 506.5 MHz, code 31 602.3 MHz"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_tt_on",
+   "status": "PASS",
+   "detail": "P1 +6.28 dBm (ref +6.31), P +6.47 dBm, phase +0.29 deg, I(VDPWR) 12.71 mA, ripple VDPWR / VAPWR 13.6 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_ss_on",
+   "status": "PASS",
+   "detail": "P1 +4.57 dBm (ref +4.80), P +4.73 dBm, phase +0.39 deg, I(VDPWR) 10.59 mA, ripple VDPWR / VAPWR 13.9 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_ff_on",
+   "status": "PASS",
+   "detail": "P1 +7.47 dBm (ref +7.31), P +7.72 dBm, phase -0.07 deg, I(VDPWR) 14.83 mA, ripple VDPWR / VAPWR 15.1 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_sf_on",
+   "status": "PASS",
+   "detail": "P1 +6.25 dBm (ref +6.14), P +6.78 dBm, phase +0.15 deg, I(VDPWR) 11.92 mA, ripple VDPWR / VAPWR 13.4 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_fs_on",
+   "status": "PASS",
+   "detail": "P1 +5.86 dBm (ref +6.57), P +6.34 dBm, phase +0.11 deg, I(VDPWR) 13.87 mA, ripple VDPWR / VAPWR 12.6 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_tt_on_k13",
+   "status": "PASS",
+   "detail": "P1 +5.99 dBm (ref +6.31), P +6.14 dBm, phase +0.24 deg, I(VDPWR) 13.17 mA, ripple VDPWR / VAPWR 13.5 / 1.0 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx_c_tt_on_ideal",
+   "status": "PASS",
+   "detail": "P1 +6.31 dBm (ref +6.31), P +6.51 dBm, phase +0.26 deg, I(VDPWR) 12.79 mA, ripple VDPWR / VAPWR 0.0 / 0.0 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx3_c_tt_on",
+   "status": "PASS",
+   "detail": "P1 +6.28 dBm (ref +6.31), P +6.47 dBm, phase +0.29 deg, I(VDPWR) 12.71 mA, ripple VDPWR / VAPWR 13.6 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx3_c_ss_on",
+   "status": "PASS",
+   "detail": "P1 +4.57 dBm (ref +4.80), P +4.73 dBm, phase +0.39 deg, I(VDPWR) 10.59 mA, ripple VDPWR / VAPWR 13.9 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx3_c_ff_on",
+   "status": "PASS",
+   "detail": "P1 +7.47 dBm (ref +7.31), P +7.72 dBm, phase -0.07 deg, I(VDPWR) 14.83 mA, ripple VDPWR / VAPWR 15.1 / 0.9 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx3_c_tt_on_k13",
+   "status": "PASS",
+   "detail": "P1 +5.99 dBm (ref +6.31), P +6.14 dBm, phase +0.24 deg, I(VDPWR) 13.17 mA, ripple VDPWR / VAPWR 13.5 / 1.0 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX on tx3_rcx_tt_on_k13",
+   "status": "PASS",
+   "detail": "P1 +5.80 dBm (ref +6.31), P +5.99 dBm, phase +0.57 deg, I(VDPWR) 12.86 mA, ripple VDPWR / VAPWR 14.4 / 3.2 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "2 TX off",
+   "status": "PASS",
+   "detail": "no output: P -90.0 dBm, ua[2] / ua[3] 0.08 / 0.03 mV p-p"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxh_c_tt_-70_p",
+   "status": "PASS",
+   "detail": "f_bb 202 kHz, q_i / q_q 233 / 240 kHz, I/Q +64.6 deg (baseband +85.5)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxh_c_tt_-70_n",
+   "status": "PASS",
+   "detail": "f_bb 198 kHz, q_i / q_q 221 / 227 kHz, I/Q -81.5 deg (baseband -82.6)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxh_c_tt_-95_p",
+   "status": "FAIL",
+   "detail": "edges 0 / 0 (need 3); limiter I/Q phase +nan deg; limiter phase +nan vs baseband -47.7 deg: signs differ"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxh_c_ss_-70_p",
+   "status": "PASS",
+   "detail": "f_bb 202 kHz, q_i / q_q 234 / 214 kHz, I/Q +74.5 deg (baseband +78.2)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxh_c_ff_-70_p",
+   "status": "PASS",
+   "detail": "f_bb 202 kHz, q_i / q_q 229 / 230 kHz, I/Q +69.2 deg (baseband +72.6)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxs_c_tt_-70_p",
+   "status": "PASS",
+   "detail": "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +78.0 deg (baseband +73.7)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxs_c_tt_-90_p",
+   "status": "PASS",
+   "detail": "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +77.7 deg (baseband +74.2)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxs_c_tt_-95_p",
+   "status": "PASS",
+   "detail": "f_bb 200 kHz, q_i / q_q 198 / 200 kHz, I/Q +77.0 deg (baseband +74.7)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX rxs_c_tt_-100_p",
+   "status": "PASS",
+   "detail": "f_bb 201 kHz, q_i / q_q 198 / 200 kHz, I/Q +76.4 deg (baseband +75.6)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "3 RX I/Q sign flips with the offset sign",
+   "status": "PASS",
+   "detail": "+df +64.6 deg, -df -81.5 deg (baseband +85.5 / -82.6)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "4 power-up pwrup_c_tt",
+   "status": "PASS",
+   "detail": "oscillates from 15 us, f at the end 98.6 MHz, vbnf 0.888 V, TX output 0.08 mV p-p at the pins (supplies > 1.5 V), 0.03 mV on the dipole, I(VAPWR) / I(VDPWR) 0.27 / 0.05 mA (peaks 1.2 / 0.8)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "5 debug mux dbg_c_tt",
+   "status": "PASS",
+   "detail": "oi_p: err -0.39 mV, R(pin->node) 1.63 kohm, probe pulls the node -46.5 mV, oq_p: err -0.37 mV, R(pin->node) 1.63 kohm, probe pulls the node -45.8 mV, nb: err -0.11 mV, R(pin->node) 1.12 kohm, probe pu"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "6 VCO at 3.15 V",
+   "status": "PASS",
+   "detail": "+0.308 % (-0.0205 %/10 mV)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "6 VCO at 3.45 V",
+   "status": "PASS",
+   "detail": "-0.290 % (-0.0193 %/10 mV)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "6 ring supply during TX",
+   "status": "PASS",
+   "detail": "f on / off -0.001 %, VAPWR ripple 0.9 mV p-p (off 0.9), VDPWR 13.6 mV p-p"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "6 supply impedance vap",
+   "status": "PASS",
+   "detail": "1 MHz 986.9 ohm (87 pF), 25 MHz 105.3 ohm (40 pF), 100 MHz 34.8 ohm (46 pF), 434 MHz 15.7 ohm (22 pF)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "6 supply impedance vdp",
+   "status": "PASS",
+   "detail": "1 MHz 7781.3 ohm (19 pF), 25 MHz 385.7 ohm (19 pF), 100 MHz 95.0 ohm (19 pF), 434 MHz 18.6 ohm (19 pF)"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "7 I/Q LO iq_c_tt",
+   "status": "PASS",
+   "detail": "lo_q lags lo_i 72.9 deg (want 72 +- 3; spread 0.5), lsq lags ls 72.6 deg, a0 -> a2 72.9 deg, f 404.99 MHz"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "7 I/Q LO iq_c_ss",
+   "status": "PASS",
+   "detail": "lo_q lags lo_i 74.1 deg (want 72 +- 3; spread 1.9), lsq lags ls 73.0 deg, a0 -> a2 73.0 deg, f 409.86 MHz"
+  },
+  {
+   "area": "tile (existing)",
+   "check": "7 I/Q LO iq_c_ff",
+   "status": "PASS",
+   "detail": "lo_q lags lo_i 72.8 deg (want 72 +- 3; spread 0.7), lsq lags ls 72.5 deg, a0 -> a2 72.6 deg, f 398.80 MHz"
+  },
+  {
+   "area": "power",
+   "check": "EM worst < the 85 C limit, every solve done",
+   "status": "PASS",
+   "detail": "p0.5 worst EM 2.70 x LEF (0.87 x 85 C); p0.25 2.80; p0.5_ss 2.70; p0.5_ff 2.70"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "tt: every MC run clean (N = 200)",
+   "status": "PASS",
+   "detail": "0 bad"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "tt: |comparator offset| + hysteresis <= 124 mV (half the -105 dBm signal) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 61.5 mV; offset sigma 6.30 mV, hysteresis 36.6 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "tt: stage-1 output offset < 0.5 V (no rail) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 121 mV; mixer offset -4.23 +- 0.07 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "tt: model sensitivity within 3 dB of nominal in >= 99 %",
+   "status": "PASS",
+   "detail": "nominal -110.5 dBm, worst +0.28 dB (mean -0.12, n 200); I/Q conv. phase sigma 0.46 deg, gain ratio sigma 0.006"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "tt: one mismatch draw per device (no fet with m > 1 in the MC decks)",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ss: every MC run clean (N = 100)",
+   "status": "PASS",
+   "detail": "0 bad"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ss: |comparator offset| + hysteresis <= 124 mV (half the -105 dBm signal) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 58.8 mV; offset sigma 6.25 mV, hysteresis 34.2 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ss: stage-1 output offset < 0.5 V (no rail) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 130 mV; mixer offset -4.50 +- 0.07 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ss: model sensitivity within 3 dB of nominal in >= 99 %",
+   "status": "PASS",
+   "detail": "nominal -110.5 dBm, worst +0.14 dB (mean -0.10, n 100); I/Q conv. phase sigma 0.47 deg, gain ratio sigma 0.005"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ss: one mismatch draw per device (no fet with m > 1 in the MC decks)",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ff: every MC run clean (N = 100)",
+   "status": "PASS",
+   "detail": "0 bad"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ff: |comparator offset| + hysteresis <= 124 mV (half the -105 dBm signal) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 61.9 mV; offset sigma 6.23 mV, hysteresis 36.2 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ff: stage-1 output offset < 0.5 V (no rail) in >= 99 %",
+   "status": "PASS",
+   "detail": "yield 100.0 %, worst 115 mV; mixer offset -3.95 +- 0.08 mV"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ff: model sensitivity within 3 dB of nominal in >= 99 %",
+   "status": "PASS",
+   "detail": "nominal -110.5 dBm, worst +0.28 dB (mean -0.12, n 100); I/Q conv. phase sigma 0.45 deg, gain ratio sigma 0.007"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "ff: one mismatch draw per device (no fet with m > 1 in the MC decks)",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "the MC varies (comparator offset spread > 0.01 mV)",
+   "status": "PASS",
+   "detail": "std 6.281378192945473"
+  },
+  {
+   "area": "gap 1 MC",
+   "check": "schematic MC, unit instances (extra, not evidence)",
+   "status": "PASS",
+   "detail": "n 100: offset sigma 6.79 mV, mixer 0.00 +- 0.07 mV"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "tile fskn_c_tt_-105_n6_s1: bit errors vs the model (two-sided binomial, 1 %), no glitches",
+   "status": "PASS",
+   "detail": "0 / 6 errors, model BER 0.0016 (P[>=] 1, P[<=] 0.99), glitches 0, counts [-8, 7, 5, 8, -7, 7, -7, -8]"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "tile fskn_c_tt_-105_n6_s2: bit errors vs the model (two-sided binomial, 1 %), no glitches",
+   "status": "PASS",
+   "detail": "0 / 6 errors, model BER 0.0016 (P[>=] 1, P[<=] 0.99), glitches 0, counts [-6, 9, 7, 6, -5, 7, -6, -8]"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -114.0 dBm, NF 7.3 dB: errors vs the model",
+   "status": "PASS",
+   "detail": "16 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.25 (P[>=] 0.56, P[<=] 0.55), glitches 1"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -114.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
+   "status": "PASS",
+   "detail": "1 glitches (< 1 us) in 96 bits"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -112.0 dBm, NF 7.3 dB: errors vs the model",
+   "status": "FAIL",
+   "detail": "8 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.16 (P[>=] 0.53, P[<=] 0.62), glitches 4"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -112.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
+   "status": "PASS",
+   "detail": "4 glitches (< 1 us) in 72 bits"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -110.0 dBm, NF 7.3 dB: errors vs the model",
+   "status": "FAIL",
+   "detail": "4 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.081 (P[>=] 0.55, P[<=] 0.65), glitches 0"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -110.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
+   "status": "PASS",
+   "detail": "0 glitches (< 1 us) in 72 bits"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -108.0 dBm, NF 7.3 dB: errors vs the model",
+   "status": "PASS",
+   "detail": "1 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.027 (P[>=] 0.83, P[<=] 0.48), glitches 2"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -108.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
+   "status": "PASS",
+   "detail": "2 glitches (< 1 us) in 96 bits"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -105.0 dBm, NF 7.3 dB: errors vs the model",
+   "status": "PASS",
+   "detail": "1 / 64 errors in 8 runs (0 bad), model BER at NF 7.3 dB 0.0016 (P[>=] 0.096, P[<=] 1), glitches 1"
+  },
+  {
+   "area": "gap 2 noise",
+   "check": "extracted chain -105.0 dBm, NF 7.3 dB: chatter <= 1 glitch per 4 bits",
+   "status": "PASS",
+   "detail": "1 glitches (< 1 us) in 96 bits"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_0_3.15",
+   "status": "PASS",
+   "detail": "k31 817.7 MHz (f / f(ck) 4.00); k0 223.2 MHz; I/Q LO 72.4 deg; RX -95 dBm q_i / q_q 202 / 199 kHz, I/Q +77.8 deg; TX +7.16 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_0_3.30",
+   "status": "PASS",
+   "detail": "k31 816.7 MHz (f / f(ck) 4.00); k0 222.4 MHz; I/Q LO 72.4 deg; RX -95 dBm q_i / q_q 202 / 199 kHz, I/Q +77.4 deg; TX +7.79 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_0_3.45",
+   "status": "PASS",
+   "detail": "k31 815.7 MHz (f / f(ck) 4.00); k0 221.6 MHz; I/Q LO 72.8 deg; RX -95 dBm q_i / q_q 202 / 198 kHz, I/Q +76.6 deg; TX +8.36 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_27_3.15",
+   "status": "PASS",
+   "detail": "k31 819.9 MHz (f / f(ck) 4.00); k0 228.9 MHz; I/Q LO 72.9 deg; RX -95 dBm q_i / q_q 202 / 199 kHz, I/Q +78.8 deg; TX +6.84 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_27_3.30",
+   "status": "PASS",
+   "detail": "k31 818.7 MHz (f / f(ck) 4.00); k0 228.0 MHz; I/Q LO 72.8 deg; RX -95 dBm q_i / q_q 202 / 199 kHz, I/Q +78.7 deg; TX +7.47 dBm; starts 13.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_27_3.45",
+   "status": "PASS",
+   "detail": "k31 817.7 MHz (f / f(ck) 4.00); k0 227.2 MHz; I/Q LO 72.8 deg; RX -95 dBm q_i / q_q 202 / 199 kHz, I/Q +77.8 deg; TX +8.03 dBm; starts 13.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_70_3.15",
+   "status": "PASS",
+   "detail": "k31 805.0 MHz (f / f(ck) 4.00); k0 231.6 MHz; I/Q LO 73.0 deg; RX -95 dBm q_i / q_q 198 / 200 kHz, I/Q +77.8 deg; TX +6.39 dBm; starts 13.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_70_3.30",
+   "status": "PASS",
+   "detail": "k31 803.7 MHz (f / f(ck) 4.00); k0 230.6 MHz; I/Q LO 72.9 deg; RX -95 dBm q_i / q_q 202 / 200 kHz, I/Q +79.0 deg; TX +7.00 dBm; starts 13.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ff_70_3.45",
+   "status": "PASS",
+   "detail": "k31 802.5 MHz (f / f(ck) 4.00); k0 229.6 MHz; I/Q LO 73.3 deg; RX -95 dBm q_i / q_q 202 / 200 kHz, I/Q +78.6 deg; TX +7.56 dBm; starts 12.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_0_3.15",
+   "status": "PASS",
+   "detail": "k31 732.3 MHz (f / f(ck) 4.00); k0 200.0 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_0_3.30",
+   "status": "PASS",
+   "detail": "k31 731.9 MHz (f / f(ck) 4.00); k0 199.8 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_0_3.45",
+   "status": "PASS",
+   "detail": "k31 731.6 MHz (f / f(ck) 4.00); k0 199.6 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_27_3.15",
+   "status": "PASS",
+   "detail": "k31 735.3 MHz (f / f(ck) 4.00); k0 205.4 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_27_3.30",
+   "status": "PASS",
+   "detail": "k31 734.8 MHz (f / f(ck) 4.00); k0 205.1 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_27_3.45",
+   "status": "PASS",
+   "detail": "k31 734.3 MHz (f / f(ck) 4.00); k0 204.8 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_70_3.15",
+   "status": "PASS",
+   "detail": "k31 723.3 MHz (f / f(ck) 4.00); k0 207.9 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_70_3.30",
+   "status": "PASS",
+   "detail": "k31 722.5 MHz (f / f(ck) 4.00); k0 207.5 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_fs_70_3.45",
+   "status": "PASS",
+   "detail": "k31 721.9 MHz (f / f(ck) 4.00); k0 207.1 MHz"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_0_3.15",
+   "status": "PASS",
+   "detail": "k31 763.5 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_0_3.30",
+   "status": "PASS",
+   "detail": "k31 762.1 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_0_3.45",
+   "status": "PASS",
+   "detail": "k31 760.8 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_27_3.15",
+   "status": "PASS",
+   "detail": "k31 767.0 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_27_3.30",
+   "status": "PASS",
+   "detail": "k31 765.6 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_27_3.45",
+   "status": "PASS",
+   "detail": "k31 764.2 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_70_3.15",
+   "status": "PASS",
+   "detail": "k31 754.3 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_70_3.30",
+   "status": "PASS",
+   "detail": "k31 752.8 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_sf_70_3.45",
+   "status": "PASS",
+   "detail": "k31 751.3 MHz (f / f(ck) 4.00)"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_0_3.15",
+   "status": "PASS",
+   "detail": "k31 694.7 MHz (f / f(ck) 4.00); I/Q LO 73.5 deg; RX -95 dBm q_i / q_q 200 / 200 kHz, I/Q +73.4 deg; TX +4.13 dBm; starts 18.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_0_3.30",
+   "status": "PASS",
+   "detail": "k31 693.9 MHz (f / f(ck) 4.00); I/Q LO 72.6 deg; RX -95 dBm q_i / q_q 200 / 200 kHz, I/Q +75.5 deg; TX +4.94 dBm; starts 17.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_0_3.45",
+   "status": "FAIL",
+   "detail": "set: log: singular; k31 693.1 MHz (f / f(ck) 4.00); RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +76.3 deg; TX +5.70 dBm; starts 17.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_27_3.15",
+   "status": "PASS",
+   "detail": "k31 698.2 MHz (f / f(ck) 4.73); I/Q LO 74.4 deg; RX -95 dBm q_i / q_q 200 / 203 kHz, I/Q +71.3 deg; TX +3.76 dBm; starts 17.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_27_3.30",
+   "status": "PASS",
+   "detail": "k31 697.3 MHz (f / f(ck) 4.00); I/Q LO 73.4 deg; RX -95 dBm q_i / q_q 199 / 201 kHz, I/Q +73.3 deg; TX +4.57 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_27_3.45",
+   "status": "PASS",
+   "detail": "k31 696.4 MHz (f / f(ck) 4.00); I/Q LO 72.6 deg; RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +74.6 deg; TX +5.34 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_70_3.15",
+   "status": "PASS",
+   "detail": "k31 687.1 MHz (f / f(ck) 10.85); I/Q LO 73.9 deg; RX -95 dBm q_i / q_q 200 / 204 kHz, I/Q +69.2 deg; TX +3.24 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_70_3.30",
+   "status": "PASS",
+   "detail": "k31 686.0 MHz (f / f(ck) 6.35); I/Q LO 73.0 deg; RX -95 dBm q_i / q_q 201 / 204 kHz, I/Q +69.8 deg; TX +4.07 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_ss_70_3.45",
+   "status": "PASS",
+   "detail": "k31 685.0 MHz (f / f(ck) 4.85); I/Q LO 73.6 deg; RX -95 dBm q_i / q_q 200 / 202 kHz, I/Q +71.7 deg; TX +4.85 dBm; starts 14.999999999999998 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_0_3.15",
+   "status": "PASS",
+   "detail": "k31 751.7 MHz (f / f(ck) 4.00); I/Q LO 73.6 deg; RX -95 dBm q_i / q_q 198 / 200 kHz, I/Q +78.1 deg; TX +5.88 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_0_3.30",
+   "status": "PASS",
+   "detail": "k31 750.8 MHz (f / f(ck) 4.00); I/Q LO 72.9 deg; RX -95 dBm q_i / q_q 198 / 200 kHz, I/Q +77.8 deg; TX +6.62 dBm; starts 16.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_0_3.45",
+   "status": "PASS",
+   "detail": "k31 749.9 MHz (f / f(ck) 4.00); I/Q LO 72.8 deg; RX -95 dBm q_i / q_q 202 / 200 kHz, I/Q +78.9 deg; TX +7.30 dBm; starts 14.999999999999998 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_27_3.15",
+   "status": "PASS",
+   "detail": "k31 754.7 MHz (f / f(ck) 4.00); I/Q LO 73.1 deg; RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +77.1 deg; TX +5.53 dBm; starts 14.999999999999998 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_27_3.30",
+   "status": "PASS",
+   "detail": "k31 753.6 MHz (f / f(ck) 4.00); I/Q LO 72.3 deg; RX -95 dBm q_i / q_q 198 / 200 kHz, I/Q +77.2 deg; TX +6.28 dBm; starts 14.999999999999998 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_27_3.45",
+   "status": "PASS",
+   "detail": "k31 752.6 MHz (f / f(ck) 4.00); I/Q LO 72.8 deg; RX -95 dBm q_i / q_q 198 / 200 kHz, I/Q +77.9 deg; TX +6.96 dBm; starts 14.999999999999998 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_70_3.15",
+   "status": "PASS",
+   "detail": "k31 741.9 MHz (f / f(ck) 4.00); I/Q LO 73.9 deg; RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +75.7 deg; TX +5.07 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_70_3.30",
+   "status": "PASS",
+   "detail": "k31 740.7 MHz (f / f(ck) 4.00); I/Q LO 73.7 deg; RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +76.7 deg; TX +5.81 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 3 PVT",
+   "check": "pvt_tt_70_3.45",
+   "status": "PASS",
+   "detail": "k31 739.6 MHz (f / f(ck) 4.00); I/Q LO 73.0 deg; RX -95 dBm q_i / q_q 199 / 200 kHz, I/Q +76.7 deg; TX +6.48 dBm; starts 14.0 us"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "-10 dBm at the RX pins: every LNA / mixer device within 3.63 V",
+   "status": "PASS",
+   "detail": "0 over; worst ['xlna.X47', 'gs', 3.347238956143149]; inp 1.29 ... 1.46 V"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "+0 dBm at the RX pins: every LNA / mixer device within 3.63 V",
+   "status": "PASS",
+   "detail": "0 over; worst ['xlna.X47', 'gs', 3.353596379987903]; inp 1.09 ... 1.65 V"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "+6 dBm at the RX pins: every LNA / mixer device within 3.63 V",
+   "status": "PASS",
+   "detail": "0 over; worst ['xlna.X47', 'gs', 3.354071501901724]; inp 0.79 ... 1.94 V"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "split-bench sanity, no burst: the receiver settles from its LO start-up and decodes within 1 ms",
+   "status": "PASS",
+   "detail": "recovered 0.27999999999999997 ms after the start"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "-10 dBm burst of 1 ms, then -95 dBm FSK: decodes within 2 ms",
+   "status": "PASS",
+   "detail": "recovery 1.9005 ms after the burst ()"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "+0 dBm burst of 1 ms, then -95 dBm FSK: decodes within 2 ms",
+   "status": "PASS",
+   "detail": "recovery 1.9005 ms after the burst ()"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "+6 dBm burst of 1 ms, then -95 dBm FSK: decodes within 2 ms",
+   "status": "PASS",
+   "detail": "recovery 1.9005 ms after the burst ()"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "tile TX on (RX off) then TX off / rx_en on: run clean, LNA pins within the rails during TX",
+   "status": "PASS",
+   "detail": "LNA input 0.0 mV p-p during TX, VAPWR ripple 0.9 mV, mixer offset I 0.00 -> -3.15 mV, stage-1 nodes vs settled {'33972_51181#': -8.7, '28656_51181#': -8.1, '_7081_50899#': -8.5, '_1765_50899#': -8.3} mV"
+  },
+  {
+   "area": "gap 4 overload",
+   "check": "TX -> RX: -95 dBm decodes within the firmware wait (2.0 ms after rx_en)",
+   "status": "PASS",
+   "detail": "recovery 1.4749999999999999 ms after rx_en"
+  },
+  {
+   "area": "gap 5 coupling",
+   "check": "every extracted q_i / q_q coupling into the baseband within its budget",
+   "status": "PASS",
+   "detail": "50 couplings into baseband nets of 130; tightest bi_p 315 aF vs budget 2744 aF (margin 8.7x); min budget 48 aF"
+  },
+  {
+   "area": "gap 5 coupling",
+   "check": "tile, settled, no RF input: the limiters do not toggle",
+   "status": "PASS",
+   "detail": "edges q_i / q_q 0 / 0 in 16 us; baseband p-p I / Q 2 / 8 mV"
+  },
+  {
+   "area": "gap 6 FSK",
+   "check": "tile fsk_c_tt_-95_n16: 0 bit errors, no glitches",
+   "status": "PASS",
+   "detail": "0 / 16 errors, counts [-8, 8, -8, 8, -8, -8, 8, -8, 8, 8, -8, 8, -8, -8, -8, 8, 8, 8, -8, 7], sign -1, delay 1.00 us, glitches 0"
+  },
+  {
+   "area": "gap 6 FSK",
+   "check": "tile fsk_c_tt_-70_n4: 0 bit errors, no glitches",
+   "status": "PASS",
+   "detail": "0 / 4 errors, counts [-8, 8, -8, -8, 8, -8], sign -1, delay 0.50 us, glitches 0"
+  },
+  {
+   "area": "gap 6 FSK",
+   "check": "extracted chain -70 dBm 16 bits (ideal LO)",
+   "status": "PASS",
+   "detail": "0 / 16 errors, counts [-8, 7, -7, 7, -7, -8, -8, 7, -7, 7, -7, -8, 7, 8, 8, 8, 8, -7, 7, 8]"
+  },
+  {
+   "area": "gap 6 FSK",
+   "check": "extracted chain -95 dBm 16 bits (ideal LO)",
+   "status": "PASS",
+   "detail": "0 / 16 errors, counts [-8, 7, -7, 7, -7, -7, -8, 6, -6, 6, -7, -7, 6, 8, 8, 8, 8, -6, 6, 4]"
+  }
+ ],
+ "mutations": [
+  {
+   "area": "digital",
+   "mutation": "mutations: planted bugs",
+   "status": "caught",
+   "detail": "15 / 15"
+  },
+  {
+   "area": "digital",
+   "mutation": "formal_mutate: planted bugs",
+   "status": "caught",
+   "detail": "8 / 8"
+  },
+  {
+   "area": "digital",
+   "mutation": "eqy: planted bugs",
+   "status": "caught",
+   "detail": "5 / 5"
+  },
+  {
+   "area": "layout",
+   "mutation": "tile LVS (check_tt.sh) planted wiring / property errors",
+   "status": "caught",
+   "detail": "14 / 14"
+  },
+  {
+   "area": "layout",
+   "mutation": "tile antenna: planted violation",
+   "status": "caught",
+   "detail": ""
+  },
+  {
+   "area": "mixed",
+   "mutation": "bswap (dac_bn[0] / dac_bn[1] crossed at the mdac)",
+   "status": "caught",
+   "detail": " (failing checks: ['f_word'])"
+  },
+  {
+   "area": "mixed",
+   "mutation": "sdinv (SD cell line inverted: fine-word sign flipped)",
+   "status": "caught",
+   "detail": " (failing checks: ['f_word'])"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "1b tile / reference",
+   "status": "caught",
+   "detail": "the same shift at every code and word of a corner (spread < 1 %): tt -3.90 ... +0.92 %, ss -3.55 ... -3.55 %, ff -3.80 ... -3.78 %, sf -3.54 ... -3.54 %, fs -3."
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "2 TX on mut_tx_noen",
+   "status": "caught",
+   "detail": "P1 -90.48 dBm (ref +6.31); phase error +120.8 deg"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "2 TX on mut_tx_rsw10",
+   "status": "caught",
+   "detail": "VDPWR ripple 56 mV"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "3 RX mut_rx_off",
+   "status": "caught",
+   "detail": "edges 0 / 0 (need 1); limiter I/Q phase +nan deg; limiter phase +nan vs baseband +nan deg: signs differ"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "3 RX mut_rx_swapout",
+   "status": "caught",
+   "detail": "limiter phase -64.6 vs baseband +85.5 deg: signs differ"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "3 RX rxs_c_tt_-95_p (f_qi +30 %)",
+   "status": "caught",
+   "detail": "f_qi 257.9 kHz vs 200.4"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "3 RX I/Q sign flips with the offset sign",
+   "status": "caught",
+   "detail": "+df -64.6 deg, -df -81.5 deg (baseband +85.5 / -82.6)"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "4 power-up mut_pwrup_txon",
+   "status": "caught",
+   "detail": "ring not running by 15 us (t_osc None); f / f(ck) at the end nan; TX output 2754.1 mV p-p at ua[2/3] (supplies > 1.5 V), 1959.2 mV on the dipole"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "5 debug mux mut_dbg_swap01",
+   "status": "caught",
+   "detail": "sel 0: ua[0] 2.2638 V vs oi_p 2.3503 V; sel 0: ua[0] also within 5 mV of oq_p; sel 1: ua[0] 2.3034 V vs oq_p 2.3099 V; sel 1: ua[0] also within 5 mV of oi_p"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "5 debug mux mut_dbg_c_rxoff",
+   "status": "caught",
+   "detail": "sel 2: ua[0] also within 5 mV of vctrl; sel 3: ua[0] also within 5 mV of nb"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "6 ring supply during TX",
+   "status": "caught",
+   "detail": "f on / off +0.015 %, VAPWR ripple 5.1 mV p-p (off 0.9), VDPWR 55.6 mV p-p"
+  },
+  {
+   "area": "tile (existing)",
+   "mutation": "7 I/Q LO mut_iq_a2c",
+   "status": "caught",
+   "detail": "lo_q lags lo_i 80.5 deg (want 72 +- 3; spread 0.5), lsq lags ls 80.3 deg, a0 -> a2 74.8 deg, f 355.44 MHz"
+  },
+  {
+   "area": "power",
+   "mutation": "power grid mut_via: worse than the real grid",
+   "status": "MISSED",
+   "detail": "2.70 vs 2.70"
+  },
+  {
+   "area": "power",
+   "mutation": "power grid mut_narrow: worse than the real grid",
+   "status": "MISSED",
+   "detail": "2.70 vs 2.70"
+  },
+  {
+   "area": "power",
+   "mutation": "power grid mut_rs2: worse than the real grid",
+   "status": "caught",
+   "detail": "2.75 vs 2.70"
+  },
+  {
+   "area": "gap 1 MC",
+   "mutation": "mismatch off: no spread (the spread check fails on it)",
+   "status": "caught",
+   "detail": "offsets [-0.06485000000000171, -0.06485000000000171]"
+  },
+  {
+   "area": "gap 1 MC",
+   "mutation": "stage-1 fingers merged into one m=16 instance: the unit-instance check flags it",
+   "status": "caught",
+   "detail": "n 20, stage-1 offset sigma 27.6 vs unit 10.4 mV (F 7.0, p 8.4e-14)"
+  },
+  {
+   "area": "gap 2 noise",
+   "mutation": "NF 0 dB (errors must fall): -110.0 dBm",
+   "status": "pending",
+   "detail": "not judged: the nominal run at -110.0 dBm does not pass (4 / 48 errors in 6 runs (2 bad), model BER at NF 7.3 dB 0.081 (P[>=] 0.55, P[<=] 0.65), glitches 0)"
+  },
+  {
+   "area": "gap 2 noise",
+   "mutation": "noise x 10 (errors must rise): -105.0 dBm",
+   "status": "caught",
+   "detail": "8 / 16 errors in 2 runs (0 bad), model BER at NF 7.3 dB 0.0016 (P[>=] 4.8e-19, P[<=] 1), glitches 74; nominal 1 / 64"
+  },
+  {
+   "area": "gap 3 PVT",
+   "mutation": "3.45 V point run at 3.0 V: the supply check flags it",
+   "status": "caught",
+   "detail": "deck VAPWR 3.0, measured 3.000 V vs 3.45"
+  },
+  {
+   "area": "gap 3 PVT",
+   "mutation": "70 C not passed to the deck: the temperature check flags it",
+   "status": "caught",
+   "detail": "deck temp 27.0 vs case 70"
+  },
+  {
+   "area": "gap 4 overload",
+   "mutation": "LNA / mixer at 4.5 V: the rating check flags it",
+   "status": "caught",
+   "detail": "55 devices over"
+  },
+  {
+   "area": "gap 4 overload",
+   "mutation": "burst left on: no recovery may be found",
+   "status": "caught",
+   "detail": "t_rec None"
+  },
+  {
+   "area": "gap 4 overload",
+   "mutation": "firmware wait set to 0 ms: the turnaround check fails",
+   "status": "caught",
+   "detail": "recovery 1.4749999999999999 ms > 0"
+  },
+  {
+   "area": "gap 5 coupling",
+   "mutation": "10 x budget cap from q_i to the most sensitive node: the budget check fails",
+   "status": "caught",
+   "detail": "pass=False"
+  },
+  {
+   "area": "gap 5 coupling",
+   "mutation": "tile: 10 x budget cap q_i -> most sensitive node: the no-input run toggles",
+   "status": "MISSED",
+   "detail": "edges 0 / 0"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-95_n16: reference data bits inverted",
+   "status": "caught",
+   "detail": "16 / 16 errors"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-95_n16: preamble inverted (the decoder learns the wrong sign)",
+   "status": "caught",
+   "detail": "16 / 16 errors"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-70_n4: reference data bits inverted",
+   "status": "caught",
+   "detail": "4 / 4 errors"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-70_n4: preamble inverted (the decoder learns the wrong sign)",
+   "status": "caught",
+   "detail": "4 / 4 errors"
+  }
+ ],
+ "counts": {
+  "PASS": 154,
+  "FAIL": 8,
+  "pending": 0
+ },
+ "mut_counts": {
+  "caught": 33,
+  "MISSED": 3,
+  "pending": 1
+ }
+}

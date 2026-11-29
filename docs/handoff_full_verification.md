@@ -1,6 +1,6 @@
 # Handoff: the full verification run (existing checks + receiver / system gaps 1-6)
 
-> Running: step 2/4 jobs since 2026-11-26 10:09: ok 966, fail 1, run 1; disk 40.1 GB
+> Done: 2026-11-29 13:19, Checks: 154 PASS, 8 FAIL, 0 pending. Mutations: 33 caught, 3 missed, 1 pending. (build/verify/verdict.md; write-up next)
 
 [![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 

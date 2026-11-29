@@ -102,3 +102,7 @@
 2026-11-29 11:17 progress: ok 960, fail 1, run 7; disk 38.6 GB
 2026-11-29 12:17 progress: ok 962, fail 1, run 5; disk 39.1 GB
 2026-11-29 13:17 progress: ok 966, fail 1, run 1; disk 40.1 GB
+2026-11-29 13:19:25 step 2/4 jobs: done: all done: ok 967, fail 1, stalled 0, skip 0; flagged logs: 1
+2026-11-29 13:19:25 step 3/4 verdict: started
+2026-11-29 13:19:34 step 3/4 verdict: done: Checks: 154 PASS, 8 FAIL, 0 pending. Mutations: 33 caught, 3 missed, 1 pending.
+2026-11-29 13:19:34 step 4/4 done: Checks: 154 PASS, 8 FAIL, 0 pending. Mutations: 33 caught, 3 missed, 1 pending.

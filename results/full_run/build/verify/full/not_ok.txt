@@ -1,0 +1,9 @@
+scheduler heartbeat 25 s ago (pid 276616)
+disk 2026-11-29 13:18:09 40.1 GB (soft 70, hard 78)
+exited   fsk_c_tt_-95_n16                         rc=None   5208.0 min  thr=3
+exited   fskn_c_tt_-105_n6_s1                     rc=None   1294.5 min  thr=6
+exited   fskn_c_tt_-105_n6_s2                     rc=None   1358.9 min  thr=6
+exited   pvt_tt_27_3.30_pu                        rc=None    357.3 min  thr=4
+exited   pvt_tt_27_3.45_pu                        rc=None    378.0 min  thr=4
+exited   pvt_tt_70_3.15_pu                        rc=None    387.1 min  thr=4
+fail     pvt_ss_0_3.45_set                        rc=1        25.6 min  thr=4
