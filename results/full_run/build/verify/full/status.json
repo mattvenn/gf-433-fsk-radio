@@ -6630,12 +6630,14 @@
   "end": 1795942523.8680754
  },
  "pvt_ff_27_3.30_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795942624.2748141,
   "pid": 390832,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_ff_27_3.30_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795953566.1436076
  },
  "pvt_ff_27_3.30_tx": {
   "state": "ok",
@@ -6688,12 +6690,14 @@
   "end": 1795943568.0634463
  },
  "pvt_ff_27_3.45_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795943728.81659,
   "pid": 391350,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_ff_27_3.45_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795954338.6274006
  },
  "pvt_ff_27_3.45_tx": {
   "state": "ok",
@@ -6746,12 +6750,14 @@
   "end": 1795944089.9927025
  },
  "pvt_ff_70_3.15_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795944180.381435,
   "pid": 391833,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_ff_70_3.15_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795954278.3934624
  },
  "pvt_ff_70_3.15_tx": {
   "state": "ok",
@@ -6804,12 +6810,14 @@
   "end": 1795944632.243962
  },
  "pvt_ff_70_3.30_rxs": {
-  "state": "run",
+  "state": "ok",
   "threads": 4,
   "start": 1795944732.654567,
   "pid": 392071,
   "cmd": "cd /foss/designs/gf-433-fsk-radio && TILE_SIMS_OUT=/foss/designs/gf-433-fsk-radio/build/verify/tile python3 sim/verify/tile_verify.py run pvt_ff_70_3.30_rxs",
-  "backfill": false
+  "backfill": false,
+  "rc": 0,
+  "end": 1795954518.914461
  },
  "pvt_ff_70_3.30_tx": {
   "state": "ok",
@@ -8710,7 +8718,7 @@
   "end": 1795889977.0921986
  },
  "_sched": {
-  "beat": 1795951027.7833626,
+  "beat": 1795954629.1497362,
   "pid": 276616
  }
 }
