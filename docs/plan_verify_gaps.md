@@ -1,6 +1,6 @@
 # Plan: close the receiver and system verification gaps
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 Written by Claude (Claude Code) on 2026-11-20, from a comparison of [`verification.md`](verification.md) with the
 OOK radio's verification (`github.com/mattvenn/ook-asic-radio`: `docs/verification.md`, `docs/plan_verify_gaps.md`,

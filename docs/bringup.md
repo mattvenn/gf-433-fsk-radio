@@ -1,6 +1,6 @@
 # Bring-up plan
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 **Draft, written before silicon** (2026-11-17, branch `floorplan`). Drafted by Claude (the AI) from the design docs;
 every expected value is a simulation result, with the doc it comes from. "TBD" means no simulated number exists yet.

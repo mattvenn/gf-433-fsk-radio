@@ -1,6 +1,6 @@
 # On-chip fine tuning and FSK for the 433.92 MHz TX
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page describes the fine-tuning path that replaces the board-driven `vctrl`: a 10-bit medium current
 digital-to-analogue converter (DAC) on the ring's `vg` node, a first-order sigma-delta (ΣΔ) modulator that dithers

@@ -169,7 +169,7 @@ block()` and `sim/tx/tx_drv.py`), with the sizes defined there, a testbench per 
   - every acronym expanded at first use;
   - "Fig. N." captions that give the measured value;
   - honest limits;
-  - the Made with Claude badge.
+  - the Made with Gen AI badge.
 - Open the doc with a short "why B" section reusing `sim/rx/results/rx_fig2/4/5` (copy them to `docs/img/rx/`).
 - Update the receiver lines in `STATUS.md`.
 - **List the open questions for the review:**

@@ -1,6 +1,6 @@
 # Schematics
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 The VCO as real xschem schematics, generated from Python in `xschem/gen/` (one generator per block, `python3 xschem/gen/all.py` rebuilds them all). Every size and multiplicity is read from `sim/vco/vco_bias.py`'s `netlist()` at the chosen design, so the schematics can't drift from what I simulated:
 

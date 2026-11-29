@@ -1,6 +1,6 @@
 # GF180 analog pin model (`pad_model_gf180`)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 A SPICE model of one Tiny Tapeout GF180 (ttgf) analog pin, from the board pin to a project's `ua[]` port. It is
 the GF180 version of tnt's sky130 `pad_model` (in

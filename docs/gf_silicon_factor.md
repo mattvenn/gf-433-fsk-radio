@@ -1,6 +1,6 @@
 # GF180 silicon factor: ttgf0p2 ring oscillators vs extracted simulation
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 **Problem.** Our voltage-controlled oscillator (VCO) is designed from the extracted layout, but until now nothing told
 us how far GF180MCU silicon sits from those simulations. On sky130 the silicon ran at about ×0.866 of the extracted

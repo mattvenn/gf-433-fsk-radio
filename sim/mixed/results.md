@@ -1,6 +1,6 @@
 # Mixed-signal co-simulation of the fine-tuning loop
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 2026-11-17, branch `floorplan`. Set up, run and written up by Claude (the AI); the numbers are from the runs listed
 below. 27 °C, VDD 3.3 V, the tt / ss / ff process corners.

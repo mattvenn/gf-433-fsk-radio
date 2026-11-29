@@ -1,6 +1,6 @@
 # Verification: every test on the 433 MHz radio tile
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page lists every verification test of the 433 MHz radio tile `tt_um_mattvenn_gf433_vco`, a Tiny Tapeout (TT)
 2x2 analog tile on GF180MCU (ttgf26c, branch `floorplan`). For each test it gives what is checked, the command, the

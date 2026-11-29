@@ -1,6 +1,6 @@
 # Tile floorplan: the interactive floorplan page
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page describes the floorplan tool for the Zero to ASIC Course 433 MHz radio tile: a 2x2 Tiny Tapeout analog tile
 on GF180MCU (ttgf26c) holding the voltage-controlled oscillator (VCO), its fine-tuning digital-to-analog converter

@@ -63,7 +63,7 @@ machine, ask him to install his private claude-config repo.
 
 ## Public docs in this repo
 These rules come from Matt's global config; they're repeated here because they matter for anything in `docs/`.
-- Add the **Made with Claude** badge to anything likely to be shared publicly.
+- Add the **Made with Gen AI** badge to anything likely to be shared publicly.
 - Write **"Zero to ASIC Course"**, never just "Zero to ASIC".
 - Use **Matt's technical-writing style** for reports and datasheets: plain and factual, every acronym expanded at
   first use, problem → fix → evidence, honest limits, and "Fig. N." captions that give the measured value.

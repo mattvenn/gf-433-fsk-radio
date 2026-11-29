@@ -1,6 +1,6 @@
 # Constant-gm reference + RC filter layout (cgm_ref)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page covers the layout of the constant-gm (constant transconductance) bias reference and its vbn RC low-pass
 filter for the Zero to ASIC Course 433 MHz oscillator. The circuit is `xschem/cgm_ref.sch` (the reference elements

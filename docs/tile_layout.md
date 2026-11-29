@@ -1,6 +1,6 @@
 # The tile layout: the agreed floorplan in GDS
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page describes how the 433 MHz radio tile was laid out from the floorplan Matt chose on the floorplan page
 (variant B, 2026-11-17): a Tiny Tapeout (TT) 2x2 analog tile on GF180MCU (ttgf26c, the VAPWR template) holding the

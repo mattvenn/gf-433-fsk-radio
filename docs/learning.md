@@ -1,6 +1,6 @@
 # Learning notes: a tunable 433.92 MHz ring oscillator on GF180
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 Notes written while designing this block, so the reasoning can be reused when explaining it to others.
 Each section gives the idea in plain words, then the number from our own simulation. Results are

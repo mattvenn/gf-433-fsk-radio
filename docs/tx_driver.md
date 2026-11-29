@@ -1,6 +1,6 @@
 # Dipole TX driver (tx_drv)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 The TX driver takes the 433.92 MHz signal from the voltage-controlled oscillator (VCO) and drives a dipole antenna
 across two Tiny Tapeout analog pins, ua[2] and ua[3], in antiphase. Each side (arm) has its own enable, so the

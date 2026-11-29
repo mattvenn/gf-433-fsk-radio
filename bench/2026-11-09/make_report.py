@@ -228,7 +228,7 @@ text(L, 0.026, "Design source: github.com/algofoogle/ttgf0p2-vga-ring-osc (commi
      fontsize=6.3, color="#555555", url="https://github.com/algofoogle/ttgf0p2-vga-ring-osc")
 text(L, 0.015, "Raw data and scope captures: https://github.com/mattvenn/ttgf0p2-vgaringosc-measurements",
      fontsize=6.3, color="#1a5fb4", url="https://github.com/mattvenn/ttgf0p2-vgaringosc-measurements")
-text(R, 0.025, "Made with Claude", fontsize=6.5, color="#555555", ha="right",
+text(R, 0.025, "Made with Gen AI", fontsize=6.5, color="#555555", ha="right",
      bbox=dict(boxstyle="round,pad=0.25", fc="#f3efe6", ec="#c96442", lw=0.6))
 
 with PdfPages(os.path.join(HERE, "vgaringosc_ttgf0p2_report.pdf")) as pdf:

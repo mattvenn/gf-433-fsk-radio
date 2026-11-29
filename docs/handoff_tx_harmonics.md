@@ -98,7 +98,7 @@ rms (**limit 10 mA rms per `ua` pin**, tnt; today 7.8–8.1 at tt / 40 Ω and 10
   `sim/tx/run_harmonics.sh` (or `.py`) for runs A–D.
 - `sim/tx/results/harmonics.md`: the tables from A–D.
 - `docs/tx_harmonics.md` in Matt's technical style: problem → fix → evidence, every acronym expanded at first use,
-  "Fig. N." captions that give the measured value, honest limits ("at the time of writing"), Made with Claude badge.
+  "Fig. N." captions that give the measured value, honest limits ("at the time of writing"), Made with Gen AI badge.
   Figures in `docs/img/`: (1) harmonic bars today vs shaped at tt; (2) H3 and H5 against islew, one line per
   corner; (3) the out_p / dipole waveforms, today vs shaped. Keep it short.
 - `STATUS.md` item 5: replace the "To check: on-chip harmonic reduction" bullet's option-1 line with the result
