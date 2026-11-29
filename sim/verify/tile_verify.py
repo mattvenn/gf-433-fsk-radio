@@ -82,6 +82,13 @@ def cases():
                  hold=T.VBNF_RX['typical'], save=SAVE_FSK + ' v(a2)', threads=4, est=13500)
     C['rx0_c_tt'] = dict(base0)
     C['mut_rx0_ccoup'] = dict(base0, ccoup_from='budget', mut=True)
+    # gap 5 with a signal (2026-11-29; the no-input mutation above cannot fail, as q_i never moves without one): noiseless
+    # FSK at -105 dBm, where the budget is defined (the cap's q_i square puts 1 / 10 of the -105 dBm signal on a
+    # comparator input), clean and with the cap at 10x budget (then about as large as the signal). The mutation is
+    # caught if it decodes worse: bit errors, glitches, or the weakest bit's count down by 2 or more
+    fsk105 = fsk_case(-105, PRE2, DATA16[:4])
+    C['fsk_c_tt_-105_n4'] = dict(fsk105)
+    C['mut_fsk_ccoup_-105'] = dict(fsk105, ccoup_from='budget', mut=True)
     # gap 4c: TX on (RX off) for 1.5 us, then TX off and rx_en on (the firmware order): the RX state after
     C['txrx_c_tt'] = dict(kind='txrx', tx=1, rx_en=0, supply='pg', step=20e-12, tstop=6e-6, hold=T.VBNF_RX['typical'],
                           steps={'ui_in5': [(1.5e-6, 0)], 'ui_in6': [(1.5e-6, 0)], 'rx_en': [(1.5e-6, 1)]},

@@ -504,12 +504,24 @@ def gap5():
     chk('gap 5 coupling', 'tile, settled, no RF input: the limiters do not toggle', okb(t) and t['q_i_edges'] == 0 and
         t['q_q_edges'] == 0 if okb(t) else okb(t), bad(t) or f"edges q_i / q_q {t['q_i_edges']} / {t['q_q_edges']} in "
         f"{t['window_us']:.0f} us; baseband p-p I / Q {t['oi_pp'] * 1e3:.0f} / {t['oq_pp'] * 1e3:.0f} mV")
+    # the cap's mutation with a signal (2026-11-29). The no-input one (mut_rx0_ccoup) is no longer counted: with no
+    # signal q_i never moves, so the cap injects nothing, and it could only toggle through a loop gain above 1
     t = jload(B / 'tile' / 'mut_rx0_ccoup' / 'result.json')
-    if t is not None or not SMOKE:
-        mut('gap 5 coupling', 'tile: 10 x budget cap q_i -> most sensitive node: the no-input run toggles',
-            None if okb(t) is None else (okb(t) and t['q_i_edges'] + t['q_q_edges'] > 0), bad(t) or
-            f"edges {t['q_i_edges']} / {t['q_q_edges']}")
-
+    if okb(t):
+        print(f"gap 5: no-input cap run (not counted): edges {t['q_i_edges']} / {t['q_q_edges']}", file=sys.stderr)
+    c = jload(B / 'tile' / 'fsk_c_tt_-105_n4' / 'result.json')
+    m = jload(B / 'tile' / 'mut_fsk_ccoup_-105' / 'result.json')
+    if c is not None or m is not None or not SMOKE:
+        def fs(r):
+            return bad(r) or f"{r['bit_errors']} bit errors in {r['n_data']}, {r['glitches']} glitches, weakest bit {r['min_abs_count']} counts"
+        chk('gap 5 coupling', 'tile, noiseless -105 dBm (where the budget is defined), 4 bits: 0 errors, 0 glitches',
+            None if okb(c) is None else (okb(c) and c['bit_errors'] == 0 and c['glitches'] == 0), '' if c is None else fs(c))
+        caught = None
+        if okb(c) and okb(m) is not None:
+            caught = bool(okb(m)) and (m['bit_errors'] > c['bit_errors'] or m['glitches'] > c['glitches']
+                                       or m['min_abs_count'] <= c['min_abs_count'] - 2)
+        mut('gap 5 coupling', 'tile: 10 x budget cap q_i -> most sensitive node at -105 dBm: decodes worse',
+            caught, '' if m is None else fs(m))
 
 def main():
     existing()
