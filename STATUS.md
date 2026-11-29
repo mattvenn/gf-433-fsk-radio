@@ -1,4 +1,4 @@
-# Where we are (2026-11-22)
+# Where we are (2026-11-29)
 
 This is the "pick up from here" note: the current state, what is running, the open items and the decisions. The
 detail and evidence for each result are in the docs it links; the history is in git and in those docs.
@@ -37,16 +37,24 @@ verdict: `docs/verification.md`. Bring-up and firmware rules: `docs/bringup.md`.
 | Pins | TT analog switch 11-37 Ω plus 15-60 Ω routing, about 7.7 pF per pin; checked over n_off 0-3 | `docs/pad_model.md`, `docs/platform.md` |
 
 ## In progress
-**Full verification run** on branch `verify-gaps` (`docs/handoff_full_verification.md`, plan
-`docs/plan_verify_gaps.md`), on this machine (the sim server). Started 2026-11-21 09:41; 973 jobs; 535 OK and none
-failed as of 2026-11-22 21:30. Expected finish about Wednesday 2026-11-25 evening. The driver pushes a
-`Running: step N/M` commit at each change; don't touch `build/`, `sim/` or the run while it goes.
+**Gap 2 noise rerun:** the four extracted-chain seeds that timed out in the full run (`sim/verify/jobs_rerun_noise.py`,
+started 2026-11-29 13:24, out in `build/verify/rerun_noise`). The full run itself is done (below).
 
 ## Open items / next steps
+**Full verification run done (2026-11-29), run and written up by Claude:** 973 jobs, 2026-11-25 to 2026-11-29 (about
+75 h after a scheduler restart). Verdict 175 PASS, 5 FAIL; mutations 33 caught, 3 missed, 1 pending
+(`docs/verify_results/verdict_2026-11-29.md`; per-gap numbers and findings in `docs/plan_verify_gaps.md`, "Results
+of the full run"). None of the FAILs looks like a design fault, but the last is not root-caused: the known ss rx_en co-simulation artefact; the expected unsettled
+-95 dBm RX fail; gap 2 at -112 / -110 dBm, whose errors agree with the model but which are short of 2 seeds each
+(12 h timeouts; rerun with a 30 h timeout in progress, `sim/verify/jobs_rerun_noise.py`, started 13:24); and a
+singular operating point at ss / 0 °C / 3.45 V on a weakly defined RX-input node (`xtile.a_17117_9550#`, open).
+The 16-bit packet through the extracted tile at -95 dBm has 0 bit errors. Still to do: retarget the two stale
+power-grid mutations at xmdac's feed, redesign the gap-5 tile coupling mutation, and judge the noise rerun.
+
 1. **Submit to `TinyTapeout/tinytapeout-gf-26c` before 2026-12-07** (the project is not in it yet).
 2. After the full run:
-   - write it up in `docs/verification.md`;
-   - fix the scheduler starvation in `sim/sched.py`;
+   - write it up in `docs/verification.md` (done 2026-11-29);
+   - fix the scheduler starvation in `sim/sched.py` (done 2026-11-26: backfill into reserved threads);
    - add a no-push option to the driver;
    - fix the stale "about 21 MHz per code" in `docs/tuning.md` and the tuning row in `docs/verification.md` (now about
      19 MHz per code, `docs/bringup.md`);
