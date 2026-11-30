@@ -174,6 +174,42 @@ def rf():
     return out
 
 
+def lockin(t, y, f0=433.92e6, t0=1000e-9):
+    """Amplitude of the f0 component of y after t0 (t in s): the signal alone, whatever noise rides on it. The FSK
+    tone sits 100 kHz off f0, which over the 0.5 us window costs under 2 % of the amplitude."""
+    w = t >= t0
+    tt, yy = t[w], y[w] - np.mean(y[w])
+    tu = np.linspace(tt[0], tt[-1], 20000)
+    yu = np.interp(tu, tt, yy)
+    return float(2 * abs(np.mean(yu * np.exp(-2j * np.pi * f0 * tu))))
+
+
+def rfl():
+    """The LNA page's slider: 1.5 us of RF nodes at each slider level, with receiver noise (sims.py rxrfn_<dBm>).
+    Amplitudes come from a lock-in at 433.92 MHz, so they are the signal's, not the noise's."""
+    out = []
+    for lv in SLEVELS:
+        v = raw(f'rxrfn_{lv}')
+        if v is None:
+            continue
+        ts = v['time']
+        t = ts * 1e9
+        emf = v['v(dp)'] - v['v(dn)']
+        pin = v['v(inp)'] - v['v(inn)']
+        lna = v['v(ri_p)'] - v['v(ri_n)']
+        w = t > 1000
+        r = {'lvl': lv, 'emf_mv': lockin(ts, emf) * 1e3, 'pin_mv': lockin(ts, pin) * 1e3, 'lna_mv': lockin(ts, lna) * 1e3,
+             'lna_rms_mv': float(np.std(lna[w]) * 1e3)}
+        r['gain_db'] = round(20 * np.log10(r['lna_mv'] / r['emf_mv']), 1)
+        t0, t1 = 1400.0, 1420.0
+        for k, y in (('emf', emf * 1e3), ('pin', pin * 1e3), ('lna', (lna - np.mean(lna[w])) * 1e3)):
+            r[k] = trace(t, y, t0, t1, 500)
+        out.append(r)
+    if out:
+        report.append(f'sim     build/rx/explainer/rxrfn_* ({len(out)} levels)')
+    return out
+
+
 BITS = [1, 1, 0, 1, 1, 0, 0]          # the first runs (rxf_-70, rxf_-95, rxn_-105)
 SBITS = [1, 0, 1, 0, 0, 1, 1, 0]      # the slider's runs (rxs_<dBm>, sims.py SBITS)
 SLEVELS = [-70, -85, -95, -100, -105, -110, -115]
@@ -333,7 +369,7 @@ def words():
 
 def main():
     sys.path.insert(0, HERE)
-    payload = {'ring': ring(), 'codes': codes(), 'tx': tx(), 'rf': rf(),
+    payload = {'ring': ring(), 'codes': codes(), 'tx': tx(), 'rf': rf(), 'rfl': rfl(),
                'rx': rxruns(),
                'bbac': acdata('bb_ac', {'g': 1, 'gbb': 3}), 'lnaac': acdata('lna_ac', {'g': 1}), 'ber': ber(),
                'sizes': sizes(), 'render': jpg('docs/render.png', 1280, 78),

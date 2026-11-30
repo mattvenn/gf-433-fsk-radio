@@ -10,6 +10,8 @@ Jobs (each one ngspice, one thread; the RX FSK runs take about 70 minutes each, 
   rxs_<dBm>           the whole receiver with the antenna-referred noise of NF 7.3 dB at -70 ... -115 dBm, bits SBITS
                      (the explainer's received-power slider; about 2 h each, all in parallel)
   rxrf_-70           the first 1.5 us of rxf_-70 with the RF nodes saved: dipole EMF, pins, LNA outputs, mixers, LO
+  rxrfn_<dBm>        the same 1.5 us at each slider level (SLEVELS), with the antenna-referred noise of NF 7.3 dB as the
+                     rxs runs: the LNA page's received-power slider
   tx                 the TX on its real source (sim/tx/tb_tx_top.py deck): extracted vco_top (C only, as the +6.3 dBm
                      in sim/tx/results/top.md), code 9, driver behind TT's power switch, 1.2 us saved from t = 0
   ring               extracted ring core + lsdiv (sim/lsdiv/lsdiv.py ring_deck), code 9, all five taps saved
@@ -71,6 +73,10 @@ def rxrf():
     return resave(RC.fsk_deck('typical', -70, 1.5e-6, maxstep=5e-12), RF_SAVE)
 
 
+def rxrfn(level):
+    return resave(RC.fsk_deck('typical', level, 1.5e-6, 7.3, maxstep=5e-12), RF_SAVE)
+
+
 def tx():
     import tb_tx_top as TX
     d = TX.deck('c', 'typical', 'pg', tstop=1.2e-6)
@@ -108,6 +114,7 @@ def jobs():
          'tx': tx, 'ring': lambda: ring(9), 'bb_ac': bb_ac, 'lna_ac': lna_ac}
     for lv in SLEVELS:
         j[f'rxs_{lv}'] = (lambda lv=lv: rxs(lv))
+        j[f'rxrfn_{lv}'] = (lambda lv=lv: rxrfn(lv))
     for c in range(32):
         j[f'code_{c}'] = (lambda c=c: ring(c, taps=False, tstop=0.4e-6))
     return j

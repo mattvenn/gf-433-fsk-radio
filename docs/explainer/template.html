@@ -582,7 +582,7 @@ const B = {
   cgm_ref: {lvl: 'vco', doc: 'docs/bias_tuning_results.md', sch: 'cgm_ref', gds: 'cgm_ref', color: 'bias', plot: () => ''},
   dbg: {lvl: 'vco', doc: 'docs/bringup.md', sch: 'dbg_tg', gds: 'dbg_tg', cells: {dbg_tg: 4}, color: 'dig', plot: () => ''},
   tx_drv: {lvl: 'tx', doc: 'docs/tx_driver.md', sch: 'tx_drv', gds: 'tx_drv', color: 'tx', plot: () => figTx()},
-  rx_lna: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lna', gds: 'rx_lna', color: 'rx', plot: () => figLna()},
+  rx_lna: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lna', gds: 'rx_lna', color: 'rx', power: true, plot: () => figLna()},
   rx_lo: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lo', gds: 'rx_lsq', cells: {rx_lsq: 1, rx_lobuf: 2}, color: 'lo', plot: () => figLo()},
   rx_mix: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_mix', gds: 'rx_mix', cells: {rx_mix: 2}, color: 'rx', power: true, plot: () => figMix()},
   rx_bb: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_bb', gds: 'rx_bb', cells: {rx_bb: 2}, color: 'rx', power: true, plot: () => figBB()},
@@ -820,18 +820,23 @@ function lnaGain() {
   const u = Math.log(433.92e6 / a.f[i - 1]) / Math.log(a.f[i] / a.f[i - 1]);
   return a.g[i - 1] + (a.g[i] - a.g[i - 1]) * u;
 }
+/* the LNA page follows the received-power slider: 1.5 us of RF nodes at each slider level, with the receiver's noise
+   (sims.py rxrfn_<dBm>); amplitudes are lock-in values at 433.92 MHz, so they are the signal's alone */
+const uV = mv => mv >= 1 ? mv.toFixed(2) + ' mV' : mv >= 0.01 ? (mv * 1e3).toFixed(0) + ' µV' : (mv * 1e3).toFixed(1) + ' µV';
 function figLna() {
   let h = '';
-  if (D.rf) {
-    const f = D.rf;
-    h += `<div class="readouts">${ro('at the antenna (−70 dBm)', f.emf_mv.toFixed(2) + ' mV')}${ro('at the pins', f.pin_mv.toFixed(2) + ' mV')}${ro('gain at 433.92 MHz', lnaGain() == null ? '–' : lnaGain().toFixed(1) + ' dB', '', 'antenna EMF to one LNA output pair, .ac (sims.py lna_ac)')}${ro('noise figure', '7.3 dB', '', 'antenna to comparator, docs/rx_design.md')}</div>`;
-    h += fig('a −70 dBm signal through the pads and the LNA', plot({series: [{d: dec(f.emf), color: '#f1edf8', label: 'antenna (open circuit)', w: 1.2}, {d: dec(f.pin), color: '#b4a9cf', label: 'pins', w: 1.2}, {d: dec(f.lna), color: 'var(--rx)', label: 'LNA output (I side)', w: 1.8}],
-      xl: 'time (ns)', yl: 'mV', h: 200}), 'sims.py rxrf_-70');
-  } else h += NODATA('RX RF');
+  const lv = D.rx && D.rx.length ? rxr().lvl : -70, f = (D.rfl || []).find(r => r.lvl === lv) || (lv === -70 ? D.rf : null);
+  if (f) {
+    const nz = f !== D.rf, nm = `${String(lv).replace('-', '−')} dBm`;
+    h += `<div class="readouts">${ro(`signal at the antenna (${nm})`, uV(f.emf_mv))}${ro('signal at the pins', uV(f.pin_mv))}${ro('signal at the LNA output', uV(f.lna_mv), '', 'one output pair, lock-in at 433.92 MHz')}${ro('noise figure', '7.3 dB', '', 'antenna to comparator, tt, docs/rx_design.md')}</div>`;
+    h += fig(`a ${nm} signal${nz ? ' and the receiver\'s noise' : ''} through the pads and the LNA`, plot({series: [{d: dec(f.emf), color: '#f1edf8', label: 'antenna (open circuit)', w: 1.2}, {d: dec(f.pin), color: '#b4a9cf', label: 'pins', w: 1.2}, {d: dec(f.lna), color: 'var(--rx)', label: 'LNA output (I side)', w: 1.8}],
+      xl: 'time (ns)', yl: 'mV', h: 200}), nz ? `sims.py rxrfn_${lv}: noise of NF 7.3 dB` : 'sims.py rxrf_-70');
+    if (nz) h += `<p>The noise is the whole receiver's, referred to the antenna: what a noise figure of 7.3 dB adds, white up to 2 GHz in this simulation. ${f.lna_mv > 2 * f.lna_rms_mv ? 'At this level the signal stands well clear of it.' : `Here the 20 ns window is mostly noise: ${uV(f.lna_rms_mv)} rms at the LNA output against ${uV(f.lna_mv)} of signal. The signal is still there; the baseband filters keep only 8.5–143 kHz either side of it, which throws away almost all of this noise.`}</p>`;
+  } else h += D.rf ? `<div class="nodata">No RF-node run at ${lvlName(rxr())} in this build (sims.py rxrfn_${lv}).</div>` : NODATA('RX RF');
   if (D.lnaac) {
     const a = D.lnaac, x = a.f.map(v => v / 1e6);
     h += fig('gain from the antenna to one LNA output pair', plot({series: [{d: {x, y: a.g}, color: 'var(--rx)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'dB', h: 190, xlim: [1, 3000],
-      vl: [{x: 433.92, color: 'var(--tx)', label: '433.92 MHz'}]}), 'sims.py lna_ac: pads + LNA, tt');
+      vl: [{x: 433.92, color: 'var(--tx)', label: `433.92 MHz: ${lnaGain() == null ? '' : lnaGain().toFixed(1) + ' dB'}`}]}), 'sims.py lna_ac: pads + LNA, tt');
   }
   return h;
 }
