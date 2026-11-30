@@ -186,27 +186,43 @@ def lockin(t, y, f0=433.92e6, t0=1000e-9):
 
 def rfl():
     """The LNA page's slider: 1.5 us of RF nodes at each slider level, with receiver noise (sims.py rxrfn_<dBm>).
-    Amplitudes come from a lock-in at 433.92 MHz, so they are the signal's, not the noise's."""
+    At the weak levels the noise swamps any measurement of the signal over 0.5 us, so the signal amplitudes are the
+    source's own (rx_mix.dbm_emf) times the pin and LNA gains measured by lock-in on the noiseless rxrf_-70 run (the
+    LNA is linear here). The noise is measured: the rms of the LNA output once the signal's share is taken out."""
+    import rx_mix
+    v0 = raw('rxrf_-70')
+    if v0 is None:
+        return []
+    t0s = v0['time']
+    e0 = lockin(t0s, v0['v(dp)'] - v0['v(dn)'])
+    kpin = lockin(t0s, v0['v(inp)'] - v0['v(inn)']) / e0
+    klna = lockin(t0s, v0['v(ri_p)'] - v0['v(ri_n)']) / e0
     out = []
     for lv in SLEVELS:
         v = raw(f'rxrfn_{lv}')
         if v is None:
             continue
-        ts = v['time']
-        t = ts * 1e9
+        t = v['time'] * 1e9
         emf = v['v(dp)'] - v['v(dn)']
         pin = v['v(inp)'] - v['v(inn)']
         lna = v['v(ri_p)'] - v['v(ri_n)']
         w = t > 1000
-        r = {'lvl': lv, 'emf_mv': lockin(ts, emf) * 1e3, 'pin_mv': lockin(ts, pin) * 1e3, 'lna_mv': lockin(ts, lna) * 1e3,
-             'lna_rms_mv': float(np.std(lna[w]) * 1e3)}
-        r['gain_db'] = round(20 * np.log10(r['lna_mv'] / r['emf_mv']), 1)
+        e = rx_mix.dbm_emf(lv)
+        r = {'lvl': lv, 'emf_mv': e * 1e3, 'pin_mv': e * kpin * 1e3, 'lna_mv': e * klna * 1e3}
+        r['noise_mv'] = float(np.sqrt(max(0.0, np.var(lna[w]) - (e * klna) ** 2 / 2)) * 1e3)
         t0, t1 = 1400.0, 1420.0
         for k, y in (('emf', emf * 1e3), ('pin', pin * 1e3), ('lna', (lna - np.mean(lna[w])) * 1e3)):
             r[k] = trace(t, y, t0, t1, 500)
         out.append(r)
+    # the receiver's noise doesn't depend on the signal: every level gets the mean of the levels where the signal's
+    # own harmonics are negligible (-95 dBm and weaker; at -70 dBm they add about 0.7 mV rms). A noiseless run at
+    # -115 dBm (rxrfq_-115) left only 4 uV rms besides the signal, so this is noise, not the mixers' kick-back.
+    weak = [r['noise_mv'] for r in out if r['lvl'] <= -95]
+    if weak:
+        for r in out:
+            r['noise_mv'] = float(np.mean(weak))
     if out:
-        report.append(f'sim     build/rx/explainer/rxrfn_* ({len(out)} levels)')
+        report.append(f'sim     build/rx/explainer/rxrfn_* ({len(out)} levels; signal = source x rxrf_-70 gains)')
     return out
 
 

@@ -821,17 +821,17 @@ function lnaGain() {
   return a.g[i - 1] + (a.g[i] - a.g[i - 1]) * u;
 }
 /* the LNA page follows the received-power slider: 1.5 us of RF nodes at each slider level, with the receiver's noise
-   (sims.py rxrfn_<dBm>); amplitudes are lock-in values at 433.92 MHz, so they are the signal's alone */
+   (sims.py rxrfn_<dBm>). Signal amplitudes: the source's, times the gains of the noiseless −70 dBm run (gendata.py rfl) */
 const uV = mv => mv >= 1 ? mv.toFixed(2) + ' mV' : mv >= 0.01 ? (mv * 1e3).toFixed(0) + ' µV' : (mv * 1e3).toFixed(1) + ' µV';
 function figLna() {
   let h = '';
   const lv = D.rx && D.rx.length ? rxr().lvl : -70, f = (D.rfl || []).find(r => r.lvl === lv) || (lv === -70 ? D.rf : null);
   if (f) {
     const nz = f !== D.rf, nm = `${String(lv).replace('-', '−')} dBm`;
-    h += `<div class="readouts">${ro(`signal at the antenna (${nm})`, uV(f.emf_mv))}${ro('signal at the pins', uV(f.pin_mv))}${ro('signal at the LNA output', uV(f.lna_mv), '', 'one output pair, lock-in at 433.92 MHz')}${ro('noise figure', '7.3 dB', '', 'antenna to comparator, tt, docs/rx_design.md')}</div>`;
+    h += `<div class="readouts">${ro(`signal at the antenna (${nm})`, uV(f.emf_mv))}${ro('signal at the pins', uV(f.pin_mv))}${ro('signal at the LNA output', uV(f.lna_mv), '', 'one output pair: the source times the gain of the noiseless −70 dBm run')}${f.noise_mv != null ? ro('noise at the LNA output', uV(f.noise_mv) + ' rms', '', 'the simulated receiver noise, NF 7.3 dB, white to 2 GHz') : ro('noise figure', '7.3 dB', '', 'antenna to comparator, tt, docs/rx_design.md')}</div>`;
     h += fig(`a ${nm} signal${nz ? ' and the receiver\'s noise' : ''} through the pads and the LNA`, plot({series: [{d: dec(f.emf), color: '#f1edf8', label: 'antenna (open circuit)', w: 1.2}, {d: dec(f.pin), color: '#b4a9cf', label: 'pins', w: 1.2}, {d: dec(f.lna), color: 'var(--rx)', label: 'LNA output (I side)', w: 1.8}],
       xl: 'time (ns)', yl: 'mV', h: 200}), nz ? `sims.py rxrfn_${lv}: noise of NF 7.3 dB` : 'sims.py rxrf_-70');
-    if (nz) h += `<p>The noise is the whole receiver's, referred to the antenna: what a noise figure of 7.3 dB adds, white up to 2 GHz in this simulation. ${f.lna_mv > 2 * f.lna_rms_mv ? 'At this level the signal stands well clear of it.' : `Here the 20 ns window is mostly noise: ${uV(f.lna_rms_mv)} rms at the LNA output against ${uV(f.lna_mv)} of signal. The signal is still there; the baseband filters keep only 8.5–143 kHz either side of it, which throws away almost all of this noise.`}</p>`;
+    if (nz) h += `<p>The noise is the whole receiver's, referred to the antenna: what a noise figure of 7.3 dB adds, white up to 2 GHz in this simulation. ${f.lna_mv > 2 * f.noise_mv ? 'At this level the signal stands well clear of it.' : `Here the 20 ns window is mostly noise: ${uV(f.noise_mv)} rms at the LNA output against ${uV(f.lna_mv)} of signal. The signal is still there: after the mixer the baseband filters pass only 8.5–143 kHz, against the 2 GHz this noise is spread over, so they throw away about 99.99 % of its power.`}</p>`;
   } else h += D.rf ? `<div class="nodata">No RF-node run at ${lvlName(rxr())} in this build (sims.py rxrfn_${lv}).</div>` : NODATA('RX RF');
   if (D.lnaac) {
     const a = D.lnaac, x = a.f.map(v => v / 1e6);

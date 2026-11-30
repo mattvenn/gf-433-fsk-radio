@@ -12,6 +12,8 @@ Jobs (each one ngspice, one thread; the RX FSK runs take about 70 minutes each, 
   rxrf_-70           the first 1.5 us of rxf_-70 with the RF nodes saved: dipole EMF, pins, LNA outputs, mixers, LO
   rxrfn_<dBm>        the same 1.5 us at each slider level (SLEVELS), with the antenna-referred noise of NF 7.3 dB as the
                      rxs runs: the LNA page's received-power slider
+  rxrfq_-115         rxrfn_-115 without the noise: checks the LNA is linear (gendata.py scales the -70 dBm gains) and
+                     that what the noisy runs add is noise, not the mixers' kick-back
   tx                 the TX on its real source (sim/tx/tb_tx_top.py deck): extracted vco_top (C only, as the +6.3 dBm
                      in sim/tx/results/top.md), code 9, driver behind TT's power switch, 1.2 us saved from t = 0
   ring               extracted ring core + lsdiv (sim/lsdiv/lsdiv.py ring_deck), code 9, all five taps saved
@@ -115,6 +117,7 @@ def jobs():
     for lv in SLEVELS:
         j[f'rxs_{lv}'] = (lambda lv=lv: rxs(lv))
         j[f'rxrfn_{lv}'] = (lambda lv=lv: rxrfn(lv))
+    j['rxrfq_-115'] = lambda: resave(RC.fsk_deck('typical', -115, 1.5e-6, maxstep=5e-12), RF_SAVE)
     for c in range(32):
         j[f'code_{c}'] = (lambda c=c: ring(c, taps=False, tstop=0.4e-6))
     return j
