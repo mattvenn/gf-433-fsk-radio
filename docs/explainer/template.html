@@ -876,10 +876,10 @@ function mixFreq(below) {
   const txt = (x, y, t, col, a = 'middle', sz = .85) => `<text x="${x}" y="${y}" fill="${col}" font-size="${F * sz}" text-anchor="${a}">${t}</text>`;
   [['at the antenna', 0], ['after the mixers', 1]].forEach(([name, r]) => {
     const y0 = (r + 1) * rowH + r * rgap, top = y0 - rowH + F * 2.6;
-    g += txt(L, top - F * 1.4, name, '#f1edf8', 'start', .95) + txt(Zx0, top - F * 1.4, r ? 'after the mixers, zoomed in round 0 Hz' : 'at the antenna, zoomed in round the LO', '#b4a9cf', 'start', .85);
+    g += txt(L, top - F * 1.4, name, '#f1edf8', 'start', .95) + txt(Zx0, top - F * 1.4, r ? 'zoomed in (kHz)' : 'zoomed in (MHz)', '#b4a9cf', 'start', .85);
     g += `<line x1="${sx(0)}" x2="${sx(1000)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/><line x1="${zx(-200)}" x2="${zx(200)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/>`;
     for (const f of [0, 200, 400, 600, 800]) g += `<line x1="${sx(f)}" x2="${sx(f)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(sx(f), y0 + F + 2, f, '#9f94bb');
-    for (const k of [-100, 0, 100]) g += `<line x1="${zx(k)}" x2="${zx(k)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(zx(k), y0 + F + 2, (r ? '' : k > 0 ? '+' : '') + (r ? k : k === 0 ? 'LO' : k), '#9f94bb');
+    for (const k of [-100, 0, 100]) g += `<line x1="${zx(k)}" x2="${zx(k)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(zx(k), y0 + F + 2, r ? k : (433.92 + k / 1000).toFixed(2), '#9f94bb');   // antenna: real frequency (MHz); after the mixers: kHz
     const bh = rowH - F * 3.2;
     if (r === 0) {
       g += `<line x1="${sx(433.92)}" x2="${sx(433.92)}" y1="${top}" y2="${y0}" stroke="var(--lo)" stroke-dasharray="4 3" stroke-width="1.5"/>` + bar(sx(433.92) + 5, y0, bh, 'var(--tx)') + txt(sx(433.92) + 10, top + F * .4, 'signal and LO, 433.92 MHz', 'var(--tx)', 'start');
@@ -893,7 +893,7 @@ function mixFreq(below) {
       g += bar(zx(off), y0, bh, 'var(--rx)') + txt(zx(off), top + F * .4, `${off > 0 ? '+' : '−'}100 kHz`, 'var(--rx)');
     }
   });
-  g += txt(sx(500), H - 4, 'frequency (MHz)', '#9f94bb') + txt(zx(0), H - 4, 'zoom: offset (kHz)', '#9f94bb');
+  g += txt(sx(500), H - 4, 'frequency (MHz)', '#9f94bb') + '';
   return g + '</svg>' + `<p>On the left everything is to scale: the signal and the LO sit on top of each other at 433.92 MHz, and the mixer moves the signal to almost 0 Hz, with a copy at 868 MHz. The zoom on the right shows the 100 kHz that matters: ${below ? 'below' : 'above'} the LO before, ${below ? '−' : '+'}100 kHz after. The I and Q pair keeps the sign; one mixer alone would fold −100 onto +100.</p>`;
 }
 function figMixer() {
