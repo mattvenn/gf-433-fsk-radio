@@ -105,7 +105,7 @@ pass (TT precheck, LVS, docs).
 the measured f(word) from C. Show the tuning sequence converging from a cold start at tt/ss/ff and through a 27 → 35 °C
 drift. Then:
 - `docs/tx_fine_tune.md` (Matt's technical style: problem → fix → evidence, Fig. N. captions with numbers, honest
-  limits, Made with Claude badge);
+  limits, Made with Gen AI badge);
 - rewrite the procedure in `docs/tuning.md`;
 - update `docs/schematics.md`, `docs/tx_driver.md` (pins), `docs/platform.md` if facts change;
 - update the `STATUS.md` lines for this work.

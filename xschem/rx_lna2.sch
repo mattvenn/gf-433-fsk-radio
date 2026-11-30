@@ -5,6 +5,7 @@ K {}
 V {}
 S {}
 E {}
+T {M1, M2: 10/0.28 ×6} 35 85 0 0 0.3 0.3 {}
 T {rx_lna2: LNA second stage (one per arm)} -500 -760 0 0 0.7 0.7 {}
 T {NMOS pair 10/0.28 ×6 um, poly loads, tail 2/0.5 ×40 from nb; gates DC-coupled to stage 1 (~2.15 V); op = !ip side} -500 -700 0 0 0.42 0.42 {}
 T {source: sim/rx/rx_lna.py stage2()} -500 -666 0 0 0.42 0.42 {}
@@ -65,7 +66,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="10/0.28 ×6"}
+val=""}
 C {symbols/nfet_03v3.sym} 120 0 0 1 {name=M2
 L=0.28u
 W=10.0u
@@ -82,7 +83,7 @@ sb=0
 sd=0
 model=nfet_03v3
 spiceprefix=X
-val="10/0.28 ×6"}
+val=""}
 C {symbols/nfet_03v3.sym} 0 200 0 0 {name=Mt
 L=0.5u
 W=2.0u

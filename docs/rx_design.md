@@ -1,6 +1,6 @@
 # Receiver (option B): block design and first-pass simulations
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This is the receiver for the 433.92 MHz FM radio toolkit on GF180MCU (Tiny Tapeout ttgf26c). It is a zero-IF
 (intermediate frequency) receiver with I/Q (in-phase and quadrature) mixers fed by two taps of the VCO

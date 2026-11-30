@@ -99,19 +99,25 @@ def build():
     s.wire(mpb.pin('S'), (xp, yvdd)); vdd_taps.append((xp, yvdd))
     bulk(s, mpb, to='S')
     s.route(mpb.pin('G'), (xp - 70, 0), (xp - 70, ypb)); pb_taps.append((xp - 70, ypb))
-    s.route(mpb.pin('D'), (xp, 60), (xp + 60, 60), (xp + 60, ypb)); pb_taps.append((xp + 60, ypb))
+    # the diode's gate-drain tie closes on the left, under the gate wire, and carries on right to MB's drain:
+    # the pb rail stops at MPB's gate, so nothing crosses MPB's source
+    yt = mpb.pin('D')[1] + 55
+    s.wire(mpb.pin('D'), (xp, yt))
+    s.bus((xp - 70, yt), (xb_ := xp + pitch, yt), [(xp, yt)])
+    s.wire((xp - 70, yt), (xp - 70, 0))
     s.text(xp - 60, -70, 'bias diode', 0.35)
     # MB: Iu from pb (gate vbnf)
     xb = xp + pitch
-    mb = gmos(s, 'n', xb - 20, 60, W=1.2, L=5.335, m=m_of('pb', 'vbnf', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MB')
-    s.wire(mb.pin('D'), (xb, ypb)); pb_taps.append((xb, ypb))
+    mb = gmos(s, 'n', xb - 20, 170, W=1.2, L=5.335, m=m_of('pb', 'vbnf', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MB')
+    s.wire(mb.pin('D'), (xb, yt))
     bulk(s, mb, to='S')
-    s.wire(mb.pin('S'), (xb, 140)); supply(s, (xb, 140), 'VSS')
-    s.wire(mb.pin('G'), (xb - 80, 60)); port(s, (xb - 80, 60), 'vbnf', 'in')
+    s.wire(mb.pin('S'), (xb, 250)); supply(s, (xb, 250), 'VSS')
+    s.wire(mb.pin('G'), (xb - 80, 170)); port(s, (xb - 80, 170), 'vbnf', 'in')
     # rails
     s.bus((x0 - 600, yvdd), (max(t[0] for t in vdd_taps), yvdd), [t for t in vdd_taps if t[0] != max(u[0] for u in vdd_taps)])
     supply(s, (x0 - 600, yvdd), 'VDD')
-    s.bus((x0 - 70, ypb), (xb, ypb), [t for t in pb_taps if t not in ((xb, ypb), (x0 - 70, ypb))])
+    xpe = max(t[0] for t in pb_taps)
+    s.bus((x0 - 70, ypb), (xpe, ypb), [t for t in pb_taps if t not in ((xpe, ypb), (x0 - 70, ypb))])
     s.text(x0 - 90, ypb - 30, 'pb', 0.35)
     # output mirror and dump diode, left of the columns
     xm = x0 - 300
@@ -121,12 +127,15 @@ def build():
     bulk(s, md, to='S')
     s.wire(md.pin('S'), (xm, 480)); supply(s, (xm, 480), 'VSS')
     xo = x0 - 500
-    mo = gmos(s, 'n', xo - 20, 420, W=1.2, L=5.335, m=m_of('vg', 'mo', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MO')
-    s.route(mo.pin('G'), (xo - 50, 420), (xo - 50, 360), (xm - 50, 360), (xm - 50, 380))
-    s.route(mo.pin('D'), (xo, 220), (x0 - 650, 220))
+    # mirrored left-right, gate facing MD's: the textbook mirror, gates joined by one straight wire
+    mo = gmos(s, 'n', xo + 20, 420, W=1.2, L=5.335, m=m_of('vg', 'mo', 'VSS', 'VSS', 'nfet_03v3', 1.2, 5.335), name='MO',
+              flip=1)
+    xod = mo.pin('D')[0]
+    s.wire(mo.pin('G'), (xm - 50, mo.pin('G')[1]))
+    s.route(mo.pin('D'), (xod, 220), (x0 - 650, 220))
     port(s, (x0 - 650, 220), 'vg', 'io')
     bulk(s, mo, to='S')
-    s.wire(mo.pin('S'), (xo, 480)); supply(s, (xo, 480), 'VSS')
+    s.wire(mo.pin('S'), (xod, 480)); supply(s, (xod, 480), 'VSS')
     xq = x0 - 150
     mdd = gmos(s, 'n', xq - 20, 470, W=3.4, L=1.0, m=m_of('md', 'md', 'VSS', 'VSS', 'nfet_03v3', 3.4, 1.0), name='MDD')
     s.bus(mdd.pin('D'), (xq, ymd), [(xq, 420)]); md_taps.append((xq, ymd))
@@ -159,8 +168,8 @@ def build():
         t = f'{m:g} x {w:g} / {l:g}' if m != 1 else f'{w:g} / {l:g}'
         sz = 0.25
         name = p.get('name', '')
-        left = name.startswith('SW') or name in ('MD', 'MO', 'MDUM', 'MPB')   # off the wires / the SD note
-        dx = 25 if it.flip else (-25 - len(t) * 27 * sz if left else 25)
+        left = name.startswith('SW') or name in ('MD', 'MO', 'MDUM')   # off the wires / the SD note
+        dx = 25 if it.flip and name != 'MO' else (-25 - len(t) * 27 * sz if left else 25)
         s.text(it.x + dx, it.y + 38, t, sz)
     ctl = [p for p in PINS if p.startswith('n')]
     finish(s, 'mdac', PINS, left=ctl, right=['vg', 'vbnf'], top=['VDD'], bottom=['VSS'], width=240, label='mdac')

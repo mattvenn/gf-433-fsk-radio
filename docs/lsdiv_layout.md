@@ -1,6 +1,6 @@
 # Level shifter + TSPC ÷4 layout (lsdiv)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page covers the layout of the a0 level shifter (LS), the true single-phase clock (TSPC) ÷4 and the clock buffer
 for the Zero to ASIC Course 433 MHz oscillator. The circuit is `sim/lsdiv/lsdiv.py` `block()` (= `xschem/lsdiv.sch`,

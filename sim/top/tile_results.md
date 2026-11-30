@@ -1,6 +1,6 @@
 # The extracted tile in simulation: results
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page reports the first simulations of the whole 433 MHz radio tile from its layout: the Tiny Tapeout (TT) 2x2
 analog tile `tt_um_mattvenn_gf433_vco` on GF180MCU, extracted as one flat netlist without the digital macro. Each

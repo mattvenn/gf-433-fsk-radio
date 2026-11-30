@@ -1,6 +1,6 @@
 # Power grid: IR drop and electromigration of the tile (2026-11-17)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page gives the direct-current (DC) voltage drop (IR drop) and the electromigration (EM) current densities on the
 three supplies of the routed tile `gds/tt_um_mattvenn_gf433_vco.gds` (branch `floorplan`), from Tiny Tapeout's (TT)

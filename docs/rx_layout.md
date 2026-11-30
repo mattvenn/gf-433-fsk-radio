@@ -1,6 +1,6 @@
 # Receiver (option B): first-pass layout
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This is the first-pass layout of the zero-IF (intermediate frequency) receiver described in `docs/rx_design.md`, on
 GF180MCU for Tiny Tapeout ttgf26c. Every block (rx_bias, rx_lna, rx_lsq, rx_lobuf, rx_mix, rx_bb, rx_lim) and the

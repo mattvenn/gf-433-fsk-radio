@@ -142,8 +142,11 @@ def dpair(s, cell, x, y, ma, mb, mt, ra, rb, ip, im, op, om, tail, gnb='nb', dy=
     gate on the right), tail device mt under the middle, resistor loads ra (om) / rb (op) up to a VDD rail.
     Returns dict of the points: ip, im (gate ends, outward), om, op (load / drain nodes, outward), nb (tail gate),
     vdd (rail y)."""
-    a = place(s, cell, ma, x - 120, y)
-    b = place(s, cell, mb, x + 120, y, flip=1)
+    # one size note for the pair, under it: the two per-device labels sat between the devices and overlapped
+    assert wl(DEV[cell][ma]) == wl(DEV[cell][mb]), (cell, ma, mb)
+    a = place(s, cell, ma, x - 120, y, val='')
+    b = place(s, cell, mb, x + 120, y, flip=1, val='')
+    s.text(x + 35, y + 85, f'{ma}, {mb}: {wl(DEV[cell][ma])}', 0.3)
     t = place(s, cell, mt, x, y + dy)
     r1 = place(s, cell, ra, x - 100, y - dy)
     r2 = place(s, cell, rb, x + 100, y - dy)

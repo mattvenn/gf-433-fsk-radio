@@ -453,7 +453,7 @@ def build():
     def foot(n):
         return f"""<footer><span class="nw">Zero to ASIC Course · zerotoasiccourse.com · Matt Venn</span>
 <span>GF180 433.92 MHz VCO options · 2026-11-07 · Preliminary</span>
-<a class="claude" href="https://claude.com/claude-code">Made with Claude</a><span class="nw">{n} / 2</span></footer>"""
+<a class="claude" href="https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made">Made with Gen AI</a><span class="nw">{n} / 2</span></footer>"""
 
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>GF180 VCO options</title>
 <style>
@@ -490,7 +490,7 @@ h2 {{ margin:0 0 1.4mm; font-size:9.6pt; font-weight:700; color:var(--ink); padd
 .titleblock .meta {{ margin-top:1.2mm; color:var(--ink2); font-size:8.2pt; display:flex; gap:3mm; flex-wrap:wrap; align-items:center }}
 footer .nw {{ white-space:nowrap }}
 footer {{ align-items:center }}
-footer a.claude {{ background:#D97757; color:#fff; text-decoration:none; font-weight:600; padding:.2mm 2mm; border-radius:1mm; white-space:nowrap }}
+footer a.claude {{ background:#4B5563; color:#fff; text-decoration:none; font-weight:600; padding:.2mm 2mm; border-radius:1mm; white-space:nowrap }}
 .pill {{ display:inline-block; padding:.3mm 2.2mm; border-radius:99px; font-size:7.2pt; font-weight:600 }}
 .pill.pre {{ background:var(--z2a-magenta); color:#fff }}
 .pill.sim {{ background:var(--tint); color:var(--ink); border:0.3mm solid var(--rule) }}

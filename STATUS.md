@@ -26,7 +26,7 @@ verdict: `docs/verification.md`. Bring-up and firmware rules: `docs/bringup.md`.
 | Topology | Current-fed ring: five inverters between VDD and vg (3 pF PMOS decap to VDD), 5-bit binary coarse DAC plus fine leg, const-gm reference with 1 MΩ / 20 pF filter | `docs/cfed_results.md`, `docs/schematics.md` |
 | GF silicon factor | about 1.0 at typical (ttgf0p2 inv_2 taps 0.993-1.001; inv_1 ring 0.935, re-measure) | `docs/gf_silicon_factor.md` |
 | Tuning, extracted tile | 209.1-753.8 MHz at tt, about 19 MHz per code near 433.92 MHz, reached from code 10 (tt); tile about 3.6 % below the block-level map | `docs/bringup.md` (T2), `sim/top/tile_results.md` |
-| Fine tuning / FSK | 10-bit medium DAC, LSB 27.4 / 31.1 / 35.6 kHz (ss / tt / ff), sigma-delta spurs -58 dBc, FSK ±3 LSB settles in 0.26 µs | `docs/tx_fine_tune.md` |
+| Fine tuning / FSK | 10-bit medium DAC, LSB 27.4 / 31.1 / 35.6 kHz (ss / tt / ff), sigma-delta spurs -58 dBc, FSK ±3 LSB settles in 0.26 µs; with mismatch the fine word (word + ΣΔ fraction) falls or gaps at some word boundaries, but 97 % of targets are hit exactly and the worst miss is about 15 kHz | `docs/tx_fine_tune.md` (note after Table III) |
 | 25 MHz supply spur | -84 dBc (extracted), after moving the vg decap to VDD | `docs/tx_fine_tune.md` |
 | DAC mismatch (MC, N = 900) | 0 % non-monotonic, worst DNL ±0.13 | `docs/cfed_v3_check.md` |
 | rms FM, 1-10 kHz | 7.3-8.3 kHz over PVT (limit 15) | `docs/cfed_sizing_results.md` |

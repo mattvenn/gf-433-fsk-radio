@@ -1,6 +1,6 @@
 # TX harmonics: slew-controlled final stage (option 1)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 **Decision (Matt, 2026-11-12): a board low-pass filter fixes the harmonics (H3 below −55 dBc at every corner, below). The on-chip study that led there follows.**
 

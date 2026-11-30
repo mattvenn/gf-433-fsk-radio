@@ -2,7 +2,7 @@
 
 > Done: 2026-11-29 13:19, Checks: 154 PASS, 8 FAIL, 0 pending. Mutations: 33 caught, 3 missed, 1 pending. (build/verify/verdict.md; write-up next)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 Written by Claude (Claude Code) on 2026-11-20, branch `verify-gaps`. This is the server agent's whole brief. Read
 `CLAUDE.md`, `STATUS.md`, [`plan_verify_gaps.md`](plan_verify_gaps.md) (what each new test checks, its pass

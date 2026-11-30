@@ -1,6 +1,6 @@
 # VCO top level (vco_top)
 
-[![Made with Claude](https://img.shields.io/badge/Made%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made)
 
 This page covers the top level of the Zero to ASIC Course 433 MHz oscillator: the three finished blocks (ring core,
 bias reference, level shifter and divider) and a 10 pF supply decoupling capacitor (decap), placed in one cell,
