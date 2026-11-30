@@ -211,7 +211,9 @@ def rfl():
         r = {'lvl': lv, 'emf_mv': e * 1e3, 'pin_mv': e * kpin * 1e3, 'lna_mv': e * klna * 1e3}
         r['noise_mv'] = float(np.sqrt(max(0.0, np.var(lna[w]) - (e * klna) ** 2 / 2)) * 1e3)
         t0, t1 = 1400.0, 1420.0
-        for k, y in (('emf', emf * 1e3), ('pin', pin * 1e3), ('lna', (lna - np.mean(lna[w])) * 1e3)):
+        bb = v['v(bi_p)'] - v['v(bi_n)']
+        for k, y in (('emf', emf * 1e3), ('pin', pin * 1e3), ('lna', (lna - np.mean(lna[w])) * 1e3),
+                     ('bb', (bb - np.mean(bb[w])) * 1e3), ('lo_i', v['v(lo_i)'])):   # bb, lo_i: the mixer page's 20 ns view
             r[k] = trace(t, y, t0, t1, 500)
         out.append(r)
     # the receiver's noise doesn't depend on the signal: every level gets the mean of the levels where the signal's

@@ -256,7 +256,10 @@ table.bits{border-collapse:separate; border-spacing:.25rem; font-family:var(--mo
 table.bits td{text-align:center; padding:.35rem 0; border-radius:6px; background:var(--panel2)} table.bits td.b1{background:#f0954a33; color:var(--tx)} table.bits td.b0{background:#5cc8da22; color:var(--sig)} table.bits td.wrong{outline:2px solid var(--bad); color:var(--bad)}
 .fbit{cursor:pointer} .fbit:hover{stroke:var(--sig)}
 .sidex{margin-top:auto}
-.focus:has(.morelist){align-items:center !important} .focus:has(.morelist) .sidex{margin-top:.4rem} .focus:has(.morelist) .morethumb{max-width:none} .focus:has(.morelist) .morethumb img{max-height:40vh; object-fit:cover}   /* the More page: text and picture on the left, the links on the right, both centred */
+/* the More page: text and picture on the left; the links on the right, stretched to the same height; the pair centred in the page */
+.stage > .inner > .focus:has(.morelist){flex:0 0 auto !important; align-items:stretch !important; margin:auto 0}
+.focus:has(.morelist) .fplots{display:flex; flex-direction:column} .focus:has(.morelist) .morelist{flex:1; grid-auto-rows:1fr; grid-template-columns:repeat(2, minmax(0, 1fr))} .focus:has(.morelist) .morelist a{justify-content:center}
+.focus:has(.morelist) .sidex{margin-top:.4rem} .focus:has(.morelist) .morethumb{max-width:none} .focus:has(.morelist) .morethumb img{max-height:40vh; object-fit:cover}
 .morethumb{position:relative; display:block; max-width:26rem; border-radius:10px; overflow:hidden; border:1px solid var(--line)} .morethumb img{display:block; width:100%; height:auto} .morethumb span{position:absolute; left:.6rem; bottom:.5rem; background:#0c0818cc; color:var(--sig); font-weight:600; font-size:.85rem; padding:.2rem .6rem; border-radius:6px} .morethumb:hover{border-color:var(--sig)}
 .morelist{display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:.45rem}
 .morelist a{display:flex; flex-direction:column; gap:.1rem; padding:.45rem .7rem; border:1px solid var(--line); border-radius:10px; background:var(--panel2); text-decoration:none; color:var(--text)}
@@ -830,7 +833,7 @@ function figLna() {
     const nz = f !== D.rf, nm = `${String(lv).replace('-', '−')} dBm`;
     h += `<div class="readouts">${ro(`signal at the antenna (${nm})`, uV(f.emf_mv))}${ro('signal at the pins', uV(f.pin_mv))}${ro('signal at the LNA output', uV(f.lna_mv), '', 'one output pair: the source times the gain of the noiseless −70 dBm run')}${f.noise_mv != null ? ro('noise at the LNA output', uV(f.noise_mv) + ' rms', '', 'the simulated receiver noise, NF 7.3 dB, white to 2 GHz') : ro('noise figure', '7.3 dB', '', 'antenna to comparator, tt, docs/rx_design.md')}</div>`;
     h += fig(`a ${nm} signal${nz ? ' and the receiver\'s noise' : ''} through the pads and the LNA`, plot({series: [{d: dec(f.emf), color: '#f1edf8', label: 'antenna (open circuit)', w: 1.2}, {d: dec(f.pin), color: '#b4a9cf', label: 'pins', w: 1.2}, {d: dec(f.lna), color: 'var(--rx)', label: 'LNA output (I side)', w: 1.8}],
-      xl: 'time (ns)', yl: 'mV', h: 200}), nz ? `sims.py rxrfn_${lv}: noise of NF 7.3 dB` : 'sims.py rxrf_-70');
+      xl: 'time (ns)', yl: 'mV', h: 200, ylim: [-6, 6]}), nz ? `sims.py rxrfn_${lv}: noise of NF 7.3 dB` : 'sims.py rxrf_-70');   // one scale at every level, so the signal visibly shrinks
     if (nz) h += `<p>The noise is the whole receiver's, referred to the antenna: what a noise figure of 7.3 dB adds, white up to 2 GHz in this simulation. ${f.lna_mv > 2 * f.noise_mv ? 'At this level the signal stands well clear of it.' : `Here the 20 ns window is mostly noise: ${uV(f.noise_mv)} rms at the LNA output against ${uV(f.lna_mv)} of signal. The signal is still there: after the mixer the baseband filters pass only 8.5–143 kHz, against the 2 GHz this noise is spread over, so they throw away about 99.99 % of its power.`}</p>`;
   } else h += D.rf ? `<div class="nodata">No RF-node run at ${lvlName(rxr())} in this build (sims.py rxrfn_${lv}).</div>` : NODATA('RX RF');
   if (D.lnaac) {
@@ -925,13 +928,17 @@ function figMore() {
 }
 function figMix() {
   let h = '';
-  if (D.rf) h += fig('RF in, LO, and what comes out: 20 ns at −70 dBm', plot({series: [{d: dec(D.rf.lna), color: 'var(--rx)', label: 'RF from the LNA (mV)', w: 1.4}, {d: dec(D.rf.bb), color: 'var(--sig2)', label: 'mixer output (mV)', w: 1.8},
-    {d: dec(D.rf.lo_i), color: 'var(--lo)', label: 'I LO (V)', w: 1, y2: true, op: .7}], xl: 'time (ns)', yl: 'mV', h: 200, y2lim: [-1, 4.3], y2l: 'LO V', y2color: 'var(--lo)'}), 'sims.py rxrf_-70: ideal LO squares') +
-    '<p>In 20 ns the 100 kHz output hardly moves: what you can see is the ripple at twice the LO frequency that the output capacitors leave. The next plot shows the whole message.</p>';
+  /* the 20 ns view follows the slider (sims.py rxrfn_<dBm>, with the receiver's noise); one scale at every level */
+  const lv = D.rx && D.rx.length ? rxr().lvl : -70, rf = (D.rfl || []).find(q => q.lvl === lv && q.bb) || (lv === -70 ? D.rf : null);
+  if (rf) h += fig(`RF in, LO, and what comes out: 20 ns at ${String(lv).replace('-', '−')} dBm`, plot({series: [{d: dec(rf.lna), color: 'var(--rx)', label: 'RF from the LNA (mV)', w: 1.4}, {d: dec(rf.bb), color: 'var(--sig2)', label: 'mixer output (mV)', w: 1.8},
+    {d: dec(rf.lo_i), color: 'var(--lo)', label: 'I LO (V)', w: 1, y2: true, op: .7}], xl: 'time (ns)', yl: 'mV', h: 200, ylim: [-6, 6], y2lim: [-1, 4.3], y2l: 'LO V', y2color: 'var(--lo)'}), rf === D.rf ? 'sims.py rxrf_-70: ideal LO squares' : `sims.py rxrfn_${lv}: ideal LO squares, noise of NF 7.3 dB`) +
+    (lv >= -85 ? '<p>In 20 ns the 100 kHz output hardly moves: what you can see is the ripple at twice the LO frequency that the output capacitors leave. The next plot shows the whole message.</p>'
+      : `<p>At this level the 20 ns view is the receiver's noise: the signal is ${uV(rf.lna_mv)} at the LNA output, against ${uV(rf.noise_mv)} rms of noise. The mixer still moves it to 100 kHz, and the baseband filters that follow pull it out of the noise. The next plot shows the whole message.</p>`);
+  else if (D.rf) h += `<div class="nodata">No RF-node run at ${lvlName(rxr())} in this build (sims.py rxrfn_${lv}).</div>`;
   if (!D.rx || !D.rx.length) return h + NODATA('receiver');
   const r = rxr(), d = decRun(r);
   h += figSpec(false);
-  h += fig('mixer outputs over the whole message', plot({series: [{d: d.bi, color: 'var(--rx)', label: 'I', w: 1.2}, {d: d.bq, color: 'var(--sig2)', label: 'Q', w: 1.2}], xl: 'time (µs)', yl: 'mV', h: 190, bands: bitBands(r), xlim: [0, r.t1]}), lvlName(r));
+  h += fig('mixer outputs over the whole message', plot({series: [{d: d.bi, color: 'var(--rx)', label: 'I', w: 1.2}, {d: d.bq, color: 'var(--sig2)', label: 'Q', w: 1.2}], xl: 'time (µs)', yl: 'mV', h: 190, ylim: [-6, 6], bands: bitBands(r), xlim: [0, r.t1]}), lvlName(r));
   return h;
 }
 function figBB() {
