@@ -1,0 +1,38 @@
+{
+ "name": "mut_fsk_ccoup_-105",
+ "flags": [],
+ "deck_temp": 27.0,
+ "deck_vsa": 3.3,
+ "deck_vsd": 3.3,
+ "runtime_s": 34628.0,
+ "counts": [
+  -8,
+  7,
+  -7,
+  -8,
+  7,
+  -7
+ ],
+ "sign": -1,
+ "delay_us": 0.5,
+ "preamble_score": -15.0,
+ "n_data": 4,
+ "bit_errors": 0,
+ "errors_at": [],
+ "glitches": 0,
+ "min_abs_count": 7,
+ "level_dbm": -105,
+ "nf": null,
+ "seed": null,
+ "bits_sent": [
+  1,
+  0,
+  1,
+  1,
+  0,
+  1
+ ],
+ "oi_mean": -0.002491076665636912,
+ "oi_rms": 0.062407201803940084,
+ "mix_i_mean_mv": -3.1807370588296227
+}

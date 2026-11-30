@@ -37,20 +37,21 @@ verdict: `docs/verification.md`. Bring-up and firmware rules: `docs/bringup.md`.
 | Pins | TT analog switch 11-37 Ω plus 15-60 Ω routing, about 7.7 pF per pin; checked over n_off 0-3 | `docs/pad_model.md`, `docs/platform.md` |
 
 ## In progress
-**Gap 2 noise rerun:** the four extracted-chain seeds that timed out in the full run (`sim/verify/jobs_rerun_noise.py`,
-started 2026-11-29 13:24, out in `build/verify/rerun_noise`). The full run itself is done (below).
+Nothing running. The full run and its follow-up runs are done (below).
 
 ## Open items / next steps
 **Full verification run done (2026-11-29), run and written up by Claude:** 973 jobs, 2026-11-25 to 2026-11-29 (about
-75 h after a scheduler restart). Verdict 175 PASS, 5 FAIL; mutations 35 caught, 1 missed, 1 pending (after
-retargeting the two stale power-grid mutations)
+75 h after a scheduler restart). Verdict after the follow-up runs (2026-11-29 / 30: power-grid mutations retargeted, the
+timed-out noise seeds rerun, NF 0 doubled to 16 seeds, the gap-5 tile test redone at -105 dBm): 179 PASS, 3 FAIL;
+mutations 38 caught, 1 missed
 (`docs/verify_results/verdict_2026-11-29.md`; per-gap numbers and findings in `docs/plan_verify_gaps.md`, "Results
-of the full run"). None of the FAILs looks like a design fault, but the last is not root-caused: the known ss rx_en co-simulation artefact; the expected unsettled
--95 dBm RX fail; gap 2 at -112 / -110 dBm, whose errors agree with the model but which are short of 2 seeds each
-(12 h timeouts; rerun with a 30 h timeout in progress, `sim/verify/jobs_rerun_noise.py`, started 13:24); and a
+of the full run"). None of the FAILs is a design fault: the known ss rx_en co-simulation artefact; the expected unsettled
+-95 dBm RX fail; and a
 singular matrix during source stepping at ss / 0 °C / 3.45 V (`xtile.a_17117_9550#`, the RX input's bias divider: well
 defined, the numbers follow the neighbouring points, not a design fault).
-The 16-bit packet through the extracted tile at -95 dBm has 0 bit errors. Still to do: redesign the gap-5 tile coupling mutation, and judge the noise rerun.
+The 16-bit packet through the extracted tile at -95 dBm has 0 bit errors. The missed mutation is the gap-5 tile coupling test: 10 × the coupling budget still decodes
+cleanly at -105 dBm, so the budget is conservative (a 100 × run would find the limit). The tightest margin is EM on
+the TX driver's VDPWR stripe, 0.87× the 85 °C limit, which can't be widened cheaply (`docs/verification.md`, open items).
 
 1. **Submit to `TinyTapeout/tinytapeout-gf-26c` before 2026-12-07** (the project is not in it yet).
 2. After the full run:

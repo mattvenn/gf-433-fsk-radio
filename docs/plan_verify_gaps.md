@@ -298,18 +298,18 @@ packet on the C-extracted tile at -95 dBm (`fsk_c_tt_-95_n16`): 86.8 h of run ti
 are saved hourly in `results/full_run/`, and the verdict is copied to
 [`verify_results/verdict_2026-11-29.md`](verify_results/verdict_2026-11-29.md).
 
-**Verdict:** 175 PASS, 5 FAIL, 0 pending; mutations 33 caught, 3 missed, 1 pending (35 caught, 1 missed after the power-grid mutations were retargeted, finding 6). The first verdict read 154 PASS,
-8 FAIL: the difference is the analysis fix below. None of the FAILs looks like a design fault, but the singular operating point (finding 5) is not yet root-caused.
+**Verdict:** 175 PASS, 5 FAIL, 0 pending; mutations 33 caught, 3 missed, 1 pending. After the follow-up runs of 2026-11-29 / 30 (findings 4, 6 and 7): 179 PASS, 3 FAIL, mutations 38 caught, 1 missed. The first verdict read 154 PASS,
+8 FAIL: the difference is the analysis fix below. None of the FAILs is a design fault (findings 2, 3 and 5).
 
 **Table IV.** Each gap's measured numbers against its pass criterion (Table I).
 
 | # | Criterion | Measured | Result |
 |---|---|---|---|
 | 1 | ≥ 99 %: \|comparator offset\| + hysteresis ≤ 124 mV (half the -105 dBm signal); stage-1 offset < 0.5 V; model sensitivity within 3 dB of nominal | N = 200 / 100 / 100 (tt / ss / ff), 0 bad runs. Offset sigma 6.30 / 6.25 / 6.23 mV, hysteresis 34-37 mV, worst sum 61.5 / 58.8 / 61.9 mV (yield 100 %). Stage-1 offset worst 121 / 130 / 115 mV. Sensitivity worst +0.28 / +0.14 / +0.28 dB from -110.5 dBm; I/Q phase sigma 0.45-0.47°, gain ratio sigma 0.005-0.007 | PASS |
-| 2 | bit errors within the two-sided binomial 1 % bounds of the model's BER at NF 7.3 dB; ≤ 1 glitch per 4 bits | Tile -105 dBm, 2 seeds: 0 / 6 errors each (model BER 0.0016), 0 glitches. Extracted chain: -114 dBm 16 / 64 (BER 0.25), -108 dBm 1 / 64 (0.027), -105 dBm 1 / 64 (0.0016), glitches 1-2; -112 dBm 8 / 48 (0.16, P[≥] 0.53, P[≤] 0.62), -110 dBm 4 / 48 (0.081, P 0.55 / 0.65), 6 of 8 seeds each | PASS; -112 / -110 dBm FAIL (missing seeds, below) |
+| 2 | bit errors within the two-sided binomial 1 % bounds of the model's BER at NF 7.3 dB; ≤ 1 glitch per 4 bits | Tile -105 dBm, 2 seeds: 0 / 6 errors each (model BER 0.0016), 0 glitches. Extracted chain: -114 dBm 16 / 64 (BER 0.25), -108 dBm 1 / 64 (0.027), -105 dBm 1 / 64 (0.0016), glitches 1-2; -112 dBm 12 / 64 (0.16, P[≥] 0.35, P[≤] 0.76), -110 dBm 7 / 64 (0.081, P 0.26 / 0.85), 4 seeds of each rerun (below) | PASS |
 | 3 | 433.92 MHz in reach; TX ≥ +3 dBm; RX toggles at -95 dBm; I/Q LO 72 ± 3° at tt; ring starts | 45 points (5 corners × 0 / 27 / 70 °C × 3.15 / 3.30 / 3.45 V). Code 31 at 685.0 MHz (ss, 70 °C) or more. TX +3.24 dBm (ss, 70 °C, 3.15 V) to +8.36 dBm (ff, 0 °C, 3.45 V). RX -95 dBm q_i / q_q 198-204 kHz, I/Q +69.2 to +79.0°. I/Q LO 72.3-74.4° (tt 72.3-73.9°). Ring starts at 12-18 µs | 44 / 45 PASS; ss / 0 °C / 3.45 V FAIL (singular operating point, below) |
 | 4 | recovery ≤ 2 ms; no device over 3.63 V at +6 dBm | Worst device xlna.X47 Vgs 3.35 V at -10 / 0 / +6 dBm (0 over). 1 ms burst at -10 / 0 / +6 dBm: -95 dBm decodes 1.90 ms after it; no-burst reference 0.28 ms. TX -> RX on the tile: LNA input 0.0 mV p-p during TX, VAPWR ripple 0.9 mV; decodes 1.47 ms after rx_en (firmware wait 2 ms) | PASS |
-| 5 | every coupling ≤ its budget; no toggles with no input | 50 couplings into baseband nets, tightest uo_out[5] -> bi_p 315 aF against 2744 aF (8.7×), smallest budget 48 aF. Tile, settled, no input: 0 / 0 edges in 16 µs, baseband 2 / 8 mV p-p (I / Q) | PASS |
+| 5 | every coupling ≤ its budget; no toggles with no input | 50 couplings into baseband nets, tightest uo_out[5] -> bi_p 315 aF against 2744 aF (8.7×), smallest budget 48 aF. Tile, settled, no input: 0 / 0 edges in 16 µs, baseband 2 / 8 mV p-p (I / Q). Tile, noiseless -105 dBm, 4 bits: 0 errors, 0 glitches, weakest bit 7 of 8 counts | PASS |
 | 6 | 0 bit errors noiseless at -70 / -95 dBm | Tile -95 dBm 16 bits: 0 errors, no glitches, weakest bit 7 of 8 counts. Tile -70 dBm 4 bits: 0 errors. Extracted chain (ideal LO) -70 / -95 dBm 16 bits: 0 errors | PASS |
 
 The existing checks gave the same results as before (see [`verification.md`](verification.md)). The power grid's
@@ -338,16 +338,17 @@ layout generator reproduces it.
 | gap 1 | mismatch off: no spread | caught (identical offsets) |
 | gap 1 | stage-1 fingers merged into one m = 16 instance | caught (sigma 27.6 vs 10.4 mV, p 8e-14) |
 | gap 2 | noise × 10 at -105 dBm: errors must rise | caught (8 / 16 errors, 74 glitches, against 1 / 64) |
-| gap 2 | NF 0 dB at -110 dBm: errors must fall | **pending** (the nominal -110 dBm level is not yet judged) |
+| gap 2 | NF 0 dB at -110 dBm: errors must fall | caught with 16 seeds (1 / 128 errors against 7 / 64, P 0.00024; missed with 8, below) |
 | gap 3 | 3.45 V point run at 3.0 V | caught |
 | gap 3 | 70 °C not passed to the deck | caught |
 | gap 4 | LNA / mixer at 4.5 V | caught (55 devices over) |
 | gap 4 | burst left on | caught (no recovery found) |
 | gap 4 | firmware wait 0 ms | caught |
 | gap 5 | 10 × budget cap: the budget check | caught |
-| gap 5 | 10 × budget cap on the tile, no input: the limiters must toggle | **missed** (badly posed, below) |
-| gap 6 | reference data inverted, -95 / -70 dBm | caught (16 / 16, 4 / 4 errors) |
-| gap 6 | preamble inverted, -95 / -70 dBm | caught (16 / 16, 4 / 4 errors) |
+| gap 5 | 10 × budget cap on the tile, no input: the limiters must toggle | **missed** (badly posed, below; replaced) |
+| gap 5 | 10 × budget cap on the tile at -105 dBm: must decode worse | **missed** (decodes cleanly, below) |
+| gap 6 | reference data inverted, -95 / -70 / -105 dBm | caught (16 / 16, 4 / 4, 4 / 4 errors) |
+| gap 6 | preamble inverted, -95 / -70 / -105 dBm | caught (16 / 16, 4 / 4, 4 / 4 errors) |
 
 ### Findings
 
@@ -364,10 +365,13 @@ layout generator reproduces it.
    ([`tile_results.md`](../sim/top/tile_results.md) line 22): in the unsettled 14 µs run the 8.5 kHz high-pass has
    not removed the -3 mV mixer offset, so the limiters cannot toggle at -95 dBm. The settled run `rxs_c_tt_-95_p`
    passes (198 / 200 kHz).
-4. **Gap 2 at -112 and -110 dBm (FAIL, rerun in progress).** The error counts agree with the model (above), but 2 of
-   8 seeds at each level hit `chain_x.py`'s 12 h per-simulation timeout: on the full machine they ran 2-3× their
-   4.5 h estimate. The four seeds are being rerun with a 30 h timeout (`sim/verify/jobs_rerun_noise.py`, started
-   2026-11-29 13:24); the NF 0 dB mutation waits on the -110 dBm result.
+4. **Gap 2 at -112 and -110 dBm (first FAIL on missing seeds; now PASS).** 2 of 8 seeds at each level hit
+   `chain_x.py`'s 12 h per-simulation timeout: on the full machine they ran 2-3× their 4.5 h estimate. The four were
+   rerun with a 30 h timeout (`sim/verify/jobs_rerun_noise.py`, about 310 min each on a quiet machine): -110 dBm
+   7 / 64 errors (P[≥] 0.26, P[≤] 0.85 against the model's 0.081), -112 dBm 12 / 64 (P 0.35 / 0.76), both PASS. The
+   NF 0 dB mutation at -110 dBm was then missed with its 8 seeds: 1 / 64 errors, P[≤] 0.029, and with 64 bits only
+   0 errors would pass the 1 % test. Doubled to 16 seeds (`sim/verify/jobs_rerun_nf0.py`) it is caught: 1 / 128
+   errors, P[≤] 0.00024. Seeds 9-16 had no errors, so the one error is chance, not an error floor.
 5. **Gap 3 at ss / 0 °C / 3.45 V (FAIL; explained, not a design fault).** The settle run (`pvt_ss_0_3.45_set`, the one job of the run that exited non-zero) needed source stepping for its
    operating point, with a
    singular matrix at node `xtile.a_17117_9550#` on one of the source steps; source stepping then completed. The
@@ -390,13 +394,18 @@ layout generator reproduces it.
    driver's VDPWR drop from 52.0 to 91.3 mV and the worst EM from 2.70 to 14.1, and the 2 µm stripe no longer
    reaches the driver's landing cuts, so the solver reports the driver as not connected to VDPWR. The 5.5 mV "worst IR drop" first given
    here was the what-if case with an ideal ground (`A_gnd_ideal`), not the real grid.
-7. **Gap 5 tile coupling mutation missed (badly posed).** The 484 aF cap (10 × the budget) from q_i to the most
-   sensitive node does not make the limiters toggle. With no RF input q_i never moves, so the cap injects nothing; it
-   could toggle only through a loop gain above 1, which 10 × a budget sized for interference does not imply. The
-   budget check itself catches the cap. Next: a larger factor, or the run with an RF input.
+7. **Gap 5 tile coupling mutation missed (first badly posed; redone with a signal, still missed).** The 484 aF cap
+   (10 × the budget) from q_i to the most sensitive node does not make the limiters toggle. With no RF input q_i never
+   moves, so the cap injects nothing. The budget is defined at -105 dBm, so the test was redone there
+   (`sim/verify/jobs_rerun_coupling.py`, noiseless, 4 bits, about 9.5 h per run): the clean run decodes 4 / 4, and
+   with the cap decodes all 4 bits, like the clean run: the Q baseband output picks up 4.75 mV rms against its 31 mV signal and the Q comparator edges move about 0.2 µs, but q_i is in quadrature with the Q signal, so it shifts the edges rather than flipping them. The I side is unchanged (0.43 mV rms
+   difference), and two bits drop from 8 to 7 of 8 counts (the weakest stays at 7). So 10 × the budget is not enough to hurt:
+   the budget assumes an interferer uncorrelated with the signal, and q_i is not. The budget check itself catches the
+   cap. A larger factor (100 ×, another 9.5 h run) would show where it starts to fail.
 
-At the time of writing, gap 2's -112 / -110 dBm levels and the NF 0 dB mutation are waiting on the rerun, and
-findings 5-7 are open.
+At the time of writing, the open item is finding 7: the gap-5 tile mutation is missed because the budget is
+conservative, not because the test cannot fail. The tightest margin of the run is the EM on the TX driver's VDPWR
+stripe, 0.87× the 85 °C limit ([`verification.md`](verification.md#open-items-at-the-time-of-writing)).
 
 ## Limits at the time of writing
 

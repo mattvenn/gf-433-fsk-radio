@@ -1059,8 +1059,8 @@
   {
    "area": "gap 5 coupling",
    "check": "tile, noiseless -105 dBm (where the budget is defined), 4 bits: 0 errors, 0 glitches",
-   "status": "pending",
-   "detail": ""
+   "status": "PASS",
+   "detail": "0 bit errors in 4, 0 glitches, weakest bit 7 counts"
   },
   {
    "area": "gap 6 FSK",
@@ -1076,9 +1076,9 @@
   },
   {
    "area": "gap 6 FSK",
-   "check": "tile fsk_c_tt_-105_n4",
-   "status": "pending",
-   "detail": "pending"
+   "check": "tile fsk_c_tt_-105_n4: 0 bit errors, no glitches",
+   "status": "PASS",
+   "detail": "0 / 4 errors, counts [-8, 8, -8, -8, 7, -7], sign -1, delay 1.00 us, glitches 0"
   },
   {
    "area": "gap 6 FSK",
@@ -1289,8 +1289,8 @@
   {
    "area": "gap 5 coupling",
    "mutation": "tile: 10 x budget cap q_i -> most sensitive node at -105 dBm: decodes worse",
-   "status": "pending",
-   "detail": ""
+   "status": "MISSED",
+   "detail": "0 bit errors in 4, 0 glitches, weakest bit 7 counts"
   },
   {
    "area": "gap 6 FSK",
@@ -1318,19 +1318,25 @@
   },
   {
    "area": "gap 6 FSK",
-   "mutation": "fsk_c_tt_-105_n4: reference data inverted (errors must be all bits)",
-   "status": "pending",
-   "detail": ""
+   "mutation": "fsk_c_tt_-105_n4: reference data bits inverted",
+   "status": "caught",
+   "detail": "4 / 4 errors"
+  },
+  {
+   "area": "gap 6 FSK",
+   "mutation": "fsk_c_tt_-105_n4: preamble inverted (the decoder learns the wrong sign)",
+   "status": "caught",
+   "detail": "4 / 4 errors"
   }
  ],
  "counts": {
-  "PASS": 177,
+  "PASS": 179,
   "FAIL": 3,
-  "pending": 2
+  "pending": 0
  },
  "mut_counts": {
-  "caught": 36,
-  "MISSED": 0,
-  "pending": 2
+  "caught": 38,
+  "MISSED": 1,
+  "pending": 0
  }
 }
