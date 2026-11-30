@@ -255,7 +255,8 @@ body.fbmode main, body.fbmode main *{cursor:crosshair !important}
 table.bits{border-collapse:separate; border-spacing:.25rem; font-family:var(--mono); width:100%; table-layout:fixed} table.bits th{color:var(--muted); font-weight:500; text-align:right; padding-right:.5rem; width:6rem; font-family:var(--sans); font-size:.85rem}
 table.bits td{text-align:center; padding:.35rem 0; border-radius:6px; background:var(--panel2)} table.bits td.b1{background:#f0954a33; color:var(--tx)} table.bits td.b0{background:#5cc8da22; color:var(--sig)} table.bits td.wrong{outline:2px solid var(--bad); color:var(--bad)}
 .fbit{cursor:pointer} .fbit:hover{stroke:var(--sig)}
-.sidex{margin-top:auto}   /* the More page's picture sits at the foot of the text column */
+.sidex{margin-top:auto}
+.focus:has(.morelist){align-items:center !important} .focus:has(.morelist) .sidex{margin-top:.4rem} .focus:has(.morelist) .morethumb{max-width:none} .focus:has(.morelist) .morethumb img{max-height:40vh; object-fit:cover}   /* the More page: text and picture on the left, the links on the right, both centred */
 .morethumb{position:relative; display:block; max-width:26rem; border-radius:10px; overflow:hidden; border:1px solid var(--line)} .morethumb img{display:block; width:100%; height:auto} .morethumb span{position:absolute; left:.6rem; bottom:.5rem; background:#0c0818cc; color:var(--sig); font-weight:600; font-size:.85rem; padding:.2rem .6rem; border-radius:6px} .morethumb:hover{border-color:var(--sig)}
 .morelist{display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:.45rem}
 .morelist a{display:flex; flex-direction:column; gap:.1rem; padding:.45rem .7rem; border:1px solid var(--line); border-radius:10px; background:var(--panel2); text-decoration:none; color:var(--text)}
@@ -290,7 +291,7 @@ table.regs{border-collapse:collapse; font-size:.85rem; width:100%} table.regs th
 <div class="capbar" id="capbar" hidden></div>
 <footer>
   <button type="button" id="fbbtn" hidden aria-pressed="false" title="Feedback mode: click anything on the page to leave a note (f)">Feedback</button>
-  <span><a href="https://www.zerotoasiccourse.com/?utm_source=fsk_explainer">Zero to ASIC Course</a> · <a href="https://www.zerotoasiccourse.com/newsletter/?utm_source=fsk_explainer" id="nlfoot">Newsletter</a> · <a href="https://github.com/mattvenn/gf-433-fsk-radio">github.com/mattvenn/gf-433-fsk-radio</a> · simulated, not yet measured · <a class="mwc" href="https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made" target="_blank" rel="noopener">Made with Gen AI</a></span>
+  <span><a href="https://www.zerotoasiccourse.com/?utm_source=fsk_explainer">Zero to ASIC Course</a> · <a href="https://www.zerotoasiccourse.com/newsletter/?utm_source=fsk_explainer" id="nlfoot">Newsletter</a> · <a href="https://github.com/mattvenn/gf-433-fsk-radio">github.com/mattvenn/gf-433-fsk-radio</a> · <a class="mwc" href="https://github.com/mattvenn/gf-433-fsk-radio#how-it-was-made" target="_blank" rel="noopener">Made with Gen AI</a></span>
 </footer>
 <div class="nl" id="nl" hidden role="dialog" aria-modal="true" aria-labelledby="nlh">
   <form id="nlform" novalidate>
@@ -619,7 +620,7 @@ function figIntro() {
   /* the spinning 3D animation, a file beside the page (docs/explainer/gf433_spin.mp4, AV1); the render is its poster,
      shown while it loads and where the browser can't play AV1. Reduced motion: no autoplay, play controls instead */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (r) h += fig('the 2 × 2 tile in 3D', `<video class="layoutimg" style="aspect-ratio:16/9" src="${SPIN}" poster="data:image/jpeg;base64,${r.b}" ${still ? 'controls' : 'autoplay loop'} muted playsinline preload="auto" aria-label="The radio's layout in 3D, turning: the receiver, the ring oscillator and the digital macro under the metal stripes"></video>`, '3D render');
+  if (r) h += `<div class="fig"><video class="layoutimg" style="aspect-ratio:16/9" src="${SPIN}" poster="data:image/jpeg;base64,${r.b}" ${still ? 'controls' : 'autoplay loop'} muted playsinline preload="auto" aria-label="The radio's layout in 3D, turning: the receiver, the ring oscillator and the digital macro under the metal stripes"></video></div>`;
   h += `<div class="links"><a class="primary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Open in 3D viewer ↗</a></div>`;
   return h;
 }
@@ -850,9 +851,10 @@ function figLo() {
 const MXQ = 72 * Math.PI / 180;
 function mixTime(below) {
   const N = 2400, fr = below ? 10 : 14, fl = 12, x = [], rf = [], li = [], lq = [], pi = [], pq = [];   // 2 slow cycles in the window
-  for (let k = 0; k < N; k++) { const t = k / (N - 1); x.push(t * 100); rf.push(Math.sin(2 * Math.PI * fr * t));
+  for (let k = 0; k < N; k++) { const t = k / N; x.push(t * 100); rf.push(Math.sin(2 * Math.PI * fr * t));
     li.push(Math.sin(2 * Math.PI * fl * t + 1e-9) >= 0 ? 1 : -1); lq.push(Math.sin(2 * Math.PI * fl * t - MXQ) >= 0 ? 1 : -1); pi.push(rf[k] * li[k]); pq.push(rf[k] * lq[k]); }
-  const lp = a => { const w = Math.round(2 * N / fl), o = []; let acc = 0; for (let k = 0; k < N; k++) { acc += a[k]; if (k >= w) acc -= a[k - w]; o.push(k >= w ? acc / w * 1.57 : NaN); } return o; };   // averaged over two LO periods
+  /* averaged over two LO periods, centred; the window holds whole cycles of the RF and the LO, so the average wraps round and starts at t = 0 */
+  const lp = a => { const w = Math.round(2 * N / fl), h = w >> 1, o = []; for (let k = 0; k < N; k++) { let acc = 0; for (let j = k - h; j < k - h + w; j++) acc += a[(j + N) % N]; o.push(acc / w * 1.57); } return o; };
   const oi = lp(pi), oq = lp(pq), G = 2.6, at = (y, k) => y.map(v => v - k * G);
   return plot({series: [{d: {x, y: at(rf, 0)}, color: 'var(--tx)', label: 'the signal (RF)', w: 1.3},
       {d: {x, y: at(li, 1)}, color: 'var(--rx)', label: 'I LO', w: 1.2}, {d: {x, y: at(lq, 2)}, color: 'var(--sig2)', label: 'Q LO (72° later)', w: 1.2},
@@ -869,7 +871,7 @@ function mixFreq(below) {
   const txt = (x, y, t, col, a = 'middle', sz = .85) => `<text x="${x}" y="${y}" fill="${col}" font-size="${F * sz}" text-anchor="${a}">${t}</text>`;
   [['at the antenna', 0], ['after the mixers', 1]].forEach(([name, r]) => {
     const y0 = (r + 1) * rowH + r * rgap, top = y0 - rowH + F * 2.6;
-    g += txt(L, top - F * 1.4, name, '#f1edf8', 'start', .95);
+    g += txt(L, top - F * 1.4, name, '#f1edf8', 'start', .95) + txt(Zx0, top - F * 1.4, r ? 'after the mixers, zoomed in round 0 Hz' : 'at the antenna, zoomed in round the LO', '#b4a9cf', 'start', .85);
     g += `<line x1="${sx(0)}" x2="${sx(1000)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/><line x1="${zx(-200)}" x2="${zx(200)}" y1="${y0}" y2="${y0}" stroke="#5d4f86"/>`;
     for (const f of [0, 200, 400, 600, 800]) g += `<line x1="${sx(f)}" x2="${sx(f)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(sx(f), y0 + F + 2, f, '#9f94bb');
     for (const k of [-100, 0, 100]) g += `<line x1="${zx(k)}" x2="${zx(k)}" y1="${y0}" y2="${y0 + 4}" stroke="#5d4f86"/>` + txt(zx(k), y0 + F + 2, (r ? '' : k > 0 ? '+' : '') + (r ? k : k === 0 ? 'LO' : k), '#9f94bb');
@@ -894,7 +896,7 @@ function figMixer() {
   const segs = (key, opts, cur) => `<div class="seg small" role="group">${opts.map(([v, n]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur === v}">${n}</button>`).join('')}</div>`;
   return `<div class="segrow">${segs('mxtab', [['time', 'Time'], ['freq', 'Frequency']], tab)}<span>The signal is</span>${segs('mxbelow', [[0, 'above the LO: a 1'], [1, 'below the LO: a 0']], +below)}</div>` +
     (tab === 'time' ? fig('in time: the LO chops the carrier, and a low-pass leaves one slow cycle in each mixer', mixTime(below), 'illustration: exact maths, slow frequencies')
-      : fig('in frequency: where the signal is, and where the mixers put it', mixFreq(below), 'illustration, to scale'));
+      : fig('in frequency: where the signal is, and where the mixers put it', mixFreq(below)));
 }
 function figSpec(story) {
   if (!D.rx || !D.rx.length || !rxr().spec) return NODATA('receiver');
@@ -969,9 +971,10 @@ function figDec() {
   h += fig('the RP2350\'s quadrant counter', plot({series: [{d: d.cnt, color: 'var(--mcu)', w: 2}], xl: 'time (µs)', yl: 'count', h: 180, bands: bitBands(r).map(b => ({x0: b.x0 + (r.delay_us || 0), x1: b.x1 + (r.delay_us || 0), color: b.color})), vl: tcur(), xlim: [0, r.t1]}), lvlName(r));
   h += fig('each bit: what was sent, the count in its 20 µs, what the decoder decided', bitRows(r, data, dec1), 'rx_chain.fsk_analyse');
   if (D.ber) {
-    const b = D.ber;
+    const b = D.ber, lo = Math.min(...b.pin), hi = Math.max(...b.pin.filter((p, i) => b.b10k[i] > 0)), inR = r.lvl >= lo && r.lvl <= hi;   // hi: the last point with any errors (zero can't go on the log axis)
     h += fig('bit error rate against received power (model)', plot({series: [{d: {x: b.pin, y: b.b10k}, color: 'var(--rx)', w: 2, label: '10 kbit/s'}, {d: {x: b.pin, y: b.b1k}, color: '#81749e', w: 1.5, label: '1 kbit/s'}],
-      ylog: true, ylim: [1e-4, 0.6], xl: 'received power (dBm)', yl: 'bit error rate', h: 180, hl: [{y: 1e-3, color: 'var(--thr)', label: '1e-3', left: true}], vl: [{x: Math.max(b.pin[0], Math.min(b.pin[b.pin.length - 1], r.lvl)), color: '#fff'}]}),
+      ylog: true, ylim: [1e-4, 0.6], xlim: [lo, hi], xl: 'received power (dBm)', yl: 'bit error rate', h: 180, hl: [{y: 1e-3, color: 'var(--thr)', label: '1e-3', left: true}], vl: inR ? [{x: r.lvl, color: '#fff', label: `this run, ${lvlName(r)}`}] : []}) +
+      (inR ? '' : `<p class="stat">${lvlName(r)} is off the right of this plot: ${Math.round(r.lvl - hi)} dB stronger than its edge, where the error rate is already below 1 in 10,000.</p>`),
       'sim/rx/results/sweeps.json');
   }
   return h;
@@ -1049,7 +1052,7 @@ const DG = {
     ['xarmp', 'tx_arm', 'p arm', 360, 436, 120, 44, 'tx', 'tx'], ['xarmn', 'tx_arm', 'n arm', 360, 512, 120, 44, 'tx', 'tx'],
     ['pad:ua3', 'ua[3]', 'out_p', 270, 447, 46, 22, 'pad', 'tx'], ['pad:ua2', 'ua[2]', 'out_n', 270, 523, 46, 22, 'pad', 'tx'],
     ['board', 'board', 'low-pass + dipole', 110, 436, 120, 120, 'board', 'tx'],
-    ['pad:ui56', 'ui[5:6]', 'TX enables', 1062, 420, 54, 22, 'pad', 'tx'],
+    ['pad:ui56', 'ui[5:6]', 'TX enables', 1062, 553, 54, 22, 'pad', 'tx'],
   ],
   // the digital macro's parts, drawn inside it so each one can be picked
   sub: [['macro:spi', 'SPI registers', 912, 262, 126, 40], ['macro:fsk', 'ΣΔ + FSK', 912, 312, 126, 40], ['macro:div', 'dividers', 912, 372, 126, 40], ['macro:ctl', 'RX_EN · DBG_SEL', 912, 432, 126, 40]],
@@ -1080,8 +1083,8 @@ const DG = {
     ['a', 'tx', 'xsplit', 'xarmp', [[550, 470], [520, 470], [520, 458], [480, 458]]], ['b', 'tx', 'xsplit', 'xarmn', [[550, 490], [520, 490], [520, 534], [480, 534]]],
     ['out_p', 'tx', 'xarmp', 'pad:ua3', [[360, 458], [316, 458]], {name: ''}], ['out_n', 'tx', 'xarmn', 'pad:ua2', [[360, 534], [316, 534]], {name: ''}],
     ['', 'tx', 'pad:ua3', 'board', [[270, 458], [230, 458]], {name: ''}], ['', 'tx', 'pad:ua2', 'board', [[270, 534], [230, 534]], {name: ''}],
-    ['en_p', 'en', 'pad:ui56', 'xarmp', [[1062, 431], [420, 431], [420, 436]], {pos: [700, 427, 'middle']}],
-    ['en_n', 'en', 'pad:ui56', 'xarmn', [[700, 431], [700, 566], [420, 566], [420, 556]], {pos: [560, 562, 'middle']}],
+    ['en_p', 'en', 'pad:ui56', 'xarmp', [[1062, 564], [700, 564], [700, 427], [420, 427], [420, 436]], {pos: [560, 423, 'middle']}],
+    ['en_n', 'en', 'pad:ui56', 'xarmn', [[1062, 564], [420, 564], [420, 556]], {pos: [560, 560, 'middle']}],
   ],
 };
 // explainer block <-> diagram boxes
@@ -1250,6 +1253,7 @@ function build() {
 }
 function go(where, block = null) { const [level, focus] = where.split(':'); S.level = level; S.focus = focus || null; S.block = block; render(); }
 const nextStep = () => setStep((S.step + 1) % TOUR.length);   // the last step wraps to the first
+function prevStep() { setStep(S.step > 0 ? S.step - 1 : TOUR.length - 1); }   // back from the first page: the last
 function setStep(i) {
   S.step = Math.max(0, Math.min(TOUR.length - 1, i));
   const t = TOUR[S.step];
@@ -1344,7 +1348,7 @@ document.addEventListener('keydown', e => {
     if (n >= 1 && n <= TOUR.length) setStep(n - 1);
     return;
   }
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); if (e.key === 'ArrowRight') nextStep(); else setStep(S.step - 1); return; }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); if (e.key === 'ArrowRight') nextStep(); else prevStep(); return; }
   if (e.target.tagName === 'INPUT') return;
   if (!$('help').hidden) { if (e.key === 'Escape' || e.key === '?') { $('help').hidden = true; } return; }
   const k = e.key;
@@ -1384,7 +1388,7 @@ $('nlform').addEventListener('submit', nlSubmit);
 $('nlclose').onclick = () => nlHide('button');
 $('nl').addEventListener('click', e => { if (e.target === $('nl')) nlHide('backdrop'); });
 $('nlfoot').addEventListener('click', e => { e.preventDefault(); nlShow(true); });
-$('prev').onclick = () => setStep(S.step - 1);
+$('prev').onclick = prevStep;
 $('next').onclick = nextStep;
 let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (D) render(); }, 100); });
 $('helpbtn').onclick = () => { $('help').hidden = false; $('helpclose').focus(); };
