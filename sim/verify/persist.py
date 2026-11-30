@@ -7,6 +7,9 @@
 
 Saved: every *.json / *.txt / *.csv / *.md / *.log under the run's output directories (logs over MAX bytes keep their
 last lines as <name>.tail). Not saved: waveforms (*.raw), decks and netlists (regenerated from the job files).
+Exception, added by hand on 2026-11-30: the out.raw of the six long FSK runs on the tile (build/verify/tile/fsk_c_tt_-95_n16,
+fsk_c_tt_-70_n4, fsk_c_tt_-105_n4, mut_fsk_ccoup_-105, fskn_c_tt_-105_n6_s1 / s2: 23 MB, about 160 h of run time),
+so they can be re-plotted without a rerun. save does not touch them; restore copies them back.
 The verdicts (sim/verify/verdict.py and the scripts it calls) read result.json and logs, so they run on a restore.
 
 On restore the scheduler's status.json is fixed: jobs that were running when the machine went are set to wait, and
