@@ -888,7 +888,7 @@ function mixFreq(below) {
     } else {
       g += `<rect x="${sx(0)}" y="${top}" width="${Math.max(5, sx(0.15) - sx(0))}" height="${y0 - top}" fill="#3cc4a822"/>`;
       g += bar(sx(0) + 3, y0, bh, 'var(--rx)') + txt(sx(0) + 10, top + F * .4, 'difference, 0.1 MHz: kept, see the zoom →', 'var(--rx)', 'start');
-      g += bar(sx(867.84), y0, bh * .7, '#81749e', .5) + txt(sx(867.84), top + F * 1.6, 'sum, 867.84 MHz: filtered away', '#81749e');
+      g += bar(sx(867.84), y0, bh * .7, '#81749e', .5) + txt(sx(867.84), top + F * 1.6, `sum, ${below ? '867.74' : '867.94'} MHz: filtered away`, '#81749e');
       g += `<rect x="${zx(-143)}" y="${top}" width="${zx(-8.5) - zx(-143)}" height="${y0 - top}" fill="#3cc4a818"/><rect x="${zx(8.5)}" y="${top}" width="${zx(143) - zx(8.5)}" height="${y0 - top}" fill="#3cc4a818"/>`;
       g += bar(zx(off), y0, bh, 'var(--rx)') + txt(zx(off), top + F * .4, `${off > 0 ? '+' : '−'}100 kHz`, 'var(--rx)');
     }
