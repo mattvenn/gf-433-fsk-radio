@@ -6,3 +6,12 @@
 18:43:51 start fsk_pex_tt_-110_n8_nf0_s14 (1 thr, est 267 min; load 17.4 + 1, declared 6)
 18:43:51 start fsk_pex_tt_-110_n8_nf0_s15 (1 thr, est 267 min; load 18.4 + 1, declared 7)
 18:43:51 start fsk_pex_tt_-110_n8_nf0_s16 (1 thr, est 267 min; load 19.4 + 1, declared 8)
+00:56:08 done fsk_pex_tt_-110_n8_nf0_s10 (rc 0, 372.3 min)
+00:58:39 done fsk_pex_tt_-110_n8_nf0_s12 (rc 0, 374.8 min)
+00:59:49 done fsk_pex_tt_-110_n8_nf0_s11 (rc 0, 376.0 min)
+01:08:20 done fsk_pex_tt_-110_n8_nf0_s16 (rc 0, 384.5 min)
+01:16:21 done fsk_pex_tt_-110_n8_nf0_s9 (rc 0, 392.5 min)
+01:18:31 done fsk_pex_tt_-110_n8_nf0_s14 (rc 0, 394.7 min)
+01:21:32 done fsk_pex_tt_-110_n8_nf0_s15 (rc 0, 397.7 min)
+01:22:02 done fsk_pex_tt_-110_n8_nf0_s13 (rc 0, 398.2 min)
+01:22:02 all done: ok 8, fail 0, stalled 0, skip 0
