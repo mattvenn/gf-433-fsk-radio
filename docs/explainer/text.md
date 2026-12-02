@@ -141,7 +141,7 @@ cap: Built as plain binary, about one chip in five would go backwards at the maj
 
 The medium DAC is built from 1023 identical current sources, and no two transistors come out quite the same: each one is off by about 2.9 % at random. The risky step is the major carry, from 511 to 512. In a plain binary DAC, the 511 units of the lower bits all switch off as the 512 units of the top bit switch on. If the top bit came out a little weak, the frequency goes backwards, and the servo hunting for the right word can get stuck.
 
-So the top 5 bits are thermometer-coded instead: 31 identical segments of 32 units, switched on one after another. The worst step now swaps one segment for the 31 units of the 5 binary bits below it, with about 0.23 of a step of random error. Going backwards would need an error of more than 4σ. Try the three ways of building it, and press the new mismatch draw button to see how it affects different chips.
+So the top 5 bits are thermometer-coded instead: 31 identical segments of 32 units, switched on one after another. The worst step now swaps one segment for the 31 units of the 5 binary bits below it, with about 0.23 of a step of random error. Going backwards would need an error of more than 4σ. Try the three ways of building it, and press the **New mismatch draw** button to see how it affects different chips.
 
 The explorer is a model: the same 1023 unit currents with the mismatch from the process design kit (PDK), added up the way each design would. A Monte Carlo simulation of the real circuit in SPICE, with random mismatch in each of 900 runs, agrees: no run had a backwards step.
 
