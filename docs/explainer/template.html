@@ -319,7 +319,7 @@ table.regs{border-collapse:collapse; font-size:.85rem; width:100%} table.regs th
       <li><kbd>[</kbd> <kbd>]</kbd>: received power one simulated step weaker / stronger (on the receiver pages)</li>
       <li><kbd>p</kbd>: pause or play the time cursor and the turning arrow</li>
       <li><kbd>f</kbd>: feedback mode: click anything to leave a note for Claude (on the claude.ai copy)</li>
-      <li><kbd>e</kbd>: edit the words on the page (saves to text.md when served by <code>edit.py</code>)</li>
+      <li><kbd>e</kbd>: edit the words on the page (on the claude.ai copy they save for Claude to merge; served by <code>edit.py</code>, straight to text.md)</li>
       <li><kbd>?</kbd>: this help</li>
     </ul>
     <p>The URL keeps the step (<code>#step=7</code>) so a take can restart at the same place.</p>
@@ -1376,7 +1376,23 @@ document.addEventListener('keydown', e => {
 });
 let edStat = '', saveT = null, dirty = {};   // dirty: only the fields edited here are sent, so edits made elsewhere in text.md survive
 const setStat = t => { edStat = t; const el = $('edstat'); if (el) el.textContent = t; };
+/* on the claude.ai copy (FB.db: the page's database) edits save there instead, collection "text", one document per page
+   with all its fields; Claude merges them into text.md and rebuilds. They show straight away, here and on reload. */
+let txChain = Promise.resolve();
+function saveTextDb() {
+  const ids = Object.keys(dirty); dirty = {};
+  txChain = txChain.then(async () => {   // one write at a time per document
+    try { for (const id of ids) await FB.db.collection('text').doc(id).set(Object.assign({}, TEXT[id], {at: Date.now()})); setStat('saved: Claude merges it into text.md'); }
+    catch (err) { ids.forEach(id => dirty[id] = Object.assign({}, TEXT[id])); setStat('not saved: ' + (err.code || err.message || err)); }
+  });
+}
+async function txLoad() {   // edits saved here but not yet merged into text.md
+  if (!FB.db || !D) return;
+  try { const snap = await FB.db.collection('text').get(); if (!snap.docs.length) return;
+    snap.docs.forEach(d => { const v = Object.assign({}, d.data()); delete v.at; TEXT[d.id] = Object.assign({}, TEXT[d.id], v); }); render(); } catch (err) {}
+}
 async function saveText() {
+  if (FB.db) return saveTextDb();
   if (location.protocol === 'file:') { setStat('not saved: open the page through docs/explainer/edit.py'); return; }
   try { const r = await fetch('save', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dirty)}); if (r.ok) dirty = {}; setStat(r.ok ? 'saved to text.md' : 'save failed (' + r.status + ')'); }
   catch (err) { setStat('save failed: ' + err.message); }
@@ -1496,7 +1512,7 @@ $('fbbtn').onclick = () => fbToggle();
   if (!(window.claude && window.claude.use)) return;
   const db = await window.claude.use('db').catch(() => null);
   if (!db) return;
-  FB.db = db; $('fbbtn').hidden = false;
+  FB.db = db; $('fbbtn').hidden = false; txLoad();
   db.collection('feedback').orderBy('at').onSnapshot(snap => {
     FB.notes = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
     $('fbbtn').textContent = FB.notes.length ? `Feedback (${FB.notes.filter(n => !n.done).length})` : 'Feedback';
@@ -1505,7 +1521,7 @@ $('fbbtn').onclick = () => fbToggle();
 })();
 
 load().then(async d => {
-  D = d; TEXT = D.text || {};
+  D = d; TEXT = D.text || {}; txLoad();
   if (/^(localhost|127\.)/.test(location.hostname)) { const t = await fetch('text.json').then(r => r.ok ? r.json() : null).catch(() => null); if (t) TEXT = t; }   // edit.py: the file as it is now
   const m = location.hash.match(/step=(\d+)/);
   setStep(m ? +m[1] : 0);
