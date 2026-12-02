@@ -903,7 +903,7 @@ function figMixer() {
   const below = !!S.mxBelow, tab = S.mxTab || 'time';
   const segs = (key, opts, cur) => `<div class="seg small" role="group">${opts.map(([v, n]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur === v}">${n}</button>`).join('')}</div>`;
   return `<div class="segrow">${segs('mxtab', [['time', 'Time'], ['freq', 'Frequency']], tab)}<span>The signal is</span>${segs('mxbelow', [[1, 'below the LO: a 0'], [0, 'above the LO: a 1']], +below)}</div>` +
-    (tab === 'time' ? fig('in time: the LO chops the carrier, and a low-pass leaves one slow cycle in each mixer', mixTime(below), 'illustration: exact maths, slow frequencies')
+    (tab === 'time' ? fig('in time: the LO chops the carrier, and a low-pass leaves one slow cycle in each mixer', mixTime(below), '')
       : fig('in frequency: where the signal is, and where the mixers put it', mixFreq(below)));
 }
 function figSpec(story) {

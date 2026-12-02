@@ -8,13 +8,13 @@ name: An FSK radio on a tiny open-source chip
 short: The idea
 cap: A 433 MHz FSK radio in four Tiny Tapeout tiles. There is no crystal and no inductor: a ring oscillator makes the carrier, and the RP2350 on the demo board does the digital work.
 
-This is my second radio chip, and this time it talks both ways. It sends and receives with frequency-shift keying (FSK) at 433.92 MHz, on a 2 × 2 block of Tiny Tapeout analog tiles on GlobalFoundries' 180 nm process (GF180MCU).
+This is my second radio chip, it sends and receives with frequency-shift keying (FSK) at 433.92 MHz, on a 2 × 2 block of Tiny Tapeout analog tiles on GlobalFoundries' 180 nm process (GF180MCU).
 
 There are no inductors and no crystal on the chip. A ring of five inverters makes the carrier. The transmitter drives a wire dipole antenna with it, and the receiver uses the same ring to bring the incoming signal down to a low frequency. The RP2350 microcontroller on the demo board does the digital work: tuning, decoding and framing.
 
 Generative AI agents did the circuit design, the layout, the simulations and these words, working from my briefs. I reviewed the results and made the design decisions.
 
-Everything on these pages comes from simulation. The chip hasn't been made yet, so treat every number as a prediction.
+All the graphs and numbers on these pages come from simulations.
 
 ## fsk
 name: Sending bits as two frequencies
@@ -68,7 +68,7 @@ On one wire, +100 kHz and −100 kHz look the same. So there are two mixers, I (
 
 Two limiters keep only the sign of I and of Q, so the chip sends just two bits to the RP2350, which together say which quadrant the arrow is in. The RP2350 counts quadrant steps, +1 anticlockwise and −1 clockwise, and the sign of each bit's count is the bit.
 
-The first bit is a preamble, sent while the filters settle. Every run includes the receiver's own noise, so drag the received power slider to the left and watch. At −70 dBm (dB relative to 1 mW) the signal is so strong that the baseband amplifiers clip and the circle squares off. That doesn't matter, because only the signs count. At around −100 dBm it is a clean circle. Weaker than that, the noise makes it wobble and then stumble, and at −115 dBm one bit in seven comes out wrong.
+The first bit is a preamble, sent while the filters settle. Every run includes the receiver's own noise, so drag the received power slider to the left and watch what happens. At −70 dBm (dB relative to 1 mW) the signal is so strong that the baseband amplifiers clip and the circle squares off. That doesn't matter, because only the signs count. At around −100 dBm it is a clean circle. Weaker than that, the noise makes it wobble and then stumble, and at −115 dBm one bit in seven comes out wrong.
 
 ## tune
 name: No crystal, so count and correct
@@ -82,7 +82,7 @@ Three controls set the current through the [[ring|ring]]:
 
 A 5-bit [[cdac|coarse code]] on the Tiny Tapeout input pins ui[4:0], about 20 MHz per step near 433.92 MHz.
 
-A 10-bit [[mdac|medium DAC]] (digital-to-analogue converter) that fills in between codes in steps of about 31 kHz, plus a sigma-delta modulator that adds 8 fractional bits, steps of about 120 Hz.
+A 10-bit [[mdac|medium DAC]] (digital-to-analog converter) that fills in between codes in steps of about 31 kHz, plus a sigma-delta modulator that adds 8 fractional bits, steps of about 120 Hz.
 
 The chip divides the carrier by 1024 onto the output pin uo[3], giving 423.75 kHz at 433.92 MHz. The RP2350 counts it, works out the error and writes a new word over the Serial Peripheral Interface (SPI) between packets.
 
@@ -141,7 +141,7 @@ cap: Built as plain binary, about one chip in five would go backwards at the maj
 
 The medium DAC is built from 1023 identical current sources, and no two transistors come out quite the same: each one is off by about 2.9 % at random. The risky step is the major carry, from 511 to 512. In a plain binary DAC, the 511 units of the lower bits all switch off as the 512 units of the top bit switch on. If the top bit came out a little weak, the frequency goes backwards, and the servo hunting for the right word can get stuck.
 
-So the top 5 bits are thermometer-coded instead: 31 identical segments of 32 units, switched on one after another. The worst step now swaps one segment for the 31 units of the 5 binary bits below it, with about 0.23 of a step of random error. Going backwards would need an error of more than 4σ. Try the three ways of building it, and draw a few new chips.
+So the top 5 bits are thermometer-coded instead: 31 identical segments of 32 units, switched on one after another. The worst step now swaps one segment for the 31 units of the 5 binary bits below it, with about 0.23 of a step of random error. Going backwards would need an error of more than 4σ. Try the three ways of building it, and press the new mismatch draw button to see how it affects different chips.
 
 The explorer is a model: the same 1023 unit currents with the mismatch from the process design kit (PDK), added up the way each design would. A Monte Carlo simulation of the real circuit in SPICE, with random mismatch in each of 900 runs, agrees: no run had a backwards step.
 
