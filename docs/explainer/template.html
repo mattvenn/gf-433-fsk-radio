@@ -1004,7 +1004,8 @@ function chipPage() {
   const f = S.focus, nar = !fits();
   return `<div class="chippage">
   ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : `<p class="lede">${xrefs(T('chip', 'body'))}</p>`}
-  <div class="dgwrap">${dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
+  <div class="segrow"><div class="seg small" role="group" aria-label="Diagram view">${[['fn', 'Functional'], ['fp', 'Floorplan']].map(([v, n]) => `<button type="button" data-chipview="${v}" aria-pressed="${(S.chipView || 'fn') === v}">${n}</button>`).join('')}</div>${S.chipView === 'fp' ? '<span>The real layout, 693 × 325 µm: block outlines from the GDS. The arrows show which blocks connect, not the paths of the wires.</span>' : ''}</div>
+  <div class="dgwrap">${S.chipView === 'fp' ? fpSVG({hl: f ? DGHALF[f] : null, cls: 'big'}) : dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
   ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
   <div class="links"><a class="secondary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Open 3D Layout ↗</a><a class="secondary" href="${REPO}docs/schematics.md" target="_blank" rel="noopener">All schematics ↗</a></div>
   </div>`;
@@ -1155,6 +1156,83 @@ function dgSVG(opts = {}) {
   const ringOn = on('xring') ? 1 : DIM;
   for (let i = 0; i < 5; i++) { const x0 = 380 + i * 21; o.push(`<path d="M${x0} 318 L${x0} 336 L${x0 + 14} 327 Z" fill="#090612" stroke="${DGC.vco}" stroke-width="1.2" opacity="${ringOn}" pointer-events="none"/>`); }
   o.push(`<path d="M394 327 H401 M415 327 H422 M436 327 H443 M457 327 H464 M478 327 H484 V341 H376 V327 H380" fill="none" stroke="${DGC.vco}" stroke-width="1" opacity="${ringOn}" pointer-events="none"/>`);
+  return o.join('') + '</svg>';
+}
+
+// ------------------------------------------------------------------ floorplan view of the chip pages
+/* the real tile, top down (floorplan.py renders docs/img/floorplan.png), with each block's box from the GDS
+   (gds/tt_um_mattvenn_gf433_vco.gds, instance bounding boxes in µm, y up) and the functional diagram's ids and colours */
+const FPW = 693.28, FPH = 325.36;
+const FP = {
+  // [diagram id, label, x0, y0, x1, y1, colour group]
+  blocks: [
+    ['xlna', 'rx_lna', 76.5, 3, 152.04, 101.06, 'rx'], ['xbias', 'rx_bias', 398, 3, 422.82, 87.19, 'bias'],
+    ['xmi', 'mix I', 159.53, 91.06, 187.67, 135.42, 'rx'], ['xmq', 'mix Q', 23.69, 106.13, 51.83, 150.49, 'rx'],
+    ['xlo', 'LO I', 190.17, 81.44, 209.71, 145.04, 'lo'], ['xlo', 'LO Q', 54.34, 96.98, 73.88, 160.58, 'lo'],
+    ['xlo', 'Q level shift', 272.01, 167.81, 312.5, 204.21, 'lo'], ['xlo', 'lsq hdr', 216.45, 141.53, 256.94, 161.95, 'lo'],
+    ['xbbi', 'rx_bb I', 138.5, 164.5, 269.16, 308.69, 'rx'], ['xbbq', 'rx_bb Q', 4.05, 163.09, 134.71, 307.28, 'rx'],
+    ['xlimi', 'rx_lim I', 276.27, 3, 392.01, 62.98, 'rx'], ['xlimq', 'rx_lim Q', 276.27, 68.5, 392.01, 128.48, 'rx'],
+    ['xref', 'cgm_ref', 426, 3.5, 664.75, 72.7, 'bias'],
+    ['xring', 'ring', 312.5, 151.39, 330, 203.26, 'vco'], ['xcdac', 'cfed_dac', 330, 151.39, 382.59, 203.26, 'vco'],
+    ['xls', 'lsdiv', 272.01, 133.5, 312.5, 167.81, 'vco'],
+    ['xmdac', 'mdac', 276.08, 207, 432.91, 311.24, 'dac'],
+    ['macro', 'tx_fine (digital)', 438, 136, 688, 312.8, 'dig'],
+    ['xsplit', 'tx_drv', 167.53, 0.05, 273.45, 73.02, 'tx'],
+    ['xdbg', '', 118, 150.5, 133.98, 157.91, 'dig'], ['xdbg', '', 260.8, 140, 268.21, 155.98, 'dig'],
+    ['xdbg', '', 427, 76, 442.98, 83.41, 'dig'], ['xdbg', '', 399, 89.5, 414.98, 96.91, 'dig'],
+  ],
+  // decoupling capacitors: drawn, not clickable
+  decap: [[17, 12, 72.74, 52.9], [13.92, 56.96, 73.87, 90.98], [77, 104, 149.36, 119.7], [445.58, 102.59, 686.78, 118.29], [469.7, 76, 686.78, 91.7], [310, 133.8, 375.1, 150.86]],
+  // [diagram id, label, x0, x1, edge (0 bottom, 1 top)]: the Tiny Tapeout pins, from layout/floorplan/tile.json
+  pads: [
+    ['pad:ua5', 'ua[5]', 87, 95, 0], ['pad:ua4', 'ua[4]', 130.7, 138.7, 0], ['pad:ua3', 'ua[3]', 174.4, 182.4, 0], ['pad:ua2', 'ua[2]', 218, 226, 0], ['pad:ua0', 'ua[0]', 305.4, 313.4, 0],
+    ['pad:uo5', 'uo[5]', 144.9, 146.9, 1], ['pad:uo4', 'uo[4]', 152.2, 154.2, 1], ['pad:uo03', 'uo[0:3]', 159.4, 183.3, 1],
+    ['pad:uio', 'uio[0:3]', 217.7, 241.5, 1], ['pad:ui7', 'ui[7]', 246.8, 248.8, 1], ['pad:ui56', 'ui[5:6]', 254.1, 263.4, 1], ['pad:ui40', 'ui[4:0]', 268.6, 299.8, 1],
+  ],
+  // [net, colour group, from id, to id, [x, y] from, [x, y] to, bend]: which blocks connect, not the wires' real paths
+  nets: [
+    ['ri', 'rx', 'xlna', 'xmi', [152, 96], [159.5, 104], 0], ['rq', 'rx', 'xlna', 'xmq', [92, 101], [51.8, 122], 0.3],
+    ['ls (I LO)', 'lo', 'xls', 'xlo', [272, 145], [209.7, 125], -0.2], ['lsq (Q LO)', 'lo', 'xlo', 'xlo', [272, 188], [73.9, 152], 0.12],
+    ['bi', 'rx', 'xmi', 'xbbi', [173, 135.4], [185, 164.5], 0], ['bq', 'rx', 'xmq', 'xbbq', [37, 150.5], [40, 163.1], 0],
+    ['oi', 'rx', 'xbbi', 'xlimi', [269.2, 180], [300, 63], -0.2], ['oq', 'rx', 'xbbq', 'xlimq', [134.7, 200], [276.3, 110], 0.15],
+    ['q_i', 'rx', 'xlimi', 'pad:uo4', [392, 40], [153.2, 325.36], 0.25], ['q_q', 'rx', 'xlimq', 'pad:uo5', [392, 110], [145.9, 325.36], 0.2],
+    ['vbnf', 'bias', 'xref', 'xcdac', [470, 72.7], [370, 151.4], 0.15], ['', 'bias', 'xref', 'xmdac', [520, 72.7], [425, 207], 0.2],
+    ['nb', 'bias', 'xbias', 'xlna', [398, 60], [152, 60], -0.08],
+    ['ls (TX)', 'tx', 'xls', 'xsplit', [285, 133.5], [250, 73], 0.2], ['ck', 'vco', 'xls', 'macro:div', [312.5, 140], [438, 150], -0.2],
+    ['word + ΣΔ', 'dac', 'macro:fsk', 'xmdac', [470, 236], [425, 236], 0.6], ['code', 'en', 'pad:ui40', 'xcdac', [284, 325.36], [350, 203.3], 0.1],
+    ['SPI', 'dig', 'pad:uio', 'macro:spi', [230, 325.36], [438, 300], -0.15], ['', 'dig', 'pad:ui7', 'macro:fsk', [247.8, 325.36], [438, 285], -0.15],
+    ['f/4 … f/1024', 'dig', 'macro:div', 'pad:uo03', [438, 312], [171, 325.36], 0.12],
+    ['en_p / en_n', 'en', 'pad:ui56', 'xsplit', [258.7, 325.36], [260, 73], 0.08],
+    ['RX_EN', 'en', 'macro:ctl', 'xbias', [470, 136], [422.8, 75], 0.2], ['', 'dig', 'xdbg', 'pad:ua0', [405, 89.5], [309.4, 0], 0.15],
+  ],
+};
+function fpSVG(opts = {}) {
+  const hl = opts.hl ? new Set(opts.hl) : null, DIM = .2, Y = y => FPH - y, o = [];
+  const on = id => !hl || hl.has(id) || (id === 'macro' && [...hl].some(h => h.startsWith('macro:')));
+  const img = D.fp ? `<image href="data:image/jpeg;base64,${D.fp.b}" x="0" y="0" width="${FPW}" height="${FPH}" opacity=".55" preserveAspectRatio="none"/>` : '';
+  o.push(`<svg class="dg fp ${opts.cls || ''}" viewBox="-8 -24 ${FPW + 16} ${FPH + 44}" role="img" aria-label="Floorplan: the real layout of the tile with each block outlined and labelled">`);
+  o.push(`<defs>${Object.entries(DGC).map(([k, c]) => `<marker id="fpa-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join('')}</defs>`);
+  o.push(`<rect x="0" y="0" width="${FPW}" height="${FPH}" fill="#090612" stroke="#382c5a"/>${img}`);
+  for (const [x0, y0, x1, y1] of FP.decap) o.push(`<rect x="${x0}" y="${Y(y1)}" width="${x1 - x0}" height="${y1 - y0}" fill="#81749e" fill-opacity=".1" stroke="#81749e" stroke-width=".6" stroke-dasharray="2 2" opacity="${hl ? DIM : .8}"/>`);
+  for (const [id, name, x0, y0, x1, y1, g] of FP.blocks) {
+    const col = DGC[g], lit = on(id), sel = hl && lit, bid = id === 'macro' ? 'fine' : DG2B[id] || (id === 'xsplit' ? 'tx_drv' : null);
+    const w = x1 - x0, h = y1 - y0, fs = Math.max(5, Math.min(11, w / Math.max(4, name.length) * 1.5, h * .4));
+    o.push(`<g opacity="${lit ? 1 : DIM}"${bid ? ` class="hit dgb" role="button" tabindex="0" data-block="${bid}" aria-label="${nm(bid)}"` : ''}>`);
+    o.push(`<rect class="hl" x="${x0}" y="${Y(y1)}" width="${w}" height="${h}" fill="${col}" fill-opacity="${sel ? .32 : .16}" stroke="${col}" stroke-width="${sel ? 2 : 1}"/>`);
+    if (name) o.push(`<text x="${x0 + 2.5}" y="${Y(y1) + fs + 1.5}" font-size="${fs}" font-weight="600" fill="#f1edf8" paint-order="stroke" stroke="#090612" stroke-width="${fs / 4}">${name}</text>`);
+    o.push('</g>');
+  }
+  for (const [n, cls, a, b, p, q, bend] of FP.nets) {
+    const col = DGC[cls], lit = !hl || hl.has(a) || hl.has(b) || (a.startsWith('macro') && on('macro') && hl) ;
+    const [x1, y1] = [p[0], Y(p[1])], [x2, y2] = [q[0], Y(q[1])], dx = x2 - x1, dy = y2 - y1, cx = (x1 + x2) / 2 - dy * bend, cy = (y1 + y2) / 2 + dx * bend;
+    o.push(`<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${hl && lit ? 1.8 : 1.1}" ${cls === 'en' ? 'stroke-dasharray="3 2"' : ''} marker-end="url(#fpa-${cls})" opacity="${lit ? .95 : DIM / 2}" pointer-events="none"/>`);
+    if (n && !opts.small) o.push(`<text x="${(x1 + 2 * cx + x2) / 4}" y="${(y1 + 2 * cy + y2) / 4 - 2}" font-size="7" text-anchor="middle" fill="${col}" font-family="var(--mono)" paint-order="stroke" stroke="#090612" stroke-width="2" opacity="${lit ? 1 : DIM}" pointer-events="none">${n}</text>`);
+  }
+  let stag = 0;
+  for (const [id, name, x0, x1, top] of FP.pads) {
+    const lit = !hl || hl.has(id), y = top ? -3 : FPH + 1, ly = top ? (stag++ % 2 ? -12 : -6) : FPH + 11;
+    o.push(`<g opacity="${lit ? 1 : DIM}"><rect x="${x0}" y="${y}" width="${x1 - x0}" height="2" fill="#f1edf8"/><text x="${(x0 + x1) / 2}" y="${ly}" font-size="6.5" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${name}</text></g>`);
+  }
   return o.join('') + '</svg>';
 }
 
@@ -1323,6 +1401,8 @@ document.addEventListener('click', e => {
   if (fb) { const b = (S.fbits || FBITS0).slice(); b[+fb.dataset.fbit] ^= 1; S.fbits = b; render(); interacted('explainer_fbit', {}); return; }
   const mt = e.target.closest('[data-mxtab]');
   if (mt) { S.mxTab = mt.dataset.mxtab; render(); return; }
+  const cv = e.target.closest('[data-chipview]');
+  if (cv) { S.chipView = cv.dataset.chipview; render(); return; }
   const mb = e.target.closest('[data-mxbelow]');
   if (mb) { S.mxBelow = +mb.dataset.mxbelow; render(); return; }
   if (e.target.closest('[data-carryzoom]')) { S.carryZoom = !S.carryZoom; render(); return; }

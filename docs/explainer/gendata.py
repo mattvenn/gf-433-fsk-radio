@@ -370,7 +370,8 @@ def jpg(path, width, q=82):
     if not os.path.exists(p):
         report.append(f'MISSING {path}')
         return None
-    im = Image.open(p).convert('RGB')
+    im = Image.open(p)
+    im = im.convert('L' if im.mode == 'L' else 'RGB')   # grey pictures (floorplan.png) stay one channel
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     b = io.BytesIO()
     im.save(b, 'JPEG', quality=q, optimize=True)
@@ -390,7 +391,7 @@ def main():
     payload = {'ring': ring(), 'codes': codes(), 'tx': tx(), 'rf': rf(), 'rfl': rfl(),
                'rx': rxruns(),
                'bbac': acdata('bb_ac', {'g': 1, 'gbb': 3}), 'lnaac': acdata('lna_ac', {'g': 1}), 'ber': ber(),
-               'sizes': sizes(), 'render': jpg('docs/render.png', 1280, 78),
+               'sizes': sizes(), 'render': jpg('docs/render.png', 1280, 78), 'fp': jpg('docs/img/floorplan.png', 1400, 55),
                'text': words()}
     blob = base64.b64encode(gzip.compress(json.dumps(payload, separators=(',', ':')).encode(), 9)).decode()
     brand = base64.b64encode(open(os.path.join(HERE, 'brand_header.jpg'), 'rb').read()).decode()   # Zero to ASIC Course header art
