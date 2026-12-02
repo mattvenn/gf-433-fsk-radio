@@ -624,7 +624,6 @@ function figIntro() {
      shown while it loads and where the browser can't play AV1. Reduced motion: no autoplay, play controls instead */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (r) h += `<div class="fig"><video class="layoutimg" style="aspect-ratio:16/9" src="${SPIN}" poster="data:image/jpeg;base64,${r.b}" ${still ? 'controls' : 'autoplay loop'} muted playsinline preload="auto" aria-label="The radio's layout in 3D, turning: the receiver, the ring oscillator and the digital macro under the metal stripes"></video></div>`;
-  h += `<div class="links"><a class="primary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Open in 3D viewer ↗</a></div>`;
   return h;
 }
 /* the received-power selector: one simulated run per level (sims.py rxf_-70, rxf_-95, rxn_-105) */
@@ -756,7 +755,7 @@ function figCarry() {
   const bad = {x: [], y: []}; st.forEach((v, w) => { if (v < 0) { bad.x.push(w); bad.y.push(v); } });
   const stat = dacStat(arch);
   return `<div class="segrow"><span>Build the DAC as</span><div class="seg small" role="group" aria-label="DAC architecture">${Object.entries(DAC_ARCH).map(([k, n]) => `<button type="button" data-dacarch="${k}" aria-pressed="${k === arch}">${n}</button>`).join('')}</div>
-    <div class="dsctl"><button type="button" data-dacnew="1">New mismatch draw</button><button type="button" data-carryzoom="1" aria-pressed="${!!S.carryZoom}">${S.carryZoom ? 'Show all 1023 steps' : 'Zoom into the major carry'}</button></div></div>
+    <div class="dsctl"><button type="button" data-dacnew="1">New Mismatch</button><button type="button" data-carryzoom="1" aria-pressed="${!!S.carryZoom}">${S.carryZoom ? 'Show all 1023 steps' : 'Zoom into the major carry'}</button></div></div>
     <div class="readouts">${ro('smallest step, this chip', `${mn.toFixed(2)} (word ${wmn}→${wmn + 1})`, mn < 0 ? 'bad' : mn < .5 ? 'mid' : 'good')}${ro('largest step', mx.toFixed(2))}${ro('chips that go backwards', `${(stat.back / 10).toFixed(1)} % of 1000`, stat.back ? 'bad' : 'good', 'the same model, 1000 random chips')}</div>` +
     (S.carryZoom ? '' : '') + fig(`every step of ${picked ? 'a chip that goes backwards (picked from the random ones)' : 'one random chip'}, in unit currents: 1 is perfect, below 0 goes backwards`, plot({series: [{d: {x, y}, color: 'var(--dac)', w: S.carryZoom ? 1.8 : 1, step: !!S.carryZoom}, {d: bad, color: 'var(--bad)', pts: true}],
       xl: 'word', yl: 'step (units)', h: 190, ylim: [-1, 3], xlim: S.carryZoom ? [495.5, 527.5] : [0, 1022], hl: [{y: 1, color: '#81749e', label: 'ideal', left: true}, {y: 0, color: 'var(--thr)', label: 'backwards below here'}],
@@ -1007,7 +1006,7 @@ function chipPage() {
   ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : `<p class="lede">${xrefs(T('chip', 'body'))}</p>`}
   <div class="dgwrap">${dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
   ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
-  <div class="links"><a class="secondary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Whole layout ↗</a><a class="secondary" href="${REPO}docs/schematics.md" target="_blank" rel="noopener">All schematics ↗</a></div>
+  <div class="links"><a class="secondary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Open 3D Layout ↗</a><a class="secondary" href="${REPO}docs/schematics.md" target="_blank" rel="noopener">All schematics ↗</a></div>
   </div>`;
 }
 /* [[block|words]] in a page's text links those words to that block's page; [words](https://...) links out; **words** is bold */
