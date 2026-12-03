@@ -36,13 +36,23 @@ short: The mixer
 sub: Chopping the carrier with the local oscillator
 cap: The mixer's switches swap the two antenna wires at the local oscillator's rate. What is left is a slow signal at the difference between the two frequencies.
 
-At 433.92 MHz the signal is too fast to filter sharply or amplify much on this process, so the receiver first moves it down to a low frequency.
+At 433.92 MHz the signal is too fast to filter sharply on chip, and costly to amplify on this process, so the receiver first moves it down to a low frequency.
 
-The mixer is four switches driven by the ring oscillator, which in a receiver is called the local oscillator (LO). For half of each LO cycle the switches pass the antenna's two wires straight through, and for the other half they swap them. That multiplies the signal by +1, −1, +1 and so on: the square wave in the plot.
+The mixer is four switches driven by the ring oscillator, which in a receiver is called the local oscillator (LO). For half of each LO cycle the switches pass the LNA's two outputs straight through, and for the other half they swap them. That multiplies the signal by +1, −1, +1 and so on: the square wave in the plot.
 
 The signal and the LO are at nearly the same frequency, so the switching stays in step with the carrier for a while and then drifts out of step. The product is mostly positive for a while, then mostly negative. A low-pass filter averages it into one slow cycle at the difference frequency, 100 kHz in this chip. The copy at the sum of the two frequencies is filtered away.
 
 Now set the signal below the LO. The output of one mixer looks the same, so one mixer can't tell a 1 from a 0. That's why the receiver has [[iq|two]].
+
+## mixer:freq
+
+At 433.92 MHz the signal is too fast to filter sharply on chip, and costly to amplify on this process, so the receiver first moves it down to a low frequency.
+
+The mixer is four switches driven by the ring oscillator, which in a receiver is called the local oscillator (LO). For half of each LO cycle the switches pass the LNA's two outputs straight through, and for the other half they swap them. That multiplies the signal by a square wave, the one in the plot. A square wave is a cosine at the LO frequency, plus weaker cosines at three, five and more times the LO.
+
+Multiplying two cosines makes two new ones: one at the difference of their frequencies and one at the sum. The signal and the LO are only 100 kHz apart, so the difference lands at 100 kHz, low enough to filter and amplify easily. The sum, near 868 MHz, is removed by a low-pass filter. The LO's weaker copies at three and five times its frequency would only pick up signals far away from 433.92 MHz.
+
+Now set the signal 100 kHz below the LO. The difference is now −100 kHz, but a cosine looks the same at a negative frequency as at a positive one, so one mixer can't tell a 1 from a 0. That's why the receiver has [[iq|two]].
 
 ## mix
 name: Mixing it down and filtering it

@@ -1017,6 +1017,8 @@ function chipPage() {
 const xrefs = t => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, id, w) => B[id] ? `<button type="button" class="xref" data-block="${id}">${w}</button>` : w)
   .replace(/\[([^\[\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, w, u) => `<a href="${u}" target="_blank" rel="noopener">${w}</a>`)
   .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+/* the mixer page has its own words for its frequency view (text.md: mixer:freq) */
+const bodyId = id => id === 'mixer' && S.mxTab === 'freq' && TEXT['mixer:freq'] ? 'mixer:freq' : id;
 function focusPage(id) {
   const b = B[id];
   useGeo('detail');
@@ -1030,7 +1032,7 @@ function focusPage(id) {
   return `<div class="focus">
     <div class="side">
       <div>${ed(id, 'name', 'h2', 'id="dh"', nm(id))}${ed(id, 'sub', 'p', 'class="sub"', T(id, 'sub'))}${sizeLine(id)}${S.edit ? `<p class="sub">breadcrumb: ${ed(id, 'short', 'span', '', '')}</p>` : ''}</div>
-      ${S.edit ? ed(id, 'body', 'div', '', '') : prose(T(id, 'body'))}
+      ${S.edit ? ed(bodyId(id), 'body', 'div', '', '') : prose(T(bodyId(id), 'body'))}
       ${b.side ? `<div class="sidex">${b.side()}</div>` : ''}
       ${b.cta ? `<div class="links cta">${b.cta.map(([t, u]) => `<a class="primary" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>` : ''}
       ${links.length ? `<div class="links">${links.join('')}</div>` : ''}
