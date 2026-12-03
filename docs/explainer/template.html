@@ -173,7 +173,7 @@ svg.dg{display:block; width:100%; height:auto}
 .num{display:inline-block; white-space:nowrap; font-variant-numeric:tabular-nums}
 .fig .ft{font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem}
 /* plot titles stay on one line, so a number changing width can't rewrap them: no padding needed in titles */
-.fig .ft > span:first-child{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0} .fig .ft .num{min-width:0 !important}
+.fig .ft > span:first-child{min-width:0}   /* a long title wraps rather than ending in … under the source label */ .fig .ft .num{min-width:0 !important}
 .fig .src{flex:none}
 .fig .src{font-size:.72rem; color:var(--faint); font-family:var(--mono)}
 .legend{display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.8rem; color:var(--muted)}
