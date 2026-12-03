@@ -78,7 +78,7 @@ On one wire, +100 kHz and −100 kHz look the same. So there are two mixers, I (
 
 Two limiters keep only the sign of I and of Q, so the chip sends just two bits to the RP2350, which together say which quadrant the arrow is in. The RP2350 counts quadrant steps, +1 anticlockwise and −1 clockwise, and the sign of each bit's count is the bit.
 
-The first bit is a preamble, sent while the filters settle. Every run includes the receiver's own noise, so drag the received power slider to the left and watch what happens. At −70 dBm (dB relative to 1 mW) the signal is so strong that the baseband amplifiers clip and the circle squares off. That doesn't matter, because only the signs count. At around −100 dBm it is a clean circle. Weaker than that, the noise makes it wobble and then stumble, and at −115 dBm one bit in seven comes out wrong.
+The first bit is a preamble, sent while the filters settle. The receiver's own noise is included at every power level, so drag the received power slider to the left and watch what happens. At −70 dBm (dB relative to 1 mW) the signal is so strong that the baseband amplifiers clip and the circle squares off. That doesn't matter, because only the signs count. At around −100 dBm it is a clean circle. Weaker than that, the noise makes it wobble and then stumble, and at −115 dBm one bit in seven comes out wrong.
 
 ## tune
 name: No crystal, so count and correct
