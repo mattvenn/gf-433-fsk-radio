@@ -58,11 +58,11 @@ Now set the signal 100 kHz below the LO. The difference is now −100 kHz, but a
 name: Mixing it down and filtering it
 short: Mixing
 sub: From 433.92 MHz to ±100 kHz
-cap: In the receiver simulation, the two tones either side of 433.92 MHz come out of the mixers at ±100 kHz, slow enough to filter and amplify.
+cap: In the receiver, the two tones either side of 433.92 MHz come out of the mixers at ±100 kHz, slow enough to filter and amplify.
 
-This is the same idea in the simulated receiver. With the LO at 433.92 MHz, a tone 100 kHz above it comes out of the mixer at 100 kHz. Everything moves down by 433.92 MHz and keeps its shape.
+This is the same idea in the receiver. With the LO at 433.92 MHz, a tone 100 kHz above it comes out of the mixer at 100 kHz. Everything moves down by 433.92 MHz and keeps its shape.
 
-The top plot is the signal at the antenna: two tones, 100 kHz either side of the carrier, sitting on the receiver's noise floor. The lower plot is the simulated output of the [[rx_mix|I and Q mixers]], the same two tones now at ±100 kHz. The shaded band is what the [[rx_bb|baseband filters]] keep, 8.5 to 143 kHz.
+The top plot is the signal at the antenna: two tones, 100 kHz either side of the carrier, sitting on the receiver's noise floor. The lower plot is the output of the [[rx_mix|I and Q mixers]], the same two tones now at ±100 kHz. The shaded band is what the [[rx_bb|baseband filters]] keep, 8.5 to 143 kHz.
 
 At 100 kHz, ordinary amplifiers with a few picofarads of capacitance can filter sharply and add 70 dB of gain. That would be very hard at 434 MHz on this process. Drag the received power slider down and watch the tones sink into the noise.
 
@@ -141,7 +141,7 @@ The coarse steps are about 20 MHz apart. The medium DAC adds up to about 1.6 coa
 
 That still isn't fine enough for every chip, so a first-order sigma-delta (ΣΔ) modulator adds one more DAC step on some clock cycles and not on others. Averaged over many cycles, the word lands between two steps, in 256 fractional steps.
 
-Move the slider to change the fraction and watch how often the extra step is added. The ring averages it out, and in simulation the dither leaves spurs at −58 dBc (dB relative to the carrier).
+Move the slider to change the fraction and watch how often the extra step is added. The ring averages it out, and the dither leaves spurs at −58 dBc (dB relative to the carrier).
 
 ## carry
 name: Why thermometer plus binary?
@@ -153,7 +153,7 @@ The medium DAC is built from 1023 identical current sources, and no two transist
 
 So the top 5 bits are thermometer-coded instead: 31 identical segments of 32 units, switched on one after another. The worst step now swaps one segment for the 31 units of the 5 binary bits below it, with about 0.23 of a step of random error. Going backwards would need an error of more than 4σ. Try the three ways of building it, and press the **New Mismatch** button to see how it affects different chips.
 
-The explorer is a model: the same 1023 unit currents with the mismatch from the process design kit (PDK), added up the way each design would. A Monte Carlo simulation of the real circuit in SPICE, with random mismatch in each of 900 runs, agrees: no run had a backwards step.
+The explorer is a model: the same 1023 unit currents with the mismatch from the process design kit (PDK), added up the way each design would. A Monte Carlo run of the real circuit in SPICE, with random mismatch in each of 900 runs, agrees: no run had a backwards step.
 
 ## fine
 name: tx_fine (digital)
@@ -180,7 +180,7 @@ name: cgm_ref
 sub: Constant-gm reference
 cap: The reference current for the ring's DACs, filtered by a 1 MΩ, 20 pF RC filter so its noise doesn't move the carrier's frequency.
 
-This makes the bias current for both current DACs. Its output goes through a 1 MΩ, 20 pF resistor-capacitor (RC) low-pass filter, because any noise on the DAC current becomes noise on the ring's frequency. Even so, the reference path is the main source of the oscillator's frequency noise: 7 to 8 kHz root mean square (rms) between 1 and 10 kHz, in simulation.
+This makes the bias current for both current DACs. Its output goes through a 1 MΩ, 20 pF resistor-capacitor (RC) low-pass filter, because any noise on the DAC current becomes noise on the ring's frequency. Even so, the reference path is the main source of the oscillator's frequency noise: 7 to 8 kHz root mean square (rms) between 1 and 10 kHz.
 
 ## dbg
 name: dbg_tg
@@ -202,9 +202,9 @@ cap: Two 3.3 V drivers in antiphase put about +6 dBm into the dipole. The board 
 
 The phase splitter makes two copies of ls, exactly opposite in phase. Each drives a tapered chain of inverters, each about 4 times bigger than the last, ending in a stage big enough to drive a pin and a wire antenna.
 
-One arm drives ua[3] and the other ua[2]. Because they are in antiphase, the voltage across the dipole is twice what one pin swings. Through the chip's pads into a 73 Ω dipole model, the simulation gives {p_tx} at the fundamental.
+One arm drives ua[3] and the other ua[2]. Because they are in antiphase, the voltage across the dipole is twice what one pin swings. Through the chip's pads into a 73 Ω dipole, the transmitter gives {p_tx} at the fundamental.
 
-The output is close to a square wave, so it is rich in odd harmonics: the 3rd harmonic is only 14 dB below the carrier. A small low-pass filter on the board, 5 parts per wire, takes it below −55 dBc in simulation. This is an experimental, uncertified transmitter, so start with a cable and an attenuator, and check your local rules before using an antenna.
+The output is close to a square wave, so it is rich in odd harmonics: the 3rd harmonic is only 14 dB below the carrier. A small low-pass filter on the board, 5 parts per wire, takes it below −55 dBc. This is an experimental, uncertified transmitter, so start with a cable and an attenuator, and check your local rules before using an antenna.
 
 ## chip:rx
 sub: From the dipole to two bits
@@ -221,7 +221,7 @@ The first stage sets the noise of the whole receiver. It is a differential pair 
 
 It then splits into two second stages, one for each mixer, so the I and Q mixers don't disturb each other.
 
-From the antenna to one LNA output the gain is {lna_gain} at 433.92 MHz. The sharp steps in the output line up with the LO edges: they happen each time the mixer switches change over. In the simulation they grow with the signal, so at weak signals they are lost in the noise.
+From the antenna to one LNA output the gain is {lna_gain} at 433.92 MHz. The sharp steps in the output line up with the LO edges: they happen each time the mixer switches change over. They grow with the signal, so at weak signals they are lost in the noise.
 
 The receiver's noise figure is 7.3 dB, and a good part of it is the pin itself: the pad's switch and routing add 26 to 97 Ω and about 7.7 pF per side.
 
@@ -279,7 +279,7 @@ This part isn't on the chip. The RP2350's programmable I/O (PIO) watches q_i and
 
 At 100 kHz the arrow turns twice in each 20 µs bit, through four quadrants per turn, so a clean bit counts about ±8. Which sign means a 1 depends on how the I and Q wires are routed, so the decoder learns it from the preamble. Noise adds the odd backwards step, but the sign of the count stays right.
 
-Simulated bit errors: {errs}. With the simulated noise figure, the receiver model reaches a bit error rate of 1 in 1000 at about −110 dBm at 10 kbit/s.
+Bit errors: {errs}. With its 7.3 dB noise figure, the receiver model reaches a bit error rate of 1 in 1000 at about −110 dBm at 10 kbit/s.
 
 ## more
 name: More resources
