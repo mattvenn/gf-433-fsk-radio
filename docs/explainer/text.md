@@ -175,6 +175,15 @@ The ring's nodes only swing from vg to VDD, and loading them would change the fr
 
 ls drives the transmitter and the receiver's I mixer. It also clocks a fast ÷4 divider, and the digital macro divides further to f/16, f/64 and f/1024 for the output pins. The pads are only clean up to about 50 MHz, so the carrier itself can't go out on a digital pin.
 
+## rx_lsq
+name: rx_lsq
+sub: The Q local oscillator's level shifter
+cap: A copy of lsdiv's level shifter on ring node a2, laid out as its mirror image against the ring, makes the full-swing Q local oscillator.
+
+The receiver's Q local oscillator (LO) comes from ring node a2, 72° after a0. Like a0, a2 only swings from vg up to VDD, so it needs its own level shifter to make a full 0 to 3.3 V square wave for the Q LO buffer.
+
+It is a copy of lsdiv's level shifter, laid out as a mirror image of it right against the ring, so the two ring taps carry the same load and the I and Q LOs stay 72° apart: 72.9° in the whole tile. A header transistor turns it off when the receiver is off.
+
 ## cgm_ref
 name: cgm_ref
 sub: Constant-gm reference

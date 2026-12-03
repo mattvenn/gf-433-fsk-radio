@@ -341,7 +341,7 @@ def ber():
 
 # ------------------------------------------------------------------ sizes, pictures, words
 GDS_CELLS = ['vco_core', 'ring_core_v3', 'lsdiv', 'cgm_ref', 'mdac', 'tx_drv', 'dbg_tg', 'rx_lna', 'rx_bias', 'rx_lsq',
-             'rx_lobuf', 'rx_mix', 'rx_bb', 'rx_lim', 'decap_ls']
+             'rx_lsq_ls', 'rx_lsq_hdr', 'rx_lobuf', 'rx_mix', 'rx_bb', 'rx_lim', 'decap_ls']
 
 
 def sizes():

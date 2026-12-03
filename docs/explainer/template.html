@@ -585,11 +585,12 @@ const B = {
   carry: {lvl: 'vco', doc: 'docs/tx_fine_tune.md', sch: 'mdac', gds: 'mdac', color: 'dac', plot: () => figCarry()},
   fine: {lvl: 'vco', doc: 'docs/tx_fine_tune.md', rtl: 'src/tx_fine.v', color: 'dig', plot: () => figFine()},
   lsdiv: {lvl: 'vco', doc: 'docs/lsdiv_design.md', sch: 'lsdiv', gds: 'lsdiv', color: 'vco', plot: () => figLsdiv()},
+  rx_lsq: {lvl: 'vco', doc: 'docs/tile_layout.md', sch: 'rx_lsq', gds: 'rx_lsq_ls', cells: {rx_lsq_ls: 1, rx_lsq_hdr: 1}, color: 'vco', plot: () => ''},   // the Q LO's level shifter: rx_lsq_ls sits in vco_core, mirroring lsdiv; its header rx_lsq_hdr just outside
   cgm_ref: {lvl: 'vco', doc: 'docs/bias_tuning_results.md', sch: 'cgm_ref', gds: 'cgm_ref', color: 'bias', plot: () => ''},
   dbg: {lvl: 'vco', doc: 'docs/bringup.md', sch: 'dbg_tg', gds: 'dbg_tg', cells: {dbg_tg: 4}, color: 'dig', plot: () => ''},
   tx_drv: {lvl: 'tx', doc: 'docs/tx_driver.md', sch: 'tx_drv', gds: 'tx_drv', color: 'tx', plot: () => figTx()},
   rx_lna: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lna', gds: 'rx_lna', color: 'rx', power: true, plot: () => figLna()},
-  rx_lo: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lo', gds: 'rx_lsq', cells: {rx_lsq: 1, rx_lobuf: 2}, color: 'lo', plot: () => figLo()},
+  rx_lo: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lo', gds: 'rx_lobuf', cells: {rx_lobuf: 2}, color: 'lo', plot: () => figLo()},
   rx_mix: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_mix', gds: 'rx_mix', cells: {rx_mix: 2}, color: 'rx', power: true, plot: () => figMix()},
   rx_bb: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_bb', gds: 'rx_bb', cells: {rx_bb: 2}, color: 'rx', power: true, plot: () => figBB()},
   rx_lim: {lvl: 'rx', doc: 'docs/rx_design.md', sch: 'rx_lim', gds: 'rx_lim', cells: {rx_lim: 2}, color: 'rx', power: true, plot: () => figLim()},
@@ -996,7 +997,7 @@ function figDec() {
 
 // ------------------------------------------------------------------ chip pages
 /* narrow screens: the diagram's labels are too small to read or tap, so its blocks are also buttons underneath */
-const DGVB = {rx: '0 0 1120 228', vco: '0 222 1120 205', tx: '0 412 1120 165'};
+const DGVB = {rx: '0 0 1120 228', vco: '0 222 1120 255', tx: '0 462 1120 165'};
 function chipBlocks(f) {
   const ti = id => { const i = TOUR.findIndex(t => t.block === id); return i < 0 ? 99 : i; };
   if (!f) return Object.entries(HALF).map(([k, n]) => `<button type="button" class="blk ${k}" data-go="chip:${k}"><b>${n}</b><span>${T('chip:' + k, 'sub')}</span></button>`).join('');
@@ -1055,25 +1056,26 @@ const DG = {
     ['xlimi', 'rx_lim I', 'limiter', 660, 10, 110, 56, 'rx', 'rx'], ['xlimq', 'rx_lim Q', 'limiter', 660, 96, 110, 56, 'rx', 'rx'],
     ['pad:uo4', 'uo[4]', 'q_i', 820, 27, 46, 22, 'pad', 'rx'], ['pad:uo5', 'uo[5]', 'q_q', 820, 113, 46, 22, 'pad', 'rx'],
     ['mcu', 'RP2350', 'off chip: PIO', 905, 10, 150, 142, 'mcu', 'rx'],
-    ['xref', 'cgm_ref', 'reference', 20, 240, 120, 44, 'bias', 'vco'],
-    ['pad:ui40', 'ui[4:0]', 'code', 20, 304, 60, 22, 'pad', 'vco'],
-    ['xcdac', 'cfed_dac', 'coarse DAC', 180, 240, 120, 56, 'vco', 'vco'],
-    ['xmdac', 'mdac', 'medium DAC', 180, 330, 120, 56, 'dac', 'vco'],
-    ['xring', 'ring', '5 inverters', 370, 270, 120, 76, 'vco', 'vco'],
-    ['xls', 'lsdiv', 'level shift, ÷4', 550, 270, 120, 60, 'vco', 'vco'],
-    ['xdbg', 'dbg_tg', 'debug switches', 720, 250, 100, 40, 'dig', 'vco'],
-    ['pad:ua0', 'ua[0]', '', 747, 322, 46, 22, 'pad', 'vco'],
-    ['macro', 'tx_fine', '', 900, 240, 150, 300, 'dig', 'vco'],
-    ['pad:uio', 'uio[0:3]', 'SPI', 1062, 271, 54, 22, 'pad', 'vco'], ['pad:ui7', 'ui[7]', 'data', 1062, 321, 54, 22, 'pad', 'vco'],
-    ['pad:uo03', 'uo[0:3]', 'f/4 … f/1024', 1062, 381, 54, 22, 'pad', 'vco'],
-    ['xsplit', 'tx_split', 'phase splitter', 550, 455, 120, 50, 'tx', 'tx'],
-    ['xarmp', 'tx_arm', 'p arm', 360, 436, 120, 44, 'tx', 'tx'], ['xarmn', 'tx_arm', 'n arm', 360, 512, 120, 44, 'tx', 'tx'],
-    ['pad:ua3', 'ua[3]', 'out_p', 270, 447, 46, 22, 'pad', 'tx'], ['pad:ua2', 'ua[2]', 'out_n', 270, 523, 46, 22, 'pad', 'tx'],
-    ['board', 'board', 'low-pass + dipole', 110, 436, 120, 120, 'board', 'tx'],
-    ['pad:ui56', 'ui[5:6]', 'TX enables', 1062, 553, 54, 22, 'pad', 'tx'],
+    ['xref', 'cgm_ref', 'reference', 20, 290, 120, 44, 'bias', 'vco'],
+    ['pad:ui40', 'ui[4:0]', 'code', 20, 354, 60, 22, 'pad', 'vco'],
+    ['xcdac', 'cfed_dac', 'coarse DAC', 180, 290, 120, 56, 'vco', 'vco'],
+    ['xmdac', 'mdac', 'medium DAC', 180, 380, 120, 56, 'dac', 'vco'],
+    ['xring', 'ring', '5 inverters', 370, 320, 120, 76, 'vco', 'vco'],
+    ['xls', 'lsdiv', 'level shift, ÷4 on ck', 550, 320, 140, 60, 'vco', 'vco'],
+    ['xlsq', 'rx_lsq', 'Q level shifter', 370, 244, 120, 44, 'vco', 'vco'],
+    ['xdbg', 'dbg_tg', 'debug switches', 720, 300, 100, 40, 'dig', 'vco'],
+    ['pad:ua0', 'ua[0]', '', 747, 372, 46, 22, 'pad', 'vco'],
+    ['macro', 'tx_fine', '', 900, 290, 150, 300, 'dig', 'vco'],
+    ['pad:uio', 'uio[0:3]', 'SPI', 1062, 321, 54, 22, 'pad', 'vco'], ['pad:ui7', 'ui[7]', 'data', 1062, 371, 54, 22, 'pad', 'vco'],
+    ['pad:uo03', 'uo[0:3]', 'f/4 … f/1024', 1062, 431, 54, 22, 'pad', 'vco'],
+    ['xsplit', 'tx_split', 'phase splitter', 550, 505, 120, 50, 'tx', 'tx'],
+    ['xarmp', 'tx_arm', 'p arm', 360, 486, 120, 44, 'tx', 'tx'], ['xarmn', 'tx_arm', 'n arm', 360, 562, 120, 44, 'tx', 'tx'],
+    ['pad:ua3', 'ua[3]', 'out_p', 270, 497, 46, 22, 'pad', 'tx'], ['pad:ua2', 'ua[2]', 'out_n', 270, 573, 46, 22, 'pad', 'tx'],
+    ['board', 'board', 'low-pass + dipole', 110, 486, 120, 120, 'board', 'tx'],
+    ['pad:ui56', 'ui[5:6]', 'TX enables', 1062, 603, 54, 22, 'pad', 'tx'],
   ],
   // the digital macro's parts, drawn inside it so each one can be picked
-  sub: [['macro:spi', 'SPI registers', 912, 262, 126, 40], ['macro:fsk', 'ΣΔ + FSK', 912, 312, 126, 40], ['macro:div', 'dividers', 912, 372, 126, 40], ['macro:ctl', 'RX_EN · DBG_SEL', 912, 432, 126, 40]],
+  sub: [['macro:spi', 'SPI registers', 912, 312, 126, 40], ['macro:fsk', 'ΣΔ + FSK', 912, 362, 126, 40], ['macro:div', 'dividers', 912, 422, 126, 40], ['macro:ctl', 'RX_EN · DBG_SEL', 912, 482, 126, 40]],
   // [net, class, from, to, points, label]
   wires: [
     ['rx_p', 'rxin', 'pad:ua4', 'xlna', [[66, 67], [100, 67]], {name: ''}], ['rx_n', 'rxin', 'pad:ua5', 'xlna', [[66, 123], [100, 123]], {name: ''}],
@@ -1084,29 +1086,30 @@ const DG = {
     ['', 'rx', 'pad:uo4', 'mcu', [[866, 38], [905, 38]], {name: ''}], ['', 'rx', 'pad:uo5', 'mcu', [[866, 124], [905, 124]], {name: ''}],
     ['lo_i', 'lo', 'xlo', 'xmi', [[410, 182], [432, 182], [432, 81], [355, 81], [355, 66]], {pos: [436, 170, 'start']}], ['lo_q', 'lo', 'xlo', 'xmq', [[355, 172], [355, 152]]],
     ['nb', 'bias', 'xbias', 'xlna', [[170, 172], [170, 150]]],
-    ['vbnf', 'bias', 'xref', 'xcdac', [[140, 258], [180, 258]]], ['vbnf ', 'bias', 'xref', 'xmdac', [[140, 274], [155, 274], [155, 358], [180, 358]], {name: ''}],
-    ['code', 'en', 'pad:ui40', 'xcdac', [[80, 315], [168, 315], [168, 282], [180, 282]], {name: ''}],
-    ['vg', 'vco', 'xcdac', 'xring', [[300, 268], [340, 268], [340, 308], [370, 308]]], ['vg ', 'vco', 'xmdac', 'xring', [[300, 358], [340, 358], [340, 308]], {name: ''}],
-    ['a0', 'vco', 'xring', 'xls', [[490, 300], [550, 300]]],
-    ['a2 (Q tap)', 'lo', 'xring', 'xlo', [[400, 270], [400, 216]]],
-    ['ls (I)', 'lo', 'xls', 'xlo', [[580, 270], [580, 196], [410, 196]], {pos: [500, 192, 'middle']}],
-    ['ls', 'tx', 'xls', 'xsplit', [[610, 330], [610, 455]]],
-    ['ck', 'vco', 'xls', 'macro:div', [[670, 310], [880, 310], [880, 392], [912, 392]], {pos: [700, 306, 'start']}],
-    ['word + ΣΔ', 'dac', 'macro:fsk', 'xmdac', [[912, 345], [850, 345], [850, 375], [300, 375]], {pos: [520, 371, 'middle']}],
-    ['DBG_SEL', 'en', 'macro:ctl', 'xdbg', [[912, 448], [840, 448], [840, 270], [820, 270]], {pos: [844, 420, 'start']}],
-    ['', 'dig', 'xdbg', 'pad:ua0', [[770, 290], [770, 322]], {name: ''}],
-    ['RX_EN', 'en', 'macro:ctl', 'xbias', [[975, 240], [975, 226], [170, 226], [170, 208]], {pos: [600, 222, 'middle']}],
-    ['', 'dig', 'pad:uio', 'macro:spi', [[1062, 282], [1038, 282]], {name: ''}], ['SPI, data', 'mcu', 'mcu', 'pad:uio', [[1040, 152], [1040, 190], [1089, 190], [1089, 252]], {pos: [1046, 184, 'start']}], ['', 'dig', 'pad:ui7', 'macro:fsk', [[1062, 332], [1038, 332]], {name: ''}],
-    ['', 'dig', 'macro:div', 'pad:uo03', [[1038, 392], [1062, 392]], {name: ''}],
-    ['a', 'tx', 'xsplit', 'xarmp', [[550, 470], [520, 470], [520, 458], [480, 458]]], ['b', 'tx', 'xsplit', 'xarmn', [[550, 490], [520, 490], [520, 534], [480, 534]]],
-    ['out_p', 'tx', 'xarmp', 'pad:ua3', [[360, 458], [316, 458]], {name: ''}], ['out_n', 'tx', 'xarmn', 'pad:ua2', [[360, 534], [316, 534]], {name: ''}],
-    ['', 'tx', 'pad:ua3', 'board', [[270, 458], [230, 458]], {name: ''}], ['', 'tx', 'pad:ua2', 'board', [[270, 534], [230, 534]], {name: ''}],
-    ['en_p', 'en', 'pad:ui56', 'xarmp', [[1062, 564], [700, 564], [700, 427], [420, 427], [420, 436]], {pos: [560, 423, 'middle']}],
-    ['en_n', 'en', 'pad:ui56', 'xarmn', [[1062, 564], [420, 564], [420, 556]], {pos: [560, 560, 'middle']}],
+    ['vbnf', 'bias', 'xref', 'xcdac', [[140, 308], [180, 308]]], ['vbnf ', 'bias', 'xref', 'xmdac', [[140, 324], [155, 324], [155, 408], [180, 408]], {name: ''}],
+    ['code', 'en', 'pad:ui40', 'xcdac', [[80, 365], [168, 365], [168, 332], [180, 332]], {name: ''}],
+    ['vg', 'vco', 'xcdac', 'xring', [[300, 318], [340, 318], [340, 358], [370, 358]]], ['vg ', 'vco', 'xmdac', 'xring', [[300, 408], [340, 408], [340, 358]], {name: ''}],
+    ['a0', 'vco', 'xring', 'xls', [[490, 350], [550, 350]]],
+    ['a2 (Q tap)', 'lo', 'xring', 'xlsq', [[430, 320], [430, 288]], {pos: [434, 308, 'start']}],
+    ['lsq (Q)', 'lo', 'xlsq', 'xlo', [[400, 244], [400, 216]], {pos: [404, 241, 'start']}],
+    ['ls (I, full rate)', 'lo', 'xls', 'xlo', [[580, 320], [580, 196], [410, 196]], {pos: [500, 192, 'middle']}],
+    ['ls', 'tx', 'xls', 'xsplit', [[610, 380], [610, 505]]],
+    ['ck', 'vco', 'xls', 'macro:div', [[690, 360], [880, 360], [880, 442], [912, 442]], {pos: [700, 356, 'start']}],
+    ['word + ΣΔ', 'dac', 'macro:fsk', 'xmdac', [[912, 395], [850, 395], [850, 425], [300, 425]], {pos: [520, 421, 'middle']}],
+    ['DBG_SEL', 'en', 'macro:ctl', 'xdbg', [[912, 498], [840, 498], [840, 320], [820, 320]], {pos: [844, 470, 'start']}],
+    ['', 'dig', 'xdbg', 'pad:ua0', [[770, 340], [770, 372]], {name: ''}],
+    ['RX_EN', 'en', 'macro:ctl', 'xbias', [[975, 290], [975, 226], [170, 226], [170, 208]], {pos: [600, 222, 'middle']}],
+    ['', 'dig', 'pad:uio', 'macro:spi', [[1062, 332], [1038, 332]], {name: ''}], ['SPI, data', 'mcu', 'mcu', 'pad:uio', [[1040, 152], [1040, 190], [1089, 190], [1089, 302]], {pos: [1046, 184, 'start']}], ['', 'dig', 'pad:ui7', 'macro:fsk', [[1062, 382], [1038, 382]], {name: ''}],
+    ['', 'dig', 'macro:div', 'pad:uo03', [[1038, 442], [1062, 442]], {name: ''}],
+    ['a', 'tx', 'xsplit', 'xarmp', [[550, 520], [520, 520], [520, 508], [480, 508]]], ['b', 'tx', 'xsplit', 'xarmn', [[550, 540], [520, 540], [520, 584], [480, 584]]],
+    ['out_p', 'tx', 'xarmp', 'pad:ua3', [[360, 508], [316, 508]], {name: ''}], ['out_n', 'tx', 'xarmn', 'pad:ua2', [[360, 584], [316, 584]], {name: ''}],
+    ['', 'tx', 'pad:ua3', 'board', [[270, 508], [230, 508]], {name: ''}], ['', 'tx', 'pad:ua2', 'board', [[270, 584], [230, 584]], {name: ''}],
+    ['en_p', 'en', 'pad:ui56', 'xarmp', [[1062, 614], [700, 614], [700, 477], [420, 477], [420, 486]], {pos: [560, 473, 'middle']}],
+    ['en_n', 'en', 'pad:ui56', 'xarmn', [[1062, 614], [420, 614], [420, 606]], {pos: [560, 610, 'middle']}],
   ],
 };
 // explainer block <-> diagram boxes
-const B2DG = {rx_lna: ['xlna'], rx_bias: ['xbias'], rx_mix: ['xmi', 'xmq'], rx_lo: ['xlo'], rx_bb: ['xbbi', 'xbbq'], rx_lim: ['xlimi', 'xlimq'], rx_dec: ['mcu'],
+const B2DG = {rx_lna: ['xlna'], rx_bias: ['xbias'], rx_mix: ['xmi', 'xmq'], rx_lo: ['xlo'], rx_lsq: ['xlsq'], rx_bb: ['xbbi', 'xbbq'], rx_lim: ['xlimi', 'xlimq'], rx_dec: ['mcu'],
   cgm_ref: ['xref'], cdac: ['xcdac'], mdac: ['xmdac'], carry: [], ring: ['xring'], lsdiv: ['xls', 'macro:div'], dbg: ['xdbg', 'macro:ctl'], fine: ['macro:spi', 'macro:fsk'],
   tx_drv: ['xsplit', 'xarmp', 'xarmn'], tune: [], fsk: [], iq: [], mix: [], mixer: [], more: []};
 const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
@@ -1117,11 +1120,11 @@ function dgSVG(opts = {}) {
   const netOn = w => !hl || hl.has(w[2]) || hl.has(w[3]);
   const padOn = id => !hl || hl.has(id);
   const DIM = .2, o = [];
-  o.push(`<svg class="dg ${opts.cls || ''}" viewBox="${opts.vb || '0 0 1120 576'}" role="img" aria-label="Functional diagram: receiver on top, oscillator in the middle, transmitter below, the digital macro on the right">`);
+  o.push(`<svg class="dg ${opts.cls || ''}" viewBox="${opts.vb || '0 0 1120 626'}" role="img" aria-label="Functional diagram: receiver on top, oscillator in the middle, transmitter below, the digital macro on the right">`);
   o.push(`<defs>${Object.entries(DGC).map(([k, c]) => `<marker id="dga-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join('')}</defs>`);
-  o.push(`<line x1="8" y1="232" x2="890" y2="232" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="418" x2="890" y2="418" stroke="#382c5a" stroke-dasharray="4 4"/>`);
+  o.push(`<line x1="8" y1="232" x2="890" y2="232" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="468" x2="890" y2="468" stroke="#382c5a" stroke-dasharray="4 4"/>`);
   const lab = (h, y, c) => `<text x="12" y="${y}" font-size="12" font-weight="700" fill="${c}" letter-spacing="1" opacity="${!hl || DGHALF[h].some(on) ? 1 : DIM}">${HALF[h].toUpperCase()}</text>`;
-  o.push(lab('rx', 222, DGC.rx), lab('vco', 410, DGC.vco), lab('tx', 572, DGC.tx));
+  o.push(lab('rx', 222, DGC.rx), lab('vco', 460, DGC.vco), lab('tx', 622, DGC.tx));
   for (const w of DG.wires) {
     const [n, cls, , , pts, opt = {}] = w, col = DGC[cls], lit = netOn(w), P = pts.map(p => p.join(',')).join(' ');
     o.push(`<polyline points="${P}" fill="none" stroke="${col}" stroke-width="${hl && lit ? 2.6 : 1.6}" ${cls === 'en' ? 'stroke-dasharray="5 3"' : ''} marker-end="url(#dga-${cls})" opacity="${lit ? 1 : DIM}"/>`);
@@ -1159,8 +1162,8 @@ function dgSVG(opts = {}) {
   }
   // the ring's five inverters, inside its box
   const ringOn = on('xring') ? 1 : DIM;
-  for (let i = 0; i < 5; i++) { const x0 = 380 + i * 21; o.push(`<path d="M${x0} 318 L${x0} 336 L${x0 + 14} 327 Z" fill="#090612" stroke="${DGC.vco}" stroke-width="1.2" opacity="${ringOn}" pointer-events="none"/>`); }
-  o.push(`<path d="M394 327 H401 M415 327 H422 M436 327 H443 M457 327 H464 M478 327 H484 V341 H376 V327 H380" fill="none" stroke="${DGC.vco}" stroke-width="1" opacity="${ringOn}" pointer-events="none"/>`);
+  for (let i = 0; i < 5; i++) { const x0 = 380 + i * 21; o.push(`<path d="M${x0} 368 L${x0} 386 L${x0 + 14} 377 Z" fill="#090612" stroke="${DGC.vco}" stroke-width="1.2" opacity="${ringOn}" pointer-events="none"/>`); }
+  o.push(`<path d="M394 377 H401 M415 377 H422 M436 377 H443 M457 377 H464 M478 377 H484 V391 H376 V377 H380" fill="none" stroke="${DGC.vco}" stroke-width="1" opacity="${ringOn}" pointer-events="none"/>`);
   return o.join('') + '</svg>';
 }
 
@@ -1174,7 +1177,7 @@ const FP = {
     ['xlna', 'rx_lna', 76.5, 3, 152.04, 101.06, 'rx'], ['xbias', 'rx_bias', 398, 3, 422.82, 87.19, 'bias'],
     ['xmi', 'mix I', 159.53, 91.06, 187.67, 135.42, 'rx'], ['xmq', 'mix Q', 23.69, 106.13, 51.83, 150.49, 'rx'],
     ['xlo', 'LO I', 190.17, 81.44, 209.71, 145.04, 'lo'], ['xlo', 'LO Q', 54.34, 96.98, 73.88, 160.58, 'lo'],
-    ['xlo', 'Q level shift', 272.01, 167.81, 312.5, 204.21, 'lo'], ['xlo', 'lsq hdr', 216.45, 141.53, 256.94, 161.95, 'lo'],
+    ['xlsq', 'Q level shift', 272.01, 167.81, 312.5, 204.21, 'vco'], ['xlsq', 'lsq hdr', 216.45, 141.53, 256.94, 161.95, 'vco'],
     ['xbbi', 'rx_bb I', 138.5, 164.5, 269.16, 308.69, 'rx'], ['xbbq', 'rx_bb Q', 4.05, 163.09, 134.71, 307.28, 'rx'],
     ['xlimi', 'rx_lim I', 276.27, 3, 392.01, 62.98, 'rx'], ['xlimq', 'rx_lim Q', 276.27, 68.5, 392.01, 128.48, 'rx'],
     ['xref', 'cgm_ref', 426, 3.5, 664.75, 72.7, 'bias'],
@@ -1197,7 +1200,7 @@ const FP = {
   // [net, colour group, from id, to id, [x, y] from, [x, y] to, bend]: which blocks connect, not the wires' real paths
   nets: [
     ['ri', 'rx', 'xlna', 'xmi', [152, 96], [159.5, 104], 0], ['rq', 'rx', 'xlna', 'xmq', [92, 101], [51.8, 122], 0.3],
-    ['ls (I LO)', 'lo', 'xls', 'xlo', [272, 145], [209.7, 125], -0.2], ['lsq (Q LO)', 'lo', 'xlo', 'xlo', [272, 188], [73.9, 152], 0.12],
+    ['ls (I LO)', 'lo', 'xls', 'xlo', [272, 145], [209.7, 125], -0.2], ['lsq (Q LO)', 'lo', 'xlsq', 'xlo', [272, 188], [73.9, 152], 0.12],
     ['bi', 'rx', 'xmi', 'xbbi', [173, 135.4], [185, 164.5], 0], ['bq', 'rx', 'xmq', 'xbbq', [37, 150.5], [40, 163.1], 0],
     ['oi', 'rx', 'xbbi', 'xlimi', [269.2, 180], [300, 63], -0.2], ['oq', 'rx', 'xbbq', 'xlimq', [134.7, 200], [276.3, 110], 0.15],
     ['q_i', 'rx', 'xlimi', 'pad:uo4', [392, 40], [153.2, 325.36], 0.25], ['q_q', 'rx', 'xlimq', 'pad:uo5', [392, 110], [145.9, 325.36], 0.2],
