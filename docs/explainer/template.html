@@ -33,7 +33,7 @@ body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
 a{color:var(--sig)}
 button{font:inherit; color:inherit}
 :focus-visible{outline:3px solid var(--sig); outline-offset:2px}
-header{position:relative; display:grid; grid-template-columns:auto minmax(17rem,1fr); align-items:center; gap:.75rem 1.5rem; padding:.35rem 1.25rem; border-bottom:0; background:linear-gradient(90deg, rgba(12,8,24,.55) 0%, rgba(12,8,24,.8) 22%, rgba(12,8,24,.88) 100%), var(--brandimg, none) center 40%/cover, var(--panel)}
+header{position:relative; display:grid; grid-template-columns:auto minmax(17rem,1fr) minmax(0,20rem) auto;   /* 22rem: the longest breadcrumb, Link › Chip › bit slicer (digital) */ align-items:center; gap:.75rem 1.5rem; padding:.35rem 1.25rem; border-bottom:0; background:linear-gradient(90deg, rgba(12,8,24,.55) 0%, rgba(12,8,24,.8) 22%, rgba(12,8,24,.88) 100%), var(--brandimg, none) center 40%/cover, var(--panel)}
 header::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--z2a-cyan), var(--z2a-purple) 50%, var(--z2a-magenta))}
 .brand{display:flex; align-items:center; gap:.6rem; min-width:0; color:var(--text); text-decoration:none}
 .brand a{color:inherit; text-decoration:none; display:flex} .brand a:hover b{text-decoration:underline}   /* logo and "Zero to ASIC" go to the course, the title to the first page */
@@ -50,6 +50,7 @@ nav.crumbs .sep{color:var(--faint)}
 .dist{display:flex; align-items:center; gap:.75rem; min-width:0; overflow:hidden}   /* shrinks rather than spilling over the step buttons */
 .dist.off{opacity:.35} .dist.off input{cursor:not-allowed}
 .dist label{color:var(--muted); font-size:.95rem; white-space:nowrap; flex:none}
+@media (max-width:1250px) and (min-width:1001px){ .dist label{display:none} }   /* narrow windows: the readout says dBm, the breadcrumb keeps its room */
 .dist input{flex:1 1 auto; min-width:5rem; width:auto; accent-color:var(--sig)}
 .dist output{font-family:var(--mono); font-size:1.05rem; flex:none; width:9ch}
 .navbtns{display:flex; gap:.4rem; align-items:center}
@@ -193,12 +194,9 @@ svg.strip{max-width:100%; height:auto; display:block}
 .help h2{margin:0 0 .5rem}
 .help kbd{font-family:var(--mono); background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:0 .35rem}
 .help ul{padding-left:1.1rem; margin:.5rem 0}
-/* desktop: the slider and the step buttons sit in a bar at the foot of the page, as on phones */
-.ctl{position:relative; display:flex; align-items:center; gap:2rem; padding:.45rem 1.25rem; background:rgba(12,8,24,.96); border-top:1px solid var(--line)}
-.ctl::before{content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:linear-gradient(90deg, var(--z2a-cyan), var(--z2a-purple) 50%, var(--z2a-magenta))}
-.ctl .dist{flex:1 1 auto; max-width:36rem} .ctl .navbtns{margin-left:auto}
-.navbtns button#prev, .navbtns button#next{min-height:42px; padding:0 1rem; font-size:1.05rem; font-weight:600}
-.navbtns button#next{background:var(--sig); color:#05181c; border-color:var(--sig)} .navbtns button#next:hover{filter:brightness(1.1)}
+.ctl{display:contents}   /* desktop: the slider and the step buttons are header columns */
+.navbtns button#prev, .navbtns button#next{padding:0 .8rem; font-weight:600}
+.navbtns button#next{background:var(--sig); color:#05181c; border-color:var(--sig)} .navbtns button#next:hover{filter:brightness(1.1)}   /* the way on: highlighted like the primary links */
 .chipblks{display:flex; flex-wrap:wrap; gap:.4rem}
 /* phones and tablets: the header is the brand and the breadcrumb; the slider and the step buttons sit in a bar at the foot of the screen,
    so the slider stays in reach while the plot it changes is on screen */
@@ -213,7 +211,7 @@ svg.strip{max-width:100%; height:auto; display:block}
   .dist input::-webkit-slider-thumb{-webkit-appearance:none; width:28px; height:28px; margin-top:-11px; border-radius:50%; background:var(--sig); border:2px solid #05181c}
   .dist input::-moz-range-track{height:6px; border-radius:3px; background:var(--line)}
   .dist input::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:var(--sig); border:2px solid #05181c}
-  .navbtns{justify-content:space-between} .navbtns button{min-width:3.5rem; min-height:44px; font-size:1.1rem} .navbtns .bt{display:none} .ctl .navbtns{margin-left:0} .ctl .dist{max-width:none}
+  .navbtns{justify-content:space-between} .navbtns button{min-width:3.5rem; min-height:44px; font-size:1.1rem} .navbtns .bt{display:none}
   body{padding-bottom:var(--ctlh, 6rem)}
 }
 @media (hover:none){ #helpbtn{display:none} }   /* the keyboard shortcuts: nothing to press on a touch screen */
@@ -280,8 +278,6 @@ table.regs{border-collapse:collapse; font-size:.85rem; width:100%} table.regs th
 <header>
   <div class="brand"><a href="https://www.zerotoasiccourse.com" title="Zero to ASIC Course" aria-label="Zero to ASIC Course"><svg viewBox="0 0 3401.5 3401.6" aria-hidden="true"><g fill="currentColor" transform="matrix(1.3333333,0,0,-1.3333333,1322.7806,2078.743)"><g transform="matrix(5,0,0,5,-1133.86,-1133.8572)"><path transform="translate(338.1049,200.4037)" d="m 0,0 66.389,-22.676 -214.282,-56.036 15.083,29.348 h -110.97 l 131.522,261.79 H -274.566 C -296.924,174.5 -309.75,130.285 -309.75,83.061 c 0,-111.623 71.706,-206.523 171.573,-241.105 l 36.387,72.291 73.68,29.884 -57.325,-114.332 c 10.101,-1.237 20.385,-1.857 30.803,-1.857 61.288,0 117.509,21.622 161.506,57.626 L 57.358,113.964 Z"/><path transform="translate(283.4731,538.5829)" d="M 0,0 C -66.422,0 -126.907,-25.385 -172.292,-66.974 H 35.485 l -131.84,-261.941 h 47.291 l 11.221,22.308 42.174,-14.398 127.86,254.031 73.127,-339.567 c 31.288,42.342 49.784,94.716 49.784,151.423 C 255.102,-114.231 140.887,0 0,0"/></g></g></svg></a><span><a href="https://www.zerotoasiccourse.com" title="Zero to ASIC Course"><small>Zero to ASIC Course</small></a><a id="home" href="#step=0" title="Back to the first page"><b>433 MHz FSK radio</b></a></span></div>
   <nav class="crumbs" aria-label="Level" id="crumbs"></nav>
-</header>
-<main id="main"><div class="loading">Loading simulation data…</div></main>
   <div class="ctl" id="ctl">
   <div class="dist">
     <label for="dist">Received power</label>
@@ -295,6 +291,8 @@ table.regs{border-collapse:collapse; font-size:.85rem; width:100%} table.regs th
     <button type="button" id="helpbtn" aria-label="Keyboard shortcuts">?</button>
   </div>
   </div>
+</header>
+<main id="main"><div class="loading">Loading simulation data…</div></main>
 <div class="capbar" id="capbar" hidden></div>
 <footer>
   <button type="button" id="fbbtn" hidden aria-pressed="false" title="Feedback mode: click anything on the page to leave a note (f)">Feedback</button>
