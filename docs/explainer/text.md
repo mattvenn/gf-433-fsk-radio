@@ -60,7 +60,7 @@ short: Mixing
 sub: From 433.92 MHz to ±100 kHz
 cap: In the receiver, the two tones either side of 433.92 MHz come out of the mixers at ±100 kHz, slow enough to filter and amplify.
 
-This is the same idea in the receiver. With the LO at 433.92 MHz, a tone 100 kHz above it comes out of the mixer at 100 kHz. Everything moves down by 433.92 MHz and keeps its shape.
+The mixer shifts everything near 433.92 MHz down by the LO frequency. The tone 100 kHz above the LO comes out at +100 kHz, the tone 100 kHz below comes out at −100 kHz, and the noise around them moves down too.
 
 The top plot is the signal at the antenna: two tones, 100 kHz either side of the carrier, sitting on the receiver's noise floor. The lower plot is the output of the [[rx_mix|I and Q mixers]], the same two tones now at ±100 kHz. The shaded band is what the [[rx_bb|baseband filters]] keep, 8.5 to 143 kHz.
 
