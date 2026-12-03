@@ -86,7 +86,7 @@ short: Tuning
 sub: Coarse code, medium DAC and sigma-delta, steered by the RP2350
 cap: The ring could run anywhere from 200 to 750 MHz. The RP2350 counts a divided-down copy and adjusts a DAC until it sits on 433.92 MHz.
 
-A ring oscillator's frequency depends on the process, the temperature and the supply voltage, so it has to be tuned on every chip. It matters much more here than in my on-off keying radio, because the receiver mixes with the ring. In the receiver model, being 50 kHz off costs less than 2 dB of sensitivity, but 100 kHz off costs about 7 dB.
+A ring oscillator's frequency depends on the process, the temperature and the supply voltage, so it has to be tuned on every chip. It matters much more here than in my [on-off keying radio](https://zerotoasiccourse.com/radio/), because the receiver mixes with the ring. In the receiver model, being 50 kHz off costs less than 2 dB of sensitivity, but 100 kHz off costs about 7 dB.
 
 Three controls set the current through the [[ring|ring]]:
 
