@@ -12,7 +12,7 @@ Re-make the clips with `node docs/social/rec.js all` while the explainer is serv
 ```
 My second radio chip: an FSK transceiver at 433.92 MHz on four Tiny Tapeout tiles, GlobalFoundries 180 nm.
 
-No crystal and no inductor - a ring of 5 inverters makes the carrier.
+No inductor - a ring of 5 inverters makes the carrier, and the RP2350 keeps it on frequency.
 
 There's an interactive explainer that shows how it works. A thread 👇
 ```
