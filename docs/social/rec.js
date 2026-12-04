@@ -28,6 +28,7 @@ const CLIPS = {
     ['no crystal', 'no inductor', '5 inverters make the carrier', 'transmit and receive'].map(t => '<span style="border:1px solid #382c5a; background:#1e1636; border-radius:999px; padding:5px 12px">' + t + '</span>').join('') + '</div>'`},
   fsk: {step: 1, title: 'Sending bits as two frequencies', sub: 'A <b>1</b> is 433.92 MHz + 100 kHz, a <b>0</b> is 433.92 MHz − 100 kHz',
     // flip four bits one by one, then flip them back, so the loop ends where it started
+    fix: `document.querySelectorAll('.fig .ft *').forEach(e => { if (!e.children.length) { e.textContent = e.textContent.replace('. Click the bits to flip them', ''); if (e.textContent.trim() === 'illustration') e.style.display = 'none'; } })`,
     at: Object.fromEntries([1, 3, 4, 6, 1, 3, 4, 6].map((b, k) => [8 + k * 18, `document.querySelector('[data-fbit="${b}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`]))},
   mixer: {step: 2, title: 'How a mixer works', sub: () => S.mxBelow ? 'Signal <b>below</b> the local oscillator (a 0): <b>I leads</b>' : 'Signal <b>above</b> the local oscillator (a 1): <b>Q leads</b>',
     hide: ['.fplots > .segrow > span', '.fplots p'], at: {0: `S.mxTab='time'; S.mxBelow=0; render()`, 75: `S.mxBelow=1; render()`}},
@@ -39,7 +40,8 @@ const CLIPS = {
     setup: true, each: f => { const e = v => v * v * (3 - 2 * v), u = f < 30 ? 0 : f < 65 ? e((f - 30) / 35) : f < 110 ? 1 : f < 145 ? 1 - e((f - 110) / 35) : 0; return `morph(${u})`; }},
   mdac: {step: 10, title: 'Finer than one DAC step', sub: 'A sigma-delta modulator adds an extra step on some clocks: the ring averages it',
     each: f => `{const s=document.getElementById('sdfrac'); s.value=${Math.round(128 - 120 * Math.cos(2 * Math.PI * f / N))}; s.dispatchEvent(new Event('input',{bubbles:true}))}`},
-  carry: {step: 11, title: 'Why not plain binary?', sub: 'Random mismatch at the major carry, 511 → 512: some chips step <b>backwards</b>',
+  carry: {step: 11, fix: f => { const a = f >= 30 ? Math.max(0, 1 - (f % 30) / 9) : 0;   // the New Mismatch button flashes as it is pressed
+      return `{const b=document.querySelector('[data-dacnew]'); b.style.background='rgba(92,200,218,${a.toFixed(3)})'; b.style.color='${a > .5 ? '#0c0818' : ''}'; b.style.boxShadow='0 0 ${Math.round(18 * a)}px rgba(92,200,218,${(.8 * a).toFixed(3)})'}`; }, title: 'Why not plain binary?', sub: 'Random mismatch at the major carry, 511 → 512: some chips step <b>backwards</b>',
     at: {0: `S.dacArch='bin'; S.dacSeed=0; S.carryZoom=false; render()`, 30: `document.querySelector('[data-dacnew]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`, 60: `document.querySelector('[data-dacnew]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`, 90: `document.querySelector('[data-dacnew]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`, 120: `document.querySelector('[data-dacnew]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`}},
   decoder: {step: 22, title: 'Decoding the bits', sub: 'The RP2350 counts quadrant steps: the sign of each 20 µs count is the bit',
     hide: ['.fplots > .fig:nth-of-type(4)'], css: '#decro{grid-template-columns:repeat(4,1fr) !important} #decro .ro{padding:.5rem .55rem}', at: {0: `anim.reset()`}, speed: 3.3},
@@ -53,6 +55,7 @@ async function record(name, test) {
   await p.goto(`http://localhost:8123/explainer.html#step=${c.step}`); await p.reload();
   await p.waitForLoadState('networkidle'); await p.waitForTimeout(1500);
   await p.addStyleTag({content: CSS + (c.css || '') + (c.hide || []).map(s => `${s}{display:none !important}`).join('\n')});
+  await p.evaluate('render()');   // lay the plots out again at the clip's width (they were sized with the text column showing)
   if (c.pre) await p.evaluate(c.pre);
   if (c.setup) { await p.addScriptTag({path: path.join(__dirname, 'morph.js')}); await p.evaluate('morphSetup()'); }
   await p.evaluate(() => { const t = document.createElement('div'); t.id = 'clipT'; document.body.prepend(t);
@@ -74,6 +77,7 @@ async function record(name, test) {
   for (let f = 0; f < N; f++) {
     if (c.at && c.at[f]) await p.evaluate(c.at[f]);
     if (c.each) await p.evaluate(c.each(f));
+    if (c.fix) await p.evaluate(typeof c.fix === 'function' ? c.fix(f) : c.fix);
     const sub = typeof c.sub === 'function' ? await p.evaluate(`(${c.sub.toString().replace('eval(lvl)', lvl)})()`) : c.sub;
     await p.evaluate(([t, s]) => { document.getElementById('clipT').innerHTML = `<h1>${t}</h1><p>${s}</p>`; }, [c.title, sub]);
     await p.clock.runFor(1000 / FPS * (c.speed || 1));
