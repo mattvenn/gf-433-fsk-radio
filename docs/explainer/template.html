@@ -1464,14 +1464,72 @@ function decFrame(r, d, t) {
   const w0 = Math.round(at(d.cnt, off + Math.max(0, k) * bw)), so = c - w0, bit = v => (r.sign * v > 0 ? 1 : 0);
   const col = b => b ? 'var(--tx)' : 'var(--sig)';
   $('dccnt').textContent = c;
-  if (k < 0) { $('dcwl').textContent = 'this bit so far'; $('dcwin').textContent = '–'; $('dcdl').textContent = 'decision'; $('dcdec').textContent = 'waiting for the filters'; $('dcdec').style.color = ''; }
-  else if (k === 0) { $('dcwl').textContent = 'preamble so far'; $('dcwin').textContent = sg(so); $('dcdl').textContent = 'preamble (a 1)'; $('dcdec').textContent = so ? `counting ${so > 0 ? 'up' : 'down'}: ${so > 0 ? 'up' : 'down'} = 1` : '–'; $('dcdec').style.color = ''; }
+  if (k < 0) { $('dcwl').textContent = 'this bit so far'; $('dcwin').textContent = '–'; $('dcdl').textContent = 'decision'; $('dcdec').textContent = '–'; $('dcdec').style.color = ''; }
+  else if (k === 0) { $('dcwl').textContent = 'preamble so far'; $('dcwin').textContent = sg(so); $('dcdl').textContent = 'preamble (a 1)'; $('dcdec').textContent = so ? `${so > 0 ? 'up' : 'down'} = 1` : '–'; $('dcdec').style.color = ''; }
   else if (k <= r.counts.length) { $('dcwl').textContent = `bit ${k} so far`; $('dcwin').textContent = sg(so); $('dcdl').textContent = `bit ${k} decision`; const b = bit(so); $('dcdec').textContent = so ? b : '–'; $('dcdec').style.color = so ? col(b) : ''; }
   document.querySelectorAll('.bcnt, .bdec').forEach(g => {
     const i = +g.dataset.i, ws = off + (i + 1) * bw, we = ws + bw, cnt = g.classList.contains('bcnt');
     if (cnt) { const tx = g.querySelector('text'); tx.textContent = t < ws ? '' : t < we ? sg(c - Math.round(at(d.cnt, ws))) : sg(r.counts[i]); }
     g.style.opacity = cnt ? (t < ws ? .3 : 1) : (t < we ? .15 : 1);
   });
+}
+
+/* switching the chip page between the functional diagram and the floorplan: each block slides from where it is drawn in one
+   to where it is in the other (about 1 s), while the two real diagrams fade out and in at the ends. The morph is drawn in the
+   page's pixels, from each diagram's own transform, so it lines up however each one is scaled or cropped. */
+function chipMorph(to) {
+  const from = S.chipView || 'fn', wrap0 = document.querySelector('.dgwrap'), old = wrap0 && wrap0.querySelector('svg.dg');
+  if (to === from) return;
+  const m0 = old && old.getScreenCTM(), r0 = wrap0 && wrap0.getBoundingClientRect(), b0 = old && old.getBoundingClientRect();
+  S.chipView = to; render();
+  if (!old || !m0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = document.querySelector('.dgwrap'), tgt = wrap && wrap.querySelector('svg.dg'), m1 = tgt && tgt.getScreenCTM();
+  if (!m1) return;
+  const r1 = wrap.getBoundingClientRect(), Y = y => FPH - y;
+  // [rect, label x, label y, label size] in each diagram's own units
+  const dgr = ([, n, , x, y, w, h]) => ({x, y, w, h, n, lx: x + 8, ly: y + 16, fs: 13});
+  const fpr = ([, n, x0, y0, x1, y1]) => { const w = x1 - x0, h = y1 - y0, fs = Math.max(5, Math.min(11, w / Math.max(4, n.length) * 1.5, h * .4)); return {x: x0, y: Y(y1), w, h, n, lx: x0 + 2.5, ly: Y(y1) + fs + 1.5, fs}; };
+  const items = [];
+  for (const d of DG.blocks) {
+    const [id, , , , , , , g] = d, a = dgr(d), col = g === 'pad' ? '#f1edf8' : DGC[g];
+    if (id.startsWith('pad:')) { const p = FP.pads.find(q => q[0] === id); items.push({a, b: p ? {x: p[2], y: p[4] ? -3 : FPH + 1, w: p[3] - p[2], h: 2, n: ''} : null, col, pad: true}); continue; }
+    const tg = FP.blocks.filter(b => b[0] === (id === 'xarmp' || id === 'xarmn' ? 'xsplit' : id));
+    if (!tg.length) items.push({a, b: null, col});
+    else tg.forEach((t, k) => items.push({a: k ? {...a, n: ''} : a, b: id === 'xarmp' || id === 'xarmn' ? {...fpr(t), n: ''} : fpr(t), col}));
+  }
+  // map a rect from diagram units to pixels in the new wrap
+  const px = (m, r) => (x, y) => [m.a * x + m.e - r1.left, m.d * y + m.f - r1.top];
+  const P0 = px(m0, r0), P1 = px(m1, r1), sc0 = m0.a, sc1 = m1.a;
+  const fnFirst = from === 'fn', mapA = fnFirst ? P0 : P1, mapB = fnFirst ? P1 : P0, sA = fnFirst ? sc0 : sc1, sB = fnFirst ? sc1 : sc0;
+  const W = r1.width, H = Math.max(r1.height, b0.bottom - r0.top);
+  wrap.style.position = 'relative'; wrap.style.minHeight = H + 'px';
+  const ghost = old.cloneNode(true); ghost.removeAttribute('class'); ghost.classList.add('dg');
+  Object.assign(ghost.style, {position: 'absolute', left: (b0.left - r1.left) + 'px', top: (b0.top - r1.top) + 'px', width: b0.width + 'px', height: b0.height + 'px', pointerEvents: 'none'});
+  const ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ov.setAttribute('viewBox', `0 0 ${W} ${H}`); Object.assign(ov.style, {position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', pointerEvents: 'none', overflow: 'visible'});
+  wrap.append(ghost, ov); tgt.style.opacity = 0;
+  const t0 = performance.now(), T = 1000, ease = v => v * v * (3 - 2 * v), Lr = (p, q, u) => p + (q - p) * u;
+  const step = now => {
+    if (!ov.isConnected) return;   // the page was rebuilt meanwhile
+    const v = Math.min(1, (now - t0) / T), u = ease(v), k = fnFirst ? u : 1 - u;   // k: 0 functional, 1 floorplan
+    ghost.style.opacity = Math.max(0, 1 - v / .15); tgt.style.opacity = Math.max(0, (v - .8) / .2);
+    ov.style.opacity = Math.min(1, v / .12, (1 - v) / .15);   // the moving blocks take over from one diagram and hand over to the other
+    const o = [];
+    for (const it of items) {
+      const A = it.a, B = it.b || it.a, [ax, ay] = mapA(A.x, A.y), [bx, by] = mapB(B.x, B.y);
+      const aw = A.w * sA, ah = A.h * sA, bw = B.w * sB, bh = B.h * sB, x = Lr(ax, bx, k), y = Lr(ay, by, k), w = Lr(aw, bw, k), h = Lr(ah, bh, k);
+      const op = it.pad ? (fnFirst ? 1 - Math.min(1, v * 3) : Math.max(0, v * 3 - 2)) : it.b ? 1 : 1 - k;   // the pins fade rather than fly
+      o.push(`<g opacity="${op.toFixed(3)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Lr(6 * sA, 1, k)}" fill="${it.col}" fill-opacity="${it.pad ? .5 : Lr(.12, .2, k)}" stroke="${it.col}" stroke-width="1.5"/>`);
+      const lab = (L, map, s, a) => { if (!L.n || a <= .01) return; const [lx, ly] = map(L.lx, L.ly), [tx, ty] = map(L.x, L.y);
+        o.push(`<text x="${x + (lx - tx)}" y="${y + (ly - ty)}" font-size="${L.fs * s}" font-weight="600" fill="#f1edf8" opacity="${a.toFixed(3)}" paint-order="stroke" stroke="#090612" stroke-width="${L.fs * s / 5}">${L.n}</text>`); };
+      if (!it.pad) { lab(A, mapA, sA, 1 - k * 2); if (it.b) lab(B, mapB, sB, k * 2 - 1); }
+      o.push('</g>');
+    }
+    ov.innerHTML = o.join('');
+    if (v < 1) requestAnimationFrame(step);
+    else { ghost.remove(); ov.remove(); tgt.style.opacity = ''; wrap.style.minHeight = ''; wrap.style.position = ''; }
+  };
+  requestAnimationFrame(step);
 }
 
 // ------------------------------------------------------------------ events
@@ -1481,7 +1539,7 @@ document.addEventListener('click', e => {
   const mt = e.target.closest('[data-mxtab]');
   if (mt) { S.mxTab = mt.dataset.mxtab; render(); return; }
   const cv = e.target.closest('[data-chipview]');
-  if (cv) { S.chipView = cv.dataset.chipview; render(); return; }
+  if (cv) { chipMorph(cv.dataset.chipview); return; }
   const mb = e.target.closest('[data-mxbelow]');
   if (mb) { S.mxBelow = +mb.dataset.mxbelow; render(); return; }
   if (e.target.closest('[data-carryzoom]')) { S.carryZoom = !S.carryZoom; render(); return; }
