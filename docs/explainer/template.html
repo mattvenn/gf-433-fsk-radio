@@ -973,18 +973,19 @@ function bitRows(r, data, dec1) {
   ['sent', 'count', 'decided'].forEach((n, k) => g += `<text x="${L - 6}" y="${k * (rh + gap) + rh * .68}" fill="#b4a9cf" font-size="${F * .85}" text-anchor="end">${n}</text>`);
   const cell = (i, k, txt, fill, col, stroke) => { const x0 = sx((i + 1) * bw) + 1, x1 = sx((i + 2) * bw) - 1, y = k * (rh + gap);
     return `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="${rh}" rx="4" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="2"` : ''}/><text x="${(x0 + x1) / 2}" y="${y + rh * .68}" fill="${col}" font-size="${F}" font-family="var(--mono)" text-anchor="middle">${txt}</text>`; };
-  data.forEach((b, i) => {
+  data.forEach((b, i) => {   // the count and decided cells carry data-i, so the animation can fill them in as the cursor passes
     const v = r.counts[i], ok = dec1[i] === b;
     g += cell(i, 0, b, b ? '#f0954a33' : '#5cc8da22', b ? 'var(--tx)' : 'var(--sig)');
-    g += cell(i, 1, (v > 0 ? '+' : '') + v, '#1e1636', '#f1edf8');
-    g += cell(i, 2, dec1[i], dec1[i] ? '#f0954a33' : '#5cc8da22', ok ? (dec1[i] ? 'var(--tx)' : 'var(--sig)') : 'var(--bad)', ok ? '' : 'var(--bad)');
+    g += `<g class="bcnt" data-i="${i}">` + cell(i, 1, (v > 0 ? '+' : '') + v, '#1e1636', '#f1edf8') + '</g>';
+    g += `<g class="bdec" data-i="${i}">` + cell(i, 2, dec1[i], dec1[i] ? '#f0954a33' : '#5cc8da22', ok ? (dec1[i] ? 'var(--tx)' : 'var(--sig)') : 'var(--bad)', ok ? '' : 'var(--bad)') + '</g>';
   });
   return g + '</svg>';
 }
 function figDec() {
   if (!D.rx || !D.rx.length) return NODATA('receiver');
   const r = rxr(), d = decRun(r), data = r.bits.slice(1), dec1 = r.counts.map(c => (r.sign * c > 0 ? 1 : 0));
-  let h = `<div class="readouts">${ro('bit errors', `${r.errors} of ${data.length}`, r.errors ? 'bad' : 'good')}${ro('preamble (first bit, a 1)', `counted ${r.sign > 0 ? 'up' : 'down'}: ${r.sign > 0 ? 'up' : 'down'} = 1`)}</div>`;
+  // live readouts: the animation (anim.frame) follows the time cursor through the counter's windows
+  let h = `<div class="readouts" id="decro">${ro('counter now', '<span id="dccnt">0</span>')}${ro('<span id="dcwl">this bit so far</span>', '<span id="dcwin">–</span>')}${ro('<span id="dcdl">decision</span>', '<span id="dcdec">–</span>')}${ro('bit errors', `${r.errors} of ${data.length}`, r.errors ? 'bad' : 'good')}</div>`;
   h += fig('the RP2350\'s quadrant counter', plot({series: [{d: d.cnt, color: 'var(--mcu)', w: 2}], xl: 'time (µs)', yl: 'count', h: 180, bands: bitBands(r).map(b => ({x0: b.x0 + (r.delay_us || 0), x1: b.x1 + (r.delay_us || 0), color: b.color})), vl: tcur(), xlim: [0, r.t1]}), lvlName(r));
   h += fig('each bit: what was sent, the count in its 20 µs, what the decoder decided', bitRows(r, data, dec1), 'rx_chain.fsk_analyse');
   if (D.ber) {
@@ -1433,6 +1434,7 @@ const anim = {
       const P = PLOTS[el.dataset.plot]; if (!P) return;
       el.querySelectorAll('line.tcur').forEach(l => { const x = P.sx(t); l.setAttribute('x1', x); l.setAttribute('x2', x); });
     });
+    if ($('decro')) decFrame(r, d, t);
     const svg = $('iqsvg');
     if (!svg) return;
     const n = iqNorm(r), K = 100, cl = v => Math.max(-1.18, Math.min(1.18, v));
@@ -1453,6 +1455,24 @@ const anim = {
     $('iqcnt').textContent = Math.round(c);
   }
 };
+
+/* the decoder page: the counter now, the count in the current bit's window (the RP2350 counts in windows delay_us after
+   the sent bits) and the decision, which settles when the window closes; the table's cells fill in behind the cursor */
+function decFrame(r, d, t) {
+  const off = r.delay_us || 0, bw = BITW(r), c = Math.round(at(d.cnt, t)), sg = v => (v > 0 ? '+' : '') + v;
+  const k = Math.floor((t - off) / bw);   // window k: 0 is the preamble, k >= 1 is data bit k - 1
+  const w0 = Math.round(at(d.cnt, off + Math.max(0, k) * bw)), so = c - w0, bit = v => (r.sign * v > 0 ? 1 : 0);
+  const col = b => b ? 'var(--tx)' : 'var(--sig)';
+  $('dccnt').textContent = c;
+  if (k < 0) { $('dcwl').textContent = 'this bit so far'; $('dcwin').textContent = '–'; $('dcdl').textContent = 'decision'; $('dcdec').textContent = 'waiting for the filters'; $('dcdec').style.color = ''; }
+  else if (k === 0) { $('dcwl').textContent = 'preamble so far'; $('dcwin').textContent = sg(so); $('dcdl').textContent = 'preamble (a 1)'; $('dcdec').textContent = so ? `counting ${so > 0 ? 'up' : 'down'}: ${so > 0 ? 'up' : 'down'} = 1` : '–'; $('dcdec').style.color = ''; }
+  else if (k <= r.counts.length) { $('dcwl').textContent = `bit ${k} so far`; $('dcwin').textContent = sg(so); $('dcdl').textContent = `bit ${k} decision`; const b = bit(so); $('dcdec').textContent = so ? b : '–'; $('dcdec').style.color = so ? col(b) : ''; }
+  document.querySelectorAll('.bcnt, .bdec').forEach(g => {
+    const i = +g.dataset.i, ws = off + (i + 1) * bw, we = ws + bw, cnt = g.classList.contains('bcnt');
+    if (cnt) { const tx = g.querySelector('text'); tx.textContent = t < ws ? '' : t < we ? sg(c - Math.round(at(d.cnt, ws))) : sg(r.counts[i]); }
+    g.style.opacity = cnt ? (t < ws ? .3 : 1) : (t < we ? .15 : 1);
+  });
+}
 
 // ------------------------------------------------------------------ events
 document.addEventListener('click', e => {
