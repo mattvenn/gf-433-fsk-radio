@@ -913,10 +913,10 @@ function figSpec(story) {
   if (!D.rx || !D.rx.length || !rxr().spec) return NODATA('receiver');
   const r = rxr(), sp = r.spec, x = sp.f_k, pk = Math.max(...(D.rx[0].spec || sp).mix);   // every level relative to the strongest run's tones, so they sink as the slider moves
   let h = fig(`at the antenna, ${lvlName(r)}: two tones either side of 433.92 MHz`, plot({series: [{d: {x, y: sp.ant}, color: 'var(--tx)', w: 1.8}],
-    xl: 'offset from 433.92 MHz (kHz)', yl: 'dBm/Hz', h: story ? 135 : 175, ylim: [-175, -95], bands: [{x0: -150, x1: 150, color: '#f0954a12'}],
+    xl: 'offset from 433.92 MHz (kHz)', yl: 'dBm/Hz', h: story ? 360 : 175, ylim: [-175, -95], bands: [{x0: -150, x1: 150, color: '#f0954a12'}],
     hl: [{y: -174 + 7.3, color: '#81749e', label: 'receiver noise floor', left: true}]}), 'the simulation\'s source + kT·NF');
   h += fig('after the I and Q mixers: the same two tones, now at ±100 kHz', plot({series: [{d: {x, y: sp.mix.map(v => v - pk)}, color: 'var(--rx)', w: 1.8}],
-    xl: 'baseband frequency (kHz)', yl: `dB, vs ${lvlName(D.rx[0])}`, h: story ? 135 : 175, ylim: [-60, 5], bands: [{x0: -143, x1: -8.5, color: '#3cc4a818'}, {x0: 8.5, x1: 143, color: '#3cc4a818'}],
+    xl: 'baseband frequency (kHz)', yl: `dB, vs ${lvlName(D.rx[0])}`, h: story ? 360 : 175, ylim: [-60, 5], bands: [{x0: -143, x1: -8.5, color: '#3cc4a818'}, {x0: 8.5, x1: 143, color: '#3cc4a818'}],
     vl: [{x: 0, color: '#81749e', label: 'LO', bottom: true}]}), `sims.py ${r.noise ? 'rxs' : 'rxf'}: I + jQ, ${lvlName(r)}`);
   return h;
 }
