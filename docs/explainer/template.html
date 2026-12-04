@@ -1010,7 +1010,7 @@ function chipPage() {
   const f = S.focus, nar = !fits();
   return `<div class="chippage">
   ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : ''}
-  <div class="segrow"><div class="seg small" role="group" aria-label="Diagram view">${[['fn', 'Functional'], ['fp', 'Floorplan']].map(([v, n]) => `<button type="button" data-chipview="${v}" aria-pressed="${(S.chipView || 'fn') === v}">${n}</button>`).join('')}</div>${S.chipView === 'fp' ? '<span>The real layout, 693 × 325 µm: block outlines from the GDS. The arrows show which blocks connect, not the paths of the wires.</span>' : ''}</div>
+  <div class="segrow"><div class="seg small" role="group" aria-label="Diagram view">${[['fn', 'Functional'], ['fp', 'Floorplan']].map(([v, n]) => `<button type="button" data-chipview="${v}" aria-pressed="${(S.chipView || 'fn') === v}">${n}</button>`).join('')}</div>${S.chipView === 'fp' ? '<span>The layout, 693 × 325 µm: block outlines from the GDS. The arrows show which blocks connect.</span>' : ''}</div>
   <div class="dgwrap">${S.chipView === 'fp' ? fpSVG({hl: f ? DGHALF[f] : null, cls: 'big'}) : dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
   ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
   <div class="links"><a class="secondary" href="${GDS('tt_um_mattvenn_gf433_vco', 'gds')}" target="_blank" rel="noopener">Open 3D Layout ↗</a><a class="secondary" href="${REPO}docs/schematics.md" target="_blank" rel="noopener">All schematics ↗</a></div>
