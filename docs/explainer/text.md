@@ -90,11 +90,11 @@ A ring oscillator's frequency depends on the process, the temperature and the su
 
 Three controls set the current through the [[ring|ring]]:
 
-A 5-bit [[cdac|coarse code]] on the Tiny Tapeout input pins ui[4:0], about 20 MHz per step near 433.92 MHz.
+A 5-bit [[cdac|coarse code]] on the Tiny Tapeout input pins **ui[4:0]**, about 20 MHz per step near 433.92 MHz.
 
 A 10-bit [[mdac|medium DAC]] (digital-to-analog converter) that fills in between codes in steps of about 31 kHz, plus a sigma-delta modulator that adds 8 fractional bits, steps of about 120 Hz.
 
-The chip divides the carrier by 1024 onto the output pin uo[3], giving 423.75 kHz at 433.92 MHz. The RP2350 counts it, works out the error and writes a new word over the Serial Peripheral Interface (SPI) between packets.
+The chip divides the carrier by 1024 onto the output pin **uo[3]**, giving 423.75 kHz at 433.92 MHz. The RP2350 counts it, works out the error and writes a new word over the Serial Peripheral Interface (SPI) between packets.
 
 ## chip
 name: Inside the chip
@@ -115,7 +115,7 @@ cap: Five inverters between VDD and a shared node, vg. The current pulled out of
 
 Five inverters in a loop. With an odd number the loop can never settle, so it keeps toggling, and the delay of each inverter sets the frequency.
 
-Instead of going to ground, all five inverters sit between the supply, VDD, and a shared node, vg. A current DAC pulls current out of vg: more current gives faster edges and a higher frequency. The ring only swings from vg up to VDD, which is why the waveforms don't reach 0 V.
+Instead of going to ground, all five inverters sit between the supply, VDD, and a shared node, **vg**. A current DAC pulls current out of **vg**: more current gives faster edges and a higher frequency. The ring only swings from **vg** up to VDD, which is why the waveforms don't reach 0 V.
 
 With the capacitance extracted from its layout, the ring runs at {f_ring} at code 9. Over the 32 codes it covers about 200 to 750 MHz, so every process corner can reach 433.92 MHz.
 
@@ -124,7 +124,7 @@ name: cfed_dac
 sub: 5-bit coarse current DAC
 cap: The coarse code on ui[4:0] sets the ring current in binary-weighted steps, about 20 MHz per step near 433.92 MHz.
 
-The coarse code comes straight from the input pins ui[4:0]. Five binary-weighted current sources, plus a fixed base current, pull current out of the ring's vg node.
+The coarse code comes straight from the input pins **ui[4:0]**. Five binary-weighted current sources, plus a fixed base current, pull current out of the ring's **vg** node.
 
 The curve is smooth and every step goes up, so a simple binary search on the RP2350 can find the right code.
 
@@ -160,9 +160,9 @@ name: tx_fine (digital)
 sub: SPI registers, sigma-delta and FSK
 cap: The digital macro: the RP2350 writes the tuning word over SPI, and ui[7] adds or subtracts the FSK deviation.
 
-The digital macro holds the tuning word and does the FSK. The RP2350 writes to it over SPI on uio[0:3], in 16-bit frames of address and data.
+The digital macro holds the tuning word and does the FSK. The RP2350 writes to it over SPI on **uio[0:3]**, in 16-bit frames of address and data.
 
-With FSK on, the data pin ui[7] adds FSK_DEV to the word for a 1 and subtracts it for a 0. The deviation is in DAC steps with 8 fractional bits, so ±100 kHz is about ±3.2 steps. The frequency follows within about 0.26 µs.
+With FSK on, the data pin **ui[7]** adds **FSK_DEV** to the word for a 1 and subtracts it for a 0. The deviation is in DAC steps with 8 fractional bits, so ±100 kHz is about ±3.2 steps. The frequency follows within about 0.26 µs.
 
 It also stops its clocks when nothing is changing, because the 25 MHz clock would otherwise show up as a spur on the carrier. And it holds the RX_EN and debug-select registers.
 
@@ -171,16 +171,16 @@ name: lsdiv
 sub: Level shifter and ÷4 prescaler
 cap: The ring only swings from vg to VDD, so an AC-coupled level shifter restores a full 0 to 3.3 V swing for the transmitter, the I LO and the dividers.
 
-The ring's nodes only swing from vg to VDD, and loading them would change the frequency. A 2 fF coupling capacitor and a self-biased inverter turn one node into a full 0 to 3.3 V square wave, called ls.
+The ring's nodes only swing from **vg** to VDD, and loading them would change the frequency. A 2 fF coupling capacitor and a self-biased inverter turn one node into a full 0 to 3.3 V square wave, called **ls**.
 
-ls drives the transmitter and the receiver's I mixer. It also clocks a fast ÷4 divider, and the digital macro divides further to f/16, f/64 and f/1024 for the output pins. The pads are only clean up to about 50 MHz, so the carrier itself can't go out on a digital pin.
+**ls** drives the transmitter and the receiver's I mixer. It also clocks a fast ÷4 divider, and the digital macro divides further to f/16, f/64 and f/1024 for the output pins. The pads are only clean up to about 50 MHz, so the carrier itself can't go out on a digital pin.
 
 ## rx_lsq
 name: rx_lsq
 sub: The Q local oscillator's level shifter
 cap: A copy of lsdiv's level shifter on ring node a2, laid out as its mirror image against the ring, makes the full-swing Q local oscillator.
 
-The receiver's Q local oscillator (LO) comes from ring node a2, 72° after a0. Like a0, a2 only swings from vg up to VDD, so it needs its own level shifter to make a full 0 to 3.3 V square wave for the Q LO buffer.
+The receiver's Q local oscillator (LO) comes from ring node **a2**, 72° after **a0**. Like **a0**, **a2** only swings from **vg** up to VDD, so it needs its own level shifter to make a full 0 to 3.3 V square wave for the Q LO buffer.
 
 It is a copy of lsdiv's level shifter, laid out as a mirror image of it right against the ring, so the two ring taps carry the same load and the I and Q LOs stay 72° apart: 72.9° in the whole tile. A header transistor turns it off when the receiver is off.
 
@@ -196,7 +196,7 @@ name: dbg_tg
 sub: Debug switches
 cap: Four transmission gates put one internal node at a time onto ua[0] for a probe.
 
-Four transmission gates, chosen by the DBG_SEL register, connect one internal node at a time to the analog pin ua[0]: the I or Q baseband, the receiver bias or the old vctrl input. They are only there for bring-up, in case something doesn't work.
+Four transmission gates, chosen by the **DBG_SEL** register, connect one internal node at a time to the analog pin **ua[0]**: the I or Q baseband, the receiver bias or the old **vctrl** input. They are only there for bring-up, in case something doesn't work.
 
 ## chip:tx
 sub: From the ring to the dipole
@@ -209,9 +209,9 @@ name: tx_drv
 sub: Phase splitter and two push-pull arms
 cap: Two 3.3 V drivers in antiphase put about +6 dBm into the dipole. The board needs a low-pass filter for the harmonics.
 
-The phase splitter makes two copies of ls, exactly opposite in phase. Each drives a tapered chain of inverters, each about 4 times bigger than the last, ending in a stage big enough to drive a pin and a wire antenna.
+The phase splitter makes two copies of **ls**, exactly opposite in phase. Each drives a tapered chain of inverters, each about 4 times bigger than the last, ending in a stage big enough to drive a pin and a wire antenna.
 
-One arm drives ua[3] and the other ua[2]. Because they are in antiphase, the voltage across the dipole is twice what one pin swings. Through the chip's pads into a 73 Ω dipole, the transmitter gives {p_tx} at the fundamental.
+One arm drives **ua[3]** and the other **ua[2]**. Because they are in antiphase, the voltage across the dipole is twice what one pin swings. Through the chip's pads into a 73 Ω dipole, the transmitter gives {p_tx} at the fundamental.
 
 The output is close to a square wave, so it is rich in odd harmonics: the 3rd harmonic is only 14 dB below the carrier. A small low-pass filter on the board, 5 parts per wire, takes it below −55 dBc. This is an experimental, uncertified transmitter, so start with a cable and an attenuator, and check your local rules before using an antenna.
 
@@ -241,7 +241,7 @@ cap: A five-inverter ring has no 90° node, so the I and Q LOs come from taps 72
 
 A textbook I/Q receiver uses two LOs 90° apart. A ring of five inverters only has nodes 72° apart (360° / 5), so that is what this receiver uses.
 
-The I LO comes from ls, the same level shifter as the transmitter's. The Q LO comes from ring node a2 through its own copy of the level shifter, laid out as a mirror image so both see the same load. In the whole tile, extracted from its layout, they are 72.9° apart.
+The I LO comes from **ls**, the same level shifter as the transmitter's. The Q LO comes from ring node **a2** through its own copy of the level shifter, laid out as a mirror image so both see the same load. In the whole tile, extracted from its layout, they are 72.9° apart.
 
 The quadrature counter doesn't need exactly 90°: anything from about 50° to 110° still gives the arrow a clear direction.
 
@@ -272,11 +272,11 @@ name: rx_lim
 sub: Limiter and comparator with hysteresis
 cap: Each arm becomes one bit, q_i on uo[4] and q_q on uo[5]. A little hysteresis stops noise from making them chatter.
 
-One more stage of gain, then a comparator with a little hysteresis, turns each baseband arm into a clean digital bit on an output pin: q_i on uo[4] and q_q on uo[5].
+One more stage of gain, then a comparator with a little hysteresis, turns each baseband arm into a clean digital bit on an output pin: **q_i** on **uo[4]** and **q_q** on **uo[5]**.
 
 The hysteresis is about a third of the noise at the comparator. That is enough to stop most chatter near the zero crossings, and small enough not to lose weak signals.
 
-Only the signs survive, and that is all the decoder needs: together, q_i and q_q say which quadrant the I/Q arrow is in.
+Only the signs survive, and that is all the decoder needs: together, **q_i** and **q_q** say which quadrant the I/Q arrow is in.
 
 ## rx_dec
 name: decoder (RP2350)
@@ -284,7 +284,7 @@ short: decoder
 sub: Quadrature counter, off chip
 cap: The RP2350 counts quadrant steps, about 8 per bit, one way for a 1 and the other for a 0. The sign of the count is the bit.
 
-This part isn't on the chip. The RP2350's programmable I/O (PIO) watches q_i and q_q like a rotary encoder: each quadrant step anticlockwise adds 1, and each step clockwise takes 1 away.
+This part isn't on the chip. The RP2350's programmable I/O (PIO) watches **q_i** and **q_q** like a rotary encoder: each quadrant step anticlockwise adds 1, and each step clockwise takes 1 away.
 
 At 100 kHz the arrow turns twice in each 20 µs bit, through four quadrants per turn, so a clean bit counts about ±8. Which sign means a 1 depends on how the I and Q wires are routed, so the decoder learns it from the preamble. Noise adds the odd backwards step, but the sign of the count stays right.
 
