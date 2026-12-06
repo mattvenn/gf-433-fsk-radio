@@ -911,10 +911,10 @@ function figMixer() {
     (tab === 'time' ? fig('', mixTime(below), '')
       : fig('in frequency: where the signal is, and where the mixers put it', mixFreq(below)));
 }
-function figSpec(story) {
+function figSpec(story, noAnt) {   // noAnt: only the mixer-output spectrum (rx_mix page)
   if (!D.rx || !D.rx.length || !rxr().spec) return NODATA('receiver');
   const r = rxr(), sp = r.spec, x = sp.f_k, pk = Math.max(...(D.rx[0].spec || sp).mix);   // every level relative to the strongest run's tones, so they sink as the slider moves
-  let h = fig(`at the antenna, ${lvlName(r)}: two tones either side of 433.92 MHz`, plot({series: [{d: {x, y: sp.ant}, color: 'var(--tx)', w: 1.8}],
+  let h = noAnt ? '' : fig(`at the antenna, ${lvlName(r)}: two tones either side of 433.92 MHz`, plot({series: [{d: {x, y: sp.ant}, color: 'var(--tx)', w: 1.8}],
     xl: 'offset from 433.92 MHz (kHz)', yl: 'dBm/Hz', h: story ? 360 : 175, ylim: [-175, -95], bands: [{x0: -150, x1: 150, color: '#f0954a12'}],
     hl: [{y: -174 + 7.3, color: '#81749e', label: 'receiver noise floor', left: true}]}), 'the simulation\'s source + kT·NF');
   h += fig('after the I and Q mixers: the same two tones, now at ±100 kHz', plot({series: [{d: {x, y: sp.mix.map(v => v - pk)}, color: 'var(--rx)', w: 1.8}],
@@ -942,7 +942,7 @@ function figMix() {
   else if (D.rf) h += `<div class="nodata">No RF-node run at ${lvlName(rxr())} in this build (sims.py rxrfn_${lv}).</div>`;
   if (!D.rx || !D.rx.length) return h + NODATA('receiver');
   const r = rxr(), d = decRun(r);
-  h += figSpec(false);
+  h += figSpec(false, true);
   h += fig('mixer outputs over the whole message', plot({series: [{d: d.bi, color: 'var(--rx)', label: 'I', w: 1.2}, {d: d.bq, color: 'var(--sig2)', label: 'Q', w: 1.2}], xl: 'time (µs)', yl: 'mV', h: 190, ylim: [-6, 6], bands: bitBands(r), xlim: [0, r.t1]}), lvlName(r));
   return h;
 }

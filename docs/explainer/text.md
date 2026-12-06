@@ -250,7 +250,7 @@ name: rx_mix
 sub: Passive switching mixers, I and Q
 cap: Transmission gates switch the RF signal onto the baseband nodes at the LO rate, leaving the ±100 kHz difference.
 
-Each mixer is four transmission gates that swap the two radio frequency (RF) wires over at the LO rate. Swapping a signal at almost its own frequency turns it into its difference from the LO, so 433.92 MHz + 100 kHz becomes a 100 kHz tone.
+Each mixer is four transmission gates that swap the two radio frequency (RF) wires over at the LO rate. Swapping a signal at almost its own frequency turns it into its difference from the LO, so 433.92 MHz + 100 kHz becomes a 100 kHz tone. [[mixer|How a mixer works]] shows this step by step, in time and in frequency.
 
 The mixers are passive: they draw no current and add little noise. Capacitors on their outputs remove what is left of the carrier.
 
@@ -299,4 +299,4 @@ That's the whole radio, from the ring oscillator to the bits on the RP2350.
 
 Everything here is open source: the schematics, the layout, the simulations and the notes behind every page. The links go to the design documents in the repository.
 
-At the time of writing, the chip is being prepared for Tiny Tapeout's [GF180MCU shuttle (ttgf26c)](https://app.tinytapeout.com/shuttles/ttgf26c) and hasn't been made yet. When it comes back I'll measure it and compare it with these simulations. Sign up for the Zero to ASIC Course newsletter to hear how it goes.
+At the time of writing, the chip has been submitted to Tiny Tapeout's [GF180MCU shuttle (ttgf26c)](https://app.tinytapeout.com/shuttles/ttgf26c) and hasn't been made yet. When it comes back I'll measure it and compare it with these simulations. [Sign up for the Zero to ASIC Course newsletter](https://www.zerotoasiccourse.com/newsletter/?utm_source=fsk_explainer) to hear how it goes.
