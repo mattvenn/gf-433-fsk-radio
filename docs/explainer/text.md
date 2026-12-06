@@ -12,7 +12,7 @@ This is my second radio chip, it sends and receives with frequency-shift keying 
 
 There are no inductors and no crystal on the chip. A ring of five inverters makes the carrier. The transmitter drives a wire dipole antenna with it, and the receiver uses the same ring to bring the incoming signal down to a low frequency. The RP2350 microcontroller on the demo board does the digital work: tuning, decoding and framing.
 
-Generative AI agents did the circuit design, the layout, the simulations and these words, working from my briefs. I reviewed the results and made the design decisions.
+Generative AI agents did the circuit design, the layout, the simulations and helped with these words, working from my briefs. I reviewed the results and made the design decisions.
 
 All the graphs and numbers on these pages come from simulations.
 
